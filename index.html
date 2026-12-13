@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en"><head> 
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="AARYVON — free online tools for text, calculators, images and everyday tasks.">
 <meta name="theme-color" content="#0b1020">
@@ -67,4 +68,109 @@ if(t==='speech')show('Text to Speech','Uses speech voices available in your brow
 if(t==='datediff')show('Date Difference','Find the number of days between two dates.',inp('Start date','a','date')+inp('End date','b','date')+`<button class="btn primary" id="go">Calculate days</button>${out}`,()=>$('#go').onclick=()=>{let a=new Date($('#a').value),b=new Date($('#b').value);if(!$('#a').value||!$('#b').value)return $('#out').textContent='Choose both dates.';$('#out').textContent=`${Math.abs(Math.round((b-a)/86400000))} days`});
 }
 $$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
-</script></body></html>
+</script><!-- PDF TOOLS SECTION -->
+<section id="pdf-tools" class="tools-section">
+  <h2>PDF Tools</h2>
+  <p>Free Online PDF Tools</p>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <h3>PDF Merge</h3>
+      <input type="file" id="mergeFiles" accept=".pdf" multiple>
+      <button onclick="mergePDFs()">Merge PDF</button>
+    </div>
+
+    <div class="tool-card">
+      <h3>JPG to PDF</h3>
+      <input type="file" id="jpgFiles" accept="image/*" multiple>
+      <button onclick="imagesToPDF()">Convert to PDF</button>
+    </div>
+  </div>
+</section>
+  <script>
+async function mergePDFs() {
+  try {
+    const files = document.getElementById("mergeFiles").files;
+    if (files.length < 2) {
+      alert("Please select at least 2 PDF files.");
+      return;
+    }
+
+    const mergedPdf = await PDFLib.PDFDocument.create();
+
+    for (const file of files) {
+      const bytes = await file.arrayBuffer();
+      const pdf = await PDFLib.PDFDocument.load(bytes);
+      const pages = await mergedPdf.copyPages(
+        pdf, pdf.getPageIndices()
+      );
+      pages.forEach(page => mergedPdf.addPage(page));
+    }
+
+    const result = await mergedPdf.save();
+    downloadPDF(result, "merged.pdf");
+  } catch (error) {
+    alert("PDF Merge failed. Please check your PDF files.");
+    console.error(error);
+  }
+}
+
+async function imagesToPDF() {
+  try {
+    const files = document.getElementById("jpgFiles").files;
+    if (!files.length) {
+      alert("Please select images first.");
+      return;
+    }
+
+    const pdf = await PDFLib.PDFDocument.create();
+
+    for (const file of files) {
+      const bytes = await file.arrayBuffer();
+      let image;
+
+      if (file.type === "image/jpeg" || file.type === "image/jpg") {
+        image = await pdf.embedJpg(bytes);
+      } else if (file.type === "image/png") {
+        image = await pdf.embedPng(bytes);
+      } else {
+        continue;
+      }
+
+      const page = pdf.addPage([image.width, image.height]);
+      page.drawImage(image, {
+        x: 0,
+        y: 0,
+        width: image.width,
+        height: image.height
+      });
+    }
+
+    if (pdf.getPageCount() === 0) {
+      alert("Please select JPG or PNG images.");
+      return;
+    }
+
+    const result = await pdf.save();
+    downloadPDF(result, "images.pdf");
+  } catch (error) {
+    alert("Image to PDF conversion failed.");
+    console.error(error);
+  }
+}
+
+function downloadPDF(bytes, filename) {
+  const blob = new Blob([bytes], {
+    type: "application/pdf"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+  </script>
+</body></html>
