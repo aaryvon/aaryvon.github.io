@@ -345,7 +345,7 @@ function downloadPDF(bytes, filename) {
     console.error(error);
     alert("PDF compression failed: " + error.message);
   }
-} async function convertPDFtoJPG() {
+async function convertPDFtoJPG() {
   try {
     const file = document.getElementById("pdfToJpgFile").files[0];
 
@@ -354,8 +354,8 @@ function downloadPDF(bytes, filename) {
       return;
     }
 
-    if (!window.pdfjsLib) {
-      alert("PDF library is not loaded. Please refresh the page.");
+    if (!window.pdfjsLib || !window.JSZip) {
+      alert("PDF or ZIP library is not loaded. Please refresh.");
       return;
     }
 
@@ -364,6 +364,8 @@ function downloadPDF(bytes, filename) {
 
     const bytes = new Uint8Array(await file.arrayBuffer());
     const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+
+    const zip = new JSZip();
 
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);
@@ -381,19 +383,33 @@ function downloadPDF(bytes, filename) {
       }).promise;
 
       const image = canvas.toDataURL("image/jpeg", 0.90);
+      const base64 = image.split(",")[1];
 
-      const link = document.createElement("a");
-      link.href = image;
-      link.download = "page-" + i + ".jpg";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      zip.file("page-" + i + ".jpg", base64, {
+        base64: true
+      });
 
       canvas.width = 0;
       canvas.height = 0;
     }
 
-    alert("PDF converted into JPG images successfully!");
+    const zipBlob = await zip.generateAsync({
+      type: "blob",
+      compression: "DEFLATE"
+    });
+
+    const url = URL.createObjectURL(zipBlob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "PDF-to-JPG.zip";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    alert(pdf.numPages + " JPG images created successfully!");
 
   } catch (error) {
     console.error(error);
