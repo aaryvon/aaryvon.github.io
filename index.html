@@ -345,6 +345,7 @@ function downloadPDF(bytes, filename) {
     console.error(error);
     alert("PDF compression failed: " + error.message);
   }
+}
 async function convertPDFtoJPG() {
   try {
     const file = document.getElementById("pdfToJpgFile").files[0];
