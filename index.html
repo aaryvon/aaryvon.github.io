@@ -88,7 +88,18 @@ $$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
       <p style="color:#aaa;">Convert images into PDF</p>
       <input type="file" id="jpgFiles" accept="image/jpeg,image/png" multiple style="width:100%;margin:12px 0;color:white;">
       <button onclick="imagesToPDF()" style="background:#10b981;color:white;border:0;padding:12px 22px;border-radius:9px;width:100%;font-weight:bold;">Convert to PDF</button>
-    </div>
+    </div> <!-- PDF SPLIT TOOL -->
+<div class="tool-card" style="background:#171d2b;border:1px solid #303b50;border-radius:16px;padding:25px;text-align:center;">
+  <div style="font-size:42px;">✂️</div>
+  <h3>PDF Split</h3>
+  <p style="color:#aaa;">Extract selected PDF pages</p>
+
+  <input type="file" id="splitFile" accept=".pdf,application/pdf" style="width:100%;margin:12px 0;color:white;">
+
+  <input type="text" id="splitPages" placeholder="Pages: 1,3-5" style="width:100%;padding:12px;box-sizing:border-box;margin-bottom:12px;border-radius:8px;">
+
+  <button onclick="splitPDF()" style="background:#3b82f6;color:white;border:0;padding:12px 22px;border-radius:9px;width:100%;font-weight:bold;">Split PDF</button>
+</div>
 
   </div>
 </section>
@@ -176,6 +187,56 @@ function downloadPDF(bytes, filename) {
   link.click();
 
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+} async function splitPDF() {
+  try {
+    const file = document.getElementById("splitFile").files[0];
+    const pageInput = document.getElementById("splitPages").value.trim();
+
+    if (!file) {
+      alert("Please select a PDF file.");
+      return;
+    }
+
+    if (!pageInput) {
+      alert("Enter page numbers like 1,3-5");
+      return;
+    }
+
+    const bytes = await file.arrayBuffer();
+    const source = await PDFLib.PDFDocument.load(bytes);
+    const total = source.getPageCount();
+
+    const selected = new Set();
+
+    for (const part of pageInput.split(",")) {
+      const range = part.trim().match(/^(\d+)(?:-(\d+))?$/);
+
+      if (!range) throw new Error("Invalid page format.");
+
+      const start = Number(range[1]);
+      const end = Number(range[2] || start);
+
+      if (start < 1  end > total  start > end) {
+        throw new Error("Page number is outside the PDF.");
+      }
+
+      for (let i = start; i <= end; i++) {
+        selected.add(i - 1);
+      }
+    }
+
+    const output = await PDFLib.PDFDocument.create();
+    const pages = await output.copyPages(source, [...selected].sort((a,b) => a-b));
+
+    pages.forEach(page => output.addPage(page));
+
+    const result = await output.save();
+    downloadPDF(result, "split-pages.pdf");
+
+  } catch (error) {
+    alert(error.message || "PDF Split failed.");
+    console.error(error);
+  }
 }
   </script>
 </body></html>
