@@ -68,23 +68,28 @@ if(t==='speech')show('Text to Speech','Uses speech voices available in your brow
 if(t==='datediff')show('Date Difference','Find the number of days between two dates.',inp('Start date','a','date')+inp('End date','b','date')+`<button class="btn primary" id="go">Calculate days</button>${out}`,()=>$('#go').onclick=()=>{let a=new Date($('#a').value),b=new Date($('#b').value);if(!$('#a').value||!$('#b').value)return $('#out').textContent='Choose both dates.';$('#out').textContent=`${Math.abs(Math.round((b-a)/86400000))} days`});
 }
 $$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
-</script><!-- PDF TOOLS SECTION -->
-<section id="pdf-tools" class="tools-section">
-  <h2>PDF Tools</h2>
-  <p>Free Online PDF Tools</p>
+</script><section id="pdf-tools" class="tools-section" style="padding:30px 15px;">
+  <h2 style="text-align:center;">📄 PDF Tools</h2>
+  <p style="text-align:center;color:#aaa;">Powerful Free Online PDF Tools</p>
 
-  <div class="tools-grid">
-    <div class="tool-card">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:25px;">
+
+    <div class="tool-card" style="background:#171d2b;border:1px solid #303b50;border-radius:16px;padding:25px;text-align:center;">
+      <div style="font-size:42px;">📑</div>
       <h3>PDF Merge</h3>
-      <input type="file" id="mergeFiles" accept=".pdf" multiple>
-      <button onclick="mergePDFs()">Merge PDF</button>
+      <p style="color:#aaa;">Combine multiple PDF files</p>
+      <input type="file" id="mergeFiles" accept=".pdf,application/pdf" multiple style="width:100%;margin:12px 0;color:white;">
+      <button onclick="mergePDFs()" style="background:#6366f1;color:white;border:0;padding:12px 22px;border-radius:9px;width:100%;font-weight:bold;">Merge PDF</button>
     </div>
 
-    <div class="tool-card">
+    <div class="tool-card" style="background:#171d2b;border:1px solid #303b50;border-radius:16px;padding:25px;text-align:center;">
+      <div style="font-size:42px;">🖼️</div>
       <h3>JPG to PDF</h3>
-      <input type="file" id="jpgFiles" accept="image/*" multiple>
-      <button onclick="imagesToPDF()">Convert to PDF</button>
+      <p style="color:#aaa;">Convert images into PDF</p>
+      <input type="file" id="jpgFiles" accept="image/jpeg,image/png" multiple style="width:100%;margin:12px 0;color:white;">
+      <button onclick="imagesToPDF()" style="background:#10b981;color:white;border:0;padding:12px 22px;border-radius:9px;width:100%;font-weight:bold;">Convert to PDF</button>
     </div>
+
   </div>
 </section>
   <script>
