@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AARYVON — simple, useful online tools for everyone.">
+<title>AARYVON — Smart Tools for Everyone</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#19233d;--text:#f4f7ff;--muted:#aab5ce;--accent:#7c9cff;--accent2:#42d6bd;--line:#2b3857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1d2b54 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{width:min(1100px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}.brand{font-size:1.5rem;font-weight:850;letter-spacing:.12em}.brand span{color:var(--accent2)}button,input,textarea,select{font:inherit}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#617fff,#7c9cff);border:0;color:#081126;font-weight:750}.hero{padding:54px 0 32px;max-width:760px}.eyebrow{color:var(--accent2);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.05;margin:14px 0}.hero p{color:var(--muted);font-size:1.12rem}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 15px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}.chip{border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:transparent;color:var(--muted);cursor:pointer}.chip.active{background:#26385f;color:white;border-color:#5875bb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;margin:20px 0 60px}.card{background:linear-gradient(160deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:18px;padding:19px;min-height:165px}.card .emoji{font-size:1.7rem}.card h3{margin:9px 0 4px}.card p{color:var(--muted);margin:0 0 15px;font-size:.93rem}.card button{width:100%}.toolbox{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 50px}.toolbox.show{display:block}.toolbox h2{margin-top:0}.field{display:grid;gap:6px;margin:12px 0}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0c1427;color:var(--text)}.result{margin-top:14px;padding:12px;border-radius:10px;background:#0c1427;color:var(--accent2);overflow-wrap:anywhere}.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:.9rem}.hide{display:none!important}
+@media(max-width:560px){.top{align-items:flex-start}.hero{padding-top:30px}.hero p{font-size:1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">AARY<span>VON</span></div><button class="btn" id="langBtn" type="button">हिन्दी</button></header>
+<main>
+<section class="hero"><div class="eyebrow" data-en="Simple • Smart • Useful" data-hi="आसान • स्मार्ट • उपयोगी">Simple • Smart • Useful</div>
+<h1 data-en="Smart tools for everyday life." data-hi="रोज़मर्रा के कामों के लिए स्मार्ट टूल्स।">Smart tools for everyday life.</h1>
+<p data-en="Free, easy-to-use online tools. Choose a tool below and get things done in seconds." data-hi="मुफ़्त और आसान ऑनलाइन टूल्स। नीचे कोई टूल चुनें और अपना काम कुछ ही सेकंड में करें।">Free, easy-to-use online tools. Choose a tool below and get things done in seconds.</p></section>
+<div class="toolbar"><input class="search" id="search" placeholder="Search tools..." aria-label="Search tools"><button class="btn primary" id="searchBtn">Search</button></div>
+<div class="chips" id="chips"><button class="chip active" data-cat="all">All tools</button><button class="chip" data-cat="text">Text</button><button class="chip" data-cat="calculator">Calculators</button><button class="chip" data-cat="generator">Generators</button></div>
+<section class="grid" id="grid">
+<article class="card" data-name="word counter" data-cat="text"><div class="emoji">📝</div><h3>Word Counter</h3><p>Count words, characters and sentences.</p><button class="btn" data-tool="words">Open tool</button></article>
+<article class="card" data-name="case converter" data-cat="text"><div class="emoji">🔠</div><h3>Case Converter</h3><p>Convert text to uppercase or lowercase.</p><button class="btn" data-tool="case">Open tool</button></article>
+<article class="card" data-name="age calculator" data-cat="calculator"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Calculate your age from date of birth.</p><button class="btn" data-tool="age">Open tool</button></article>
+<article class="card" data-name="bmi calculator" data-cat="calculator"><div class="emoji">⚖️</div><h3>BMI Calculator</h3><p>Estimate body mass index from height and weight.</p><button class="btn" data-tool="bmi">Open tool</button></article>
+<article class="card" data-name="emi calculator" data-cat="calculator"><div class="emoji">💳</div><h3>EMI Calculator</h3><p>Estimate monthly loan payments.</p><button class="btn" data-tool="emi">Open tool</button></article>
+<article class="card" data-name="password generator" data-cat="generator"><div class="emoji">🔐</div><h3>Password Generator</h3><p>Create a random password in your browser.</p><button class="btn" data-tool="password">Open tool</button></article>
+<article class="card" data-name="qr code generator" data-cat="generator"><div class="emoji">▦</div><h3>QR Code Generator</h3><p>Create a QR code for a link or short text.</p><button class="btn" data-tool="qr">Open tool</button></article>
+<article class="card" data-name="caption helper" data-cat="text"><div class="emoji">💬</div><h3>Caption Helper</h3><p>Build a simple social caption template.</p><button class="btn" data-tool="caption">Open tool</button></article>
+</section>
+<section class="toolbox" id="toolbox" aria-live="polite"><button class="btn" id="closeTool">← Back to tools</button><div id="toolContent"></div></section>
+</main>
+<footer>© <span id="year"></span> AARYVON. Built to make everyday tasks simpler. <br><span class="muted">This starter version runs in your browser. AI-powered features and accounts can be added later.</span></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let hindi=false,category='all';
+$('#year').textContent=new Date().getFullYear();
+$('#langBtn').onclick=()=>{hindi=!hindi;$('#langBtn').textContent=hindi?'English':'हिन्दी';$$('[data-en]').forEach(el=>el.textContent=hindi?el.dataset.hi:el.dataset.en);};
+function filter(){let q=$('#search').value.toLowerCase();$$('.card').forEach(c=>c.classList.toggle('hide',!(c.dataset.name.includes(q)&&(category==='all'||c.dataset.cat===category))));}
+$('#search').oninput=filter;$('#searchBtn').onclick=filter;
+$$('.chip').forEach(b=>b.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter();});
+const box=$('#toolbox'),content=$('#toolContent');
+function show(title,body){content.innerHTML=`<h2>${title}</h2>${body}`;box.classList.add('show');box.scrollIntoView({behavior:'smooth'});}
+$('#closeTool').onclick=()=>box.classList.remove('show');
+$$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
+function openTool(t){
+const input=(label,id,type='text',placeholder='')=>`<label class="field">${label}<input id="${id}" type="${type}" placeholder="${placeholder}"></label>`;
+if(t==='words'){show('Word Counter',`<label class="field">Enter text<textarea id="txt" rows="6"></textarea></label><button class="btn primary" id="go">Count</button><div class="result" id="out">Words: 0 · Characters: 0 · Sentences: 0</div>`);$('#txt').oninput=()=>{let v=$('#txt').value;$('#out').textContent=`Words: ${v.trim()?v.trim().split(/\s+/).length:0} · Characters: ${v.length} · Sentences: ${v.trim()?(v.match(/[.!?]+/g)||[]).length:0}`;};}
+if(t==='case'){show('Case Converter',`<label class="field">Your text<textarea id="txt" rows="5"></textarea></label><button class="btn" id="up">UPPERCASE</button> <button class="btn" id="low">lowercase</button> <button class="btn" id="titlecase">Title Case</button><div class="result" id="out"></div>`);$('#up').onclick=()=>$('#out').textContent=$('#txt').value.toUpperCase();$('#low').onclick=()=>$('#out').textContent=$('#txt').value.toLowerCase();$('#titlecase').onclick=()=>$('#out').textContent=$('#txt').value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}
+if(t==='age'){show('Age Calculator',`${input('Date of birth','dob','date')}<button class="btn primary" id="go">Calculate age</button><div class="result" id="out"></div>`);$('#go').onclick=()=>{let d=new Date($('#dob').value),n=new Date();if(!$('#dob').value||d>n){$('#out').textContent='Please enter a valid date.';return;}let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),day=n.getDate()-d.getDate();if(day<0){m--;day+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}$('#out').textContent=`${y} years, ${m} months, ${day} days`;};}
+if(t==='bmi'){show('BMI Calculator',`${input('Weight (kg)','w','number','e.g. 65')}${input('Height (cm)','h','number','e.g. 170')}<button class="btn primary" id="go">Calculate BMI</button><div class="result" id="out"></div>`);$('#go').onclick=()=>{let w=+$('#w').value,h=+$('#h').value/100;if(w<=0||h<=0){$('#out').textContent='Enter valid weight and height.';return;}let bmi=w/(h*h);$('#out').textContent=`Your BMI: ${bmi.toFixed(1)}. This is a general estimate, not a diagnosis.`;};}
+if(t==='emi'){show('EMI Calculator',`${input('Loan amount','p','number','e.g. 500000')}${input('Annual interest rate (%)','r','number','e.g. 9')}${input('Loan tenure (years)','n','number','e.g. 5')}<button class="btn primary" id="go">Calculate EMI</button><div class="result" id="out"></div>`);$('#go').onclick=()=>{let p=+$('#p').value,r=+$('#r').value/1200,n=+$('#n').value*12;if(p<=0||n<=0||r<0){$('#out').textContent='Enter valid loan details.';return;}let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);$('#out').textContent=`Estimated monthly EMI: ₹${emi.toFixed(2)} · Total payment: ₹${(emi*n).toFixed(2)}`;};}
+if(t==='password'){show('Password Generator',`${input('Password length (8–64)','len','number','16')}<button class="btn primary" id="go">Generate password</button><div class="result" id="out"></div>`);$('#go').onclick=()=>{let n=Math.min(64,Math.max(8,+$('#len').value||16)),chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?',arr=new Uint32Array(n);crypto.getRandomValues(arr);$('#out').textContent=Array.from(arr,x=>chars[x%chars.length]).join('');};}
+if(t==='qr'){show('QR Code Generator',`${input('Text or URL','qrtext','text','https://example.com')}<button class="btn primary" id="go">Create QR code</button><div id="out" class="result">QR code will appear here.</div><p class="muted">This tool uses a third-party QR image service; do not enter private information.</p>`);$('#go').onclick=()=>{let v=$('#qrtext').value;if(!v.trim()){ $('#out').textContent='Enter text or a URL.';return;}let url='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(v);$('#out').innerHTML=`<img alt="Generated QR code" width="220" height="220" src="${url}"><br><a style="color:#9eb5ff" href="${url}" target="_blank" rel="noopener">Open / save QR image</a>`;};}
+if(t==='caption'){show('Caption Helper',`${input('Topic or mood','topic','text','e.g. weekend memories')}${input('Platform','platform','text','Instagram / Facebook')}<button class="btn primary" id="go">Build caption</button><div class="result" id="out"></div>`);$('#go').onclick=()=>{let topic=$('#topic').value.trim(),platform=$('#platform').value.trim()||'Social media';$('#out').textContent=topic?`✨ ${topic}\\n\\nEvery moment has a story. What do you think? 💭\\n\\n#${topic.replace(/\s+/g,'')} #${platform.replace(/\s+/g,'')}`:'Please enter a topic.';};}
+}
+</script>
+</body></html>
