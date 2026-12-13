@@ -344,6 +344,60 @@ function downloadPDF(bytes, filename) {
     console.error(error);
     alert("PDF compression failed: " + error.message);
   }
+} async function convertPDFtoJPG() {
+  try {
+    const file = document.getElementById("pdfToJpgFile").files[0];
+
+    if (!file) {
+      alert("Please select a PDF file.");
+      return;
+    }
+
+    if (!window.pdfjsLib) {
+      alert("PDF library is not loaded. Please refresh the page.");
+      return;
+    }
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const viewport = page.getViewport({ scale: 1.5 });
+
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+
+      await page.render({
+        canvasContext: context,
+        viewport: viewport
+      }).promise;
+
+      const image = canvas.toDataURL("image/jpeg", 0.90);
+
+      const link = document.createElement("a");
+      link.href = image;
+      link.download = "page-" + i + ".jpg";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+
+    alert("PDF converted into JPG images successfully!");
+
+  } catch (error) {
+    console.error(error);
+    alert("PDF to JPG failed: " + error.message);
+  }
 }
   </script>
 </body></html>
