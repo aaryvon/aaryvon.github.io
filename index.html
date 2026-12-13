@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head> 
-  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script> 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="AARYVON — free online tools for text, calculators, images and everyday tasks.">
 <meta name="theme-color" content="#0b1020">
@@ -100,7 +102,16 @@ $$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
 
   <button onclick="splitPDF()" style="background:#3b82f6;color:white;border:0;padding:12px 22px;border-radius:9px;width:100%;font-weight:bold;">Split PDF</button>
 </div>
+<!-- PDF COMPRESS TOOL -->
+<div class="tool-card" style="background:#171d2b;border:1px solid #303b50;border-radius:16px;padding:25px;text-align:center;">
+  <div style="font-size:42px;">🗜️</div>
+  <h3>PDF Compress</h3>
+  <p style="color:#aaa;">Reduce PDF file size</p>
 
+  <input type="file" id="compressFile" accept=".pdf,application/pdf" style="width:100%;margin:12px 0;color:white;">
+
+  <button onclick="compressPDF()" style="background:#f59e0b;color:white;border:0;padding:12px 22px;border-radius:9px;width:100%;font-weight:bold;">Compress PDF</button>
+</div>
   </div>
 </section>
   <script>
