@@ -111,6 +111,15 @@ $$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
   <input type="file" id="compressFile" accept=".pdf,application/pdf" style="width:100%;margin:12px 0;color:white;">
 
   <button onclick="compressPDF()" style="background:#f59e0b;color:white;border:0;padding:12px 22px;border-radius:9px;width:100%;font-weight:bold;">Compress PDF</button>
+</div> <!-- PDF TO JPG TOOL -->
+<div class="tool-card" style="background:#171d2b;border:1px solid #303b50;border-radius:16px;padding:25px;text-align:center;">
+  <div style="font-size:42px;">🖼️</div>
+  <h3>PDF to JPG</h3>
+  <p style="color:#aaa;">Convert PDF pages into JPG images</p>
+
+  <input type="file" id="pdfToJpgFile" accept=".pdf,application/pdf" style="width:100%;margin:12px 0;color:white;">
+
+  <button onclick="convertPDFtoJPG()" style="background:#8b5cf6;color:white;border:0;padding:12px 22px;border-radius:9px;width:100%;font-weight:bold;">Convert to JPG</button>
 </div>
   </div>
 </section>
