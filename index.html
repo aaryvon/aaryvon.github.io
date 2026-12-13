@@ -216,7 +216,7 @@ function downloadPDF(bytes, filename) {
       const start = Number(range[1]);
       const end = Number(range[2] || start);
 
-      if (start < 1  end > total  start > end) {
+      if (start < 1 || end > total || start > end) {
         throw new Error("Page number is outside the PDF.");
       }
 
