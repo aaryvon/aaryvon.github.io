@@ -248,6 +248,93 @@ function downloadPDF(bytes, filename) {
     alert(error.message || "PDF Split failed.");
     console.error(error);
   }
+} async function compressPDF() {
+  try {
+    const file = document.getElementById("compressFile").files[0];
+
+    if (!file) {
+      alert("Please select a PDF file.");
+      return;
+    }
+
+    if (!window.pdfjsLib || !window.jspdf) {
+      alert("PDF libraries are not loaded. Please refresh the page.");
+      return;
+    }
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const bytes = new Uint8Array(await file.arrayBuffer());
+
+    const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+
+    const { jsPDF } = window.jspdf;
+    let output = null;
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+
+      const originalViewport = page.getViewport({ scale: 1 });
+      const renderViewport = page.getViewport({ scale: 1.3 });
+
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+
+      canvas.width = Math.ceil(renderViewport.width);
+      canvas.height = Math.ceil(renderViewport.height);
+
+      await page.render({
+        canvasContext: context,
+        viewport: renderViewport
+      }).promise;
+
+      const image = canvas.toDataURL("image/jpeg", 0.65);
+
+      if (i === 1) {
+        output = new jsPDF({
+          unit: "pt",
+          format: [originalViewport.width, originalViewport.height],
+          compress: true
+        });
+      } else {
+        output.addPage([
+          originalViewport.width,
+          originalViewport.height
+        ]);
+      }
+
+      output.addImage(
+        image,
+        "JPEG",
+        0,
+        0,
+        originalViewport.width,
+        originalViewport.height,
+        undefined,
+        "FAST"
+      );
+
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+
+    const result = output.output("arraybuffer");
+
+    downloadPDF(new Uint8Array(result), "compressed.pdf");
+
+    const originalSize = (file.size / 1024 / 1024).toFixed(2);
+    const newSize = (result.byteLength / 1024 / 1024).toFixed(2);
+
+    alert(
+      "PDF compression completed!\nOriginal: " +
+      originalSize + " MB\nNew PDF: " + newSize + " MB"
+    );
+
+  } catch (error) {
+    console.error(error);
+    alert("PDF compression failed: " + error.message);
+  }
 }
   </script>
 </body></html>
