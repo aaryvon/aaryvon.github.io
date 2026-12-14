@@ -13,15 +13,15 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{width:min(1160px,92%);margin:auto}
 header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.logo{font-size:1.45rem;font-weight:900;letter-spacing:.15em}.logo span{color:var(--mint)}button,input,textarea{font:inherit}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}.hero{padding:66px 0 34px;max-width:800px}.eyebrow{color:var(--mint);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.03;letter-spacing:-.045em;margin:14px 0}.hero p{font-size:1.12rem;color:var(--muted);max-width:680px}.searchrow{display:flex;gap:10px;margin:25px 0 14px}.searchrow input,.field input,.field textarea{background:#0a1428;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px;width:100%;min-width:0}.searchrow input{flex:1}.stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.stats strong{color:var(--text)}.heading{margin:35px 0 14px}.heading h2{margin:0;font-size:1.5rem}.heading p{color:var(--muted);margin:4px 0}.chips{display:flex;gap:8px;overflow:auto;padding:6px 0 16px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}.chip.active{background:#2b3e67;color:white;border-color:#6e8bc8}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:55px}.tool{border:1px solid var(--line);background:linear-gradient(155deg,var(--panel),#10182a);border-radius:18px;padding:18px;min-height:180px;display:flex;flex-direction:column;transition:.18s}.tool:hover{transform:translateY(-3px);border-color:#718ec9}.emoji{font-size:1.7rem}.tool h3{margin:9px 0 4px}.tool p{color:var(--muted);font-size:.9rem;margin:0 0 14px;flex:1}.tool button{align-self:flex-start}.panel{display:none;background:linear-gradient(150deg,#192743,#10182a);border:1px solid #425779;border-radius:20px;padding:22px;margin:0 0 55px}.panel.open{display:block}.panel h2{margin:12px 0 4px}.desc,.note{color:var(--muted)}.field{display:grid;gap:6px;margin:12px 0}.field textarea{min-height:110px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.output{background:#091426;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;color:var(--mint);overflow-wrap:anywhere;min-height:44px}.output img{max-width:100%;height:auto;background:white;border-radius:8px}.hide{display:none!important}footer{border-top:1px solid #ffffff18;padding:28px 0 40px;color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool{padding:14px;min-height:190px}.hero{padding:44px 0 25px}.searchrow{flex-wrap:wrap}.searchrow .btn{width:100%}}@media(max-width:390px){.grid{grid-template-columns:1fr}.tool{min-height:145px}}
-</style></head><body><div class="wrap">
+.field select{background:#0a1428;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px;width:100%;min-width:0}.field textarea{resize:vertical}.output{white-space:pre-wrap}.btn:disabled{opacity:.6;cursor:wait}</style></head><body><div class="wrap">
 <header><div class="logo">AARY<span>VON</span></div><button class="btn" id="lang">हिन्दी</button></header>
 <main><section class="hero"><div class="eyebrow" data-en="Free online tools · No sign-up" data-hi="मुफ़्त ऑनलाइन टूल्स · साइन-अप की जरूरत नहीं">Free online tools · No sign-up</div>
 <h1 data-en="Make everyday tasks feel effortless." data-hi="रोज़मर्रा के काम अब और आसान।">Make everyday tasks feel effortless.</h1>
 <p data-en="A growing collection of simple, smart tools for work, study and everyday life. Fast, useful and easy to use." data-hi="काम, पढ़ाई और रोज़मर्रा की ज़िंदगी के लिए आसान और उपयोगी टूल्स। तेज़, सरल और इस्तेमाल में आसान।">A growing collection of simple, smart tools for work, study and everyday life. Fast, useful and easy to use.</p>
 <div class="searchrow"><input id="search" placeholder="Search tools..." aria-label="Search tools"><button class="btn primary" id="find">Find a tool</button></div>
-<div class="stats"><span><strong>18</strong> useful tools</span><span><strong>Free</strong> to use</span><span><strong>Mobile</strong> friendly</span></div></section>
+<div class="stats"><span><strong>24</strong> useful tools</span><span><strong>Free</strong> to use</span><span><strong>Mobile</strong> friendly</span></div></section>
 <section id="tools"><div class="heading"><h2 data-en="Explore all tools" data-hi="सभी टूल्स देखें">Explore all tools</h2><p data-en="Choose a tool and get started instantly." data-hi="कोई टूल चुनें और तुरंत इस्तेमाल करें।">Choose a tool and get started instantly.</p></div>
-<div class="chips"><button class="chip active" data-cat="all">All</button><button class="chip" data-cat="text">Text</button><button class="chip" data-cat="calculator">Calculators</button><button class="chip" data-cat="generator">Generators</button><button class="chip" data-cat="image">Image</button></div>
+<div class="chips"><button class="chip active" data-cat="all">All</button><button class="chip" data-cat="text">Text</button><button class="chip" data-cat="calculator">Calculators</button><button class="chip" data-cat="generator">Generators</button><button class="chip" data-cat="image">Image</button><button class="chip" data-cat="ai">AI</button></div>
 <div class="grid">
 <article class="tool" data-name="word counter" data-cat="text"><div class="emoji">📝</div><h3>Word Counter</h3><p>Count words, characters and sentences.</p><button class="btn" data-tool="words">Use tool →</button></article>
 <article class="tool" data-name="case converter" data-cat="text"><div class="emoji">🔠</div><h3>Case Converter</h3><p>Convert text to upper, lower or title case.</p><button class="btn" data-tool="case">Use tool →</button></article>
@@ -40,7 +40,15 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 <article class="tool" data-name="image compressor" data-cat="image"><div class="emoji">🖼️</div><h3>Image Compressor</h3><p>Compress an image in your browser.</p><button class="btn" data-tool="compress">Use tool →</button></article>
 <article class="tool" data-name="image resizer" data-cat="image"><div class="emoji">📐</div><h3>Image Resizer</h3><p>Resize an image to custom dimensions.</p><button class="btn" data-tool="resize">Use tool →</button></article>
 <article class="tool" data-name="text to speech" data-cat="text"><div class="emoji">🔊</div><h3>Text to Speech</h3><p>Listen to text with browser voices.</p><button class="btn" data-tool="speech">Use tool →</button></article>
-<article class="tool" data-name="date difference calculator" data-cat="calculator"><div class="emoji">📅</div><h3>Date Difference</h3><p>Count days between two dates.</p><button class="btn" data-tool="datediff">Use tool →</button></article>
+<article class="tool" data-name="date difference calculator" data-cat="calculator"><div class="emoji">📅</div><h3>Date Difference</h3><p>Count days between two dates.</p><button class="btn" data-tool="datediff">Use tool →</button></article> 
+  <article class="tool" data-name="speech to text voice typing" data-cat="text"><div class="emoji">🎤</div><h3>Speech to Text</h3><p>Speak and get text instantly.</p><button class="btn" data-tool="stt">Use tool →</button></article>
+<article class="tool" data-name="ai writing tool" data-cat="ai"><div class="emoji">✍️</div><h3>AI Writing Tool</h3><p>Write emails, posts and essays with AI.</p><button class="btn" data-tool="aiwrite">Use tool →</button></article>
+<article class="tool" data-name="ai translation" data-cat="ai"><div class="emoji">🌐</div><h3>AI Translation</h3><p>Translate text into many languages.</p><button class="btn" data-tool="aitranslate">Use tool →</button></article>
+<article class="tool" data-name="ai code assistant" data-cat="ai"><div class="emoji">💻</div><h3>AI Code Assistant</h3><p>Get help with code and bugs.</p><button class="btn" data-tool="aicode">Use tool →</button></article>
+<article class="tool" data-name="ai resume maker" data-cat="ai"><div class="emoji">📄</div><h3>AI Resume Maker</h3><p>Create a professional resume.</p><button class="btn" data-tool="airesume">Use tool →</button></article>
+  <article class="tool" data-name="aaryvon ai chatbot assistant" data-cat="ai"><div class="emoji">🤖</div><h3>AARYVON AI Chatbot</h3><p>Chat with AI in Hindi or English.</p><button class="btn" data-tool="aichat">Use tool →</button></article><article class="tool" data-name="resume builder cv maker pdf" data-cat="ai"><div class="emoji">📝</div><h3>Resume Builder</h3><p>Make a resume with templates and download PDF.</p><a class="btn" href="resume.html" style="display:inline-block;text-decoration:none">Open →</a></article>
+  <article class="tool" data-name="ai script writer youtube reel video script" data-cat="ai"><div class="emoji">🎬</div><h3>AI Script Writer</h3><p>Write scripts for YouTube, reels and ads.</p><a class="btn" href="script.html" style="display:inline-block;text-decoration:none">Open →</a></article>
+<article class="tool" data-name="cover letter maker pdf application" data-cat="ai"><div class="emoji">✉️</div><h3>Cover Letter Maker</h3><p>Write a cover letter with AI and download PDF.</p><a class="btn" href="cover.html" style="display:inline-block;text-decoration:none">Open →</a></article>
 </div></section>
 <section class="panel" id="panel"><button class="btn" id="close" style="float:right">Close ✕</button><div id="toolbody"></div></section>
 </main><footer><div class="foot"><span>© <span id="year"></span> AARYVON · Smart tools for everyone</span><span>Free tools. Simple solutions.</span></div><p class="note">Calculators provide estimates only. QR generation requires an internet connection. Image processing happens in your browser.</p></footer></div>
@@ -51,7 +59,14 @@ function filter(){let q=$('#search').value.toLowerCase();$$('.tool').forEach(e=>
 $('#search').oninput=filter;$('#find').onclick=filter;$$('.chip').forEach(b=>b.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.cat;filter()});
 const panel=$('#panel'),body=$('#toolbody');$('#close').onclick=()=>panel.classList.remove('open');
 const inp=(label,id,type='number',ph='')=>`<label class="field">${label}<input id="${id}" type="${type}" placeholder="${ph}"></label>`,txt=(label,id)=>`<label class="field">${label}<textarea id="${id}"></textarea></label>`,out='<div class="output" id="out" aria-live="polite"></div>';
-function show(title,desc,html,setup){body.innerHTML=`<h2>${title}</h2><p class="desc">${desc}</p>${html}`;panel.classList.add('open');panel.scrollIntoView({behavior:'smooth'});if(setup)setup()}
+const AI_URL='https://withered-pine-f129.desichaosdiary.workers.dev';
+const AI={
+ aiwrite:{title:'AI Writing Tool',desc:'Write emails, posts, essays and more.',tool:'write',label:'What should I write?'},
+ aitranslate:{title:'AI Translation',desc:'Translate text into another language.',tool:'translate',label:'Text to translate'},
+ aicode:{title:'AI Code Assistant',desc:'Ask coding questions or get code.',tool:'code',label:'Your coding question'},
+ airesume:{title:'AI Resume Maker',desc:'Enter your details and get a resume.',tool:'resume',label:'Name, education, skills, experience'}
+};
+  function show(title,desc,html,setup){body.innerHTML=`<h2>${title}</h2><p class="desc">${desc}</p>${html}`;panel.classList.add('open');panel.scrollIntoView({behavior:'smooth'});if(setup)setup()}
 function openTool(t){
 if(t==='words'||t==='chars')show(t==='words'?'Word Counter':'Character Counter','Type or paste your text.',txt('Your text','v')+out,()=>$('#v').oninput=()=>{let s=$('#v').value;$('#out').textContent=t==='words'?`Words: ${s.trim()?s.trim().split(/\s+/).length:0} · Characters: ${s.length} · Sentences: ${(s.match(/[.!?]+/g)||[]).length}`:`Characters: ${s.length} · Without spaces: ${s.replace(/\s/g,'').length}`});
 if(t==='case')show('Case Converter','Convert text in one tap.',txt('Your text','v')+`<div class="actions"><button class="btn" id="up">UPPERCASE</button><button class="btn" id="lo">lowercase</button><button class="btn" id="ti">Title Case</button></div>${out}`,()=>{$('#up').onclick=()=>$('#out').textContent=$('#v').value.toUpperCase();$('#lo').onclick=()=>$('#out').textContent=$('#v').value.toLowerCase();$('#ti').onclick=()=>$('#out').textContent=$('#v').value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())});
@@ -69,6 +84,109 @@ if(t==='caption')show('Caption Helper','Template-based helper, not AI-generated.
 if(t==='compress'||t==='resize')show(t==='compress'?'Image Compressor':'Image Resizer','Select an image. Processing happens in your browser.',`<label class="field">Choose image<input id="file" type="file" accept="image/*"></label>${t==='resize'?inp('Width in pixels','w')+inp('Height in pixels','h'):inp('JPEG quality (10–100)','q')}<button class="btn primary" id="go">Process image</button>${out}`,()=>$('#go').onclick=()=>{let f=$('#file').files[0];if(!f)return $('#out').textContent='Choose an image first.';let im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{let c=document.createElement('canvas'),w=im.width,h=im.height;if(t==='resize'){w=Math.max(1,+$('#w').value||w);h=Math.max(1,+$('#h').value||h)}c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let quality=t==='compress'?Math.min(1,Math.max(.1,(+$('#q').value||75)/100)):.9;c.toBlob(blob=>{let link=URL.createObjectURL(blob);$('#out').innerHTML=`New file: ${(blob.size/1024).toFixed(1)} KB<br><a href="${link}" download="aaryvon-image.jpg">Download processed image</a><br><img alt="Processed preview" src="${link}">`},'image/jpeg',quality);URL.revokeObjectURL(url)};im.src=url});
 if(t==='speech')show('Text to Speech','Uses speech voices available in your browser.',txt('Text to read','v')+`<button class="btn primary" id="go">Speak</button> <button class="btn" id="stop">Stop</button>${out}`,()=>{$('#go').onclick=()=>{if(!('speechSynthesis'in window))return $('#out').textContent='Not supported in this browser.';speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($('#v').value))};$('#stop').onclick=()=>speechSynthesis.cancel()});
 if(t==='datediff')show('Date Difference','Find the number of days between two dates.',inp('Start date','a','date')+inp('End date','b','date')+`<button class="btn primary" id="go">Calculate days</button>${out}`,()=>$('#go').onclick=()=>{let a=new Date($('#a').value),b=new Date($('#b').value);if(!$('#a').value||!$('#b').value)return $('#out').textContent='Choose both dates.';$('#out').textContent=`${Math.abs(Math.round((b-a)/86400000))} days`});
+/*if(t==='stt')show('Speech to Text','Speak and get text. Works best in Chrome.',
+<label class="field">Language<select id="slang"><option value="hi-IN">हिन्दी</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select></label><button class="btn primary" id="go">Start listening</button> <button class="btn" id="stop">Stop</button>${out},
+()=>{let r=null,fin='';
+$('#go').onclick=()=>{const SR=window.SpeechRecognition??window.webkitSpeechRecognition;
+if(!SR){$('#out').textContent='Not supported in this browser. Try Chrome.';return}
+r=new SR();r.lang=$('#slang').value;r.continuous=true;r.interimResults=true;fin='';
+r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const s=e.results[i][0].transcript;if(e.results[i].isFinal){fin+=s+' '}else{tmp+=s}}$('#out').textContent=fin+tmp};
+r.onerror=e=>{$('#out').textContent='Error: '+e.error};
+r.start();$('#out').textContent='Listening...'};
+$('#stop').onclick=()=>{if(r)r.stop()}});
+
+if(AI[t]){const c=AI[t];
+show(c.title,c.desc,
+(t==='aitranslate'?<label class="field">Translate to<select id="slang"><option>Hindi</option><option>English</option><option>Marathi</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Gujarati</option><option>Urdu</option></select></label>:'')
++txt(c.label,'v')+<button class="btn primary" id="go">Generate</button>${out},
+()=>{$('#go').onclick=async()=>{
+ let v=$('#v').value.trim();
+ if(!v){$('#out').textContent='Please enter some text first.';return}
+ if(t==='aitranslate'){v='Translate to '+$('#slang').value+':\n'+v}
+ $('#go').disabled=true;$('#out').textContent='Thinking...';
+ try{
+  const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:v,tool:c.tool})});
+  const d=await r.json();
+  $('#out').textContent=d.text??d.error??'No response.';
+ }catch(e){$('#out').textContent='Network error. Please try again.'}
+ $('#go').disabled=false;
+}});}
+*/
+  if(t==='stt'){
+show('Speech to Text','Speak and get text. Works best in Chrome.',
+'<label class="field">Language<select id="slang"><option value="hi-IN">हिन्दी</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select></label><button class="btn primary" id="go">Start listening</button> <button class="btn" id="stop">Stop</button>'+out,
+function(){
+let r=null,fin='';
+$('#go').onclick=function(){
+let SR=window.SpeechRecognition??window.webkitSpeechRecognition;
+if(!SR){$('#out').textContent='Not supported in this browser. Try Chrome.';return}
+r=new SR();r.lang=$('#slang').value;r.continuous=true;r.interimResults=true;fin='';
+r.onresult=function(e){let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){let s=e.results[i][0].transcript;if(e.results[i].isFinal){fin+=s+' '}else{tmp+=s}}$('#out').textContent=fin+tmp};
+r.onerror=function(e){$('#out').textContent='Error: '+e.error};
+r.start();$('#out').textContent='Listening...';
+};
+$('#stop').onclick=function(){if(r){r.stop()}};
+});
+}
+if(AI[t]){
+let c=AI[t];
+let extra='';
+if(t==='aitranslate'){extra='<label class="field">Translate to<select id="slang"><option>Hindi</option><option>English</option><option>Marathi</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Gujarati</option><option>Urdu</option></select></label>'}
+show(c.title,c.desc,extra+txt(c.label,'v')+'<button class="btn primary" id="go">Generate</button>'+out,
+function(){
+$('#go').onclick=async function(){
+let v=$('#v').value.trim();
+if(!v){$('#out').textContent='Please enter some text first.';return}
+if(t==='aitranslate'){v='Translate to '+$('#slang').value+':\n'+v}
+$('#go').disabled=true;$('#out').textContent='Thinking...';
+try{
+let r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:v,tool:c.tool})});
+let d=await r.json();
+$('#out').textContent=d.text??d.error??'No response.';
+}catch(e){$('#out').textContent='Network error. Please try again.'}
+$('#go').disabled=false;
+};
+});
+}
+if(t==='aichat'){
+show('AARYVON AI Chatbot','Ask anything in Hindi, Hinglish or English.',
+'<div id="chatlog" class="output" style="min-height:160px;max-height:320px;overflow:auto;color:#f5f7ff"></div><label class="field">Your message<input id="chatin" type="text" placeholder="Type here..."></label><button class="btn primary" id="go">Send</button> <button class="btn" id="clr">Clear</button>',
+function(){
+let hist=[];
+function add(who,txt){
+let d=document.createElement('div');
+d.style.margin='8px 0';
+let b=document.createElement('strong');
+b.textContent=who+': ';
+let s=document.createElement('span');
+s.textContent=txt;
+d.appendChild(b);d.appendChild(s);
+$('#chatlog').appendChild(d);
+$('#chatlog').scrollTop=$('#chatlog').scrollHeight;
+return s;
+}
+async function send(){
+let m=$('#chatin').value.trim();
+if(!m){return}
+$('#chatin').value='';
+add('You',m);
+hist.push('User: '+m.slice(0,500));
+hist=hist.slice(-6);
+let wait=add('AI','Thinking...');
+$('#go').disabled=true;
+try{
+let r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:hist.join('\n'),tool:'chat'})});
+let d=await r.json();
+wait.textContent=d.text??d.error??'No response.';
+if(d.text){hist.push('AI: '+d.text.slice(0,500))}
+}catch(e){wait.textContent='Network error. Please try again.'}
+$('#go').disabled=false;
+}
+$('#go').onclick=send;
+$('#chatin').onkeydown=function(e){if(e.key==='Enter'){send()}};
+$('#clr').onclick=function(){hist=[];$('#chatlog').textContent=''};
+});
+}
 }
 $$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
 </script><section id="pdf-tools" class="tools-section" style="padding:30px 15px;">
