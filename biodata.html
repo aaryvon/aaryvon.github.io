@@ -450,11 +450,11 @@ const groups = [
       let label = field[1];
       if (hindi) label = hindiLabels[label] || label;
 
-      rows += <tr><td>${escapeHTML(label)}</td><td>${escapeHTML(value).replace(/\n/g,"<br>")}</td></tr>;
+      rows += DIL0;
     });
 
     if (rows) {
-      html += <h2>${escapeHTML(group.title)}</h2><table>${rows}</table>;
+      html += DIL1DIL2;
     }
   });
 
