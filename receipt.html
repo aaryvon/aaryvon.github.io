@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Receipt Maker - AARYVON</title>
+<meta name="description" content="Free payment receipt and rent receipt maker with amount in words. Download as PDF.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.resume{width:794px;min-height:1123px;background:#fff;color:#1b1f2a;transform-origin:top left;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif;font-size:14px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:44px 48px}
+.i-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.i-biz h1{margin:0;font-size:26px;line-height:1.2}
+.i-biz div{color:#4a5263;white-space:pre-wrap}
+.i-meta{text-align:right}
+.i-title{font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--ac);margin:0}
+.i-meta div{color:#4a5263}
+.i-meta b{color:#1b1f2a}
+.r-amt{margin:26px 0 8px;display:inline-block;border:2px solid var(--ac);border-radius:10px;padding:10px 22px;font-size:28px;font-weight:800;color:var(--ac)}
+.r-rows{margin-top:12px}
+.r-row{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid #e3e7ef}
+.r-k{color:#5b6475;font-weight:600}
+.r-v{white-space:pre-wrap;overflow-wrap:anywhere}
+.r-text{margin:22px 0 0;line-height:1.8}
+.r-sign{margin-top:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.r-stamp{width:90px;height:70px;border:1px dashed #9aa3b5;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#7a8396}
+.r-sign span.s{display:inline-block;border-top:1px solid #8a93a6;padding-top:4px;min-width:190px;text-align:center;color:#4a5263}
+.r-note{margin-top:22px;color:#4a5263;white-space:pre-wrap}
+
+.t-modern.resume{padding:0}
+.t-modern .i-top{background:var(--ac);color:#fff;padding:34px 48px 24px}
+.t-modern .i-biz div,.t-modern .i-meta div,.t-modern .i-meta b{color:#fff;opacity:.95}
+.t-modern .i-title{color:#fff}
+.t-modern .i-rest{padding:0 48px 44px}
+.t-classic .i-top{border-bottom:2px solid var(--ac);padding-bottom:14px}
+.t-classic .i-biz h1{font-family:Georgia,serif}
+
+@media(min-width:900px){
+ .layout{grid-template-columns:430px minmax(0,1fr);align-items:start}
+ .tabs{display:none}
+ .pane-form,.pane-preview{display:block!important}
+ .pane-preview{position:sticky;top:12px}
+}
+@media(max-width:899px){
+ body.mode-form .pane-preview{display:none}
+ body.mode-prev .pane-form{display:none}
+ .pv-bar{display:none}
+}
+@page{size:A4;margin:8mm 0}
+@media print{
+ html,body{background:#fff!important}
+ .noprint{display:none!important}
+ .wrap{width:auto;margin:0;padding:0}
+ .layout{display:block}
+ .pane-preview{display:block!important;position:static}
+ #pv-outer{height:auto!important;overflow:visible!important;border:0;border-radius:0;background:#fff}
+ #resume{transform:none!important;width:210mm;min-height:0}
+}
+</style></head>
+<body class="mode-form">
+<header class="noprint"><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro noprint"><h1>Free Receipt Maker</h1><p>Payment receipt ya rent receipt (kiraye ki raseed) banayein aur PDF download karein.</p></div>
+ <div class="tabs noprint">
+  <button class="btn tab active" id="tab-form" type="button">Edit</button>
+  <button class="btn tab" id="tab-prev" type="button">Preview</button>
+  <button class="btn primary" id="dl2" type="button">Download PDF</button>
+ </div>
+ <div class="layout">
+  <section class="pane-form noprint">
+   <div class="grid2">
+    <label class="field">Receipt type<select id="type"><option value="pay">Payment Receipt</option><option value="rent">Rent Receipt</option></select></label>
+    <label class="field">Design<select id="tpl"><option value="classic">Classic</option><option value="modern">Modern</option></select></label>
+    <label class="field">Colour<input type="color" id="clr" value="#1f4e8c"></label>
+    <label class="field">Currency<select id="cur"><option value="₹">₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option></select></label>
+   </div>
+   <div id="fields"></div>
+   <div class="row" style="margin-top:18px"><button class="btn small danger" id="reset" type="button">Clear everything</button></div>
+   <p class="note">Aapki jaankari sirf aapke browser mein rehti hai, kisi server par upload nahi hoti. Rent receipt me landlord ka PAN tab zaroori ho sakta hai jab saal ka kiraya 1 lakh se zyada ho. Tax ke niyam badalte rehte hain, zaroorat ho to apne CA se confirm karein.</p>
+  </section>
+  <section class="pane-preview">
+   <div class="pv-bar noprint"><button class="btn primary" id="dl" type="button">Download PDF</button><span class="hint">Print window mein "Save as PDF" chunein.</span></div>
+   <div id="pv-outer"><div id="resume" class="resume"></div></div>
+  </section>
+ </div>
+</main>
+<script>
+(function(){
+var KEY='aaryvon_receipt_v1';
+var ORIG=document.title;
+function today(){try{return new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}}
+
+var SAMPLE={type:'pay',template:'classic',color:'#1f4e8c',cur:'₹',bname:'Aarav Digital Services',baddr:'12, MG Road, Pune, Maharashtra 411001',bphone:'+91 98765 43210',bpan:'',no:'RCPT-001',date:today(),from:'BrightPath Media',amount:'15000',mode:'UPI',ref:'UPI Ref: 123456789012',purpose:'Social media management for November',period:'',property:'',notes:'Thank you for your payment.'};
+var BLANK={type:'pay',template:'classic',color:'#1f4e8c',cur:'₹',bname:'',baddr:'',bphone:'',bpan:'',no:'RCPT-001',date:today(),from:'',amount:'',mode:'Cash',ref:'',purpose:'',period:'',property:'',notes:''};
+
+/* key, label for pay, label for rent, tag, only-for-type */
+var FIELDS=[
+ ['bname','Received by (your name / business)','Landlord name','input',''],
+ ['baddr','Your address','Landlord address','textarea',''],
+ ['bphone','Phone / Email','Phone / Email','input',''],
+ ['bpan','','Landlord PAN (optional)','input','rent'],
+ ['no','Receipt number','Receipt number','input',''],
+ ['date','Date','Date','input',''],
+ ['from','Received from','Tenant name','input',''],
+ ['amount','Amount','Rent amount','number',''],
+ ['mode','Payment mode','Payment mode','select',''],
+ ['ref','Reference / transaction no (optional)','Reference / transaction no (optional)','input',''],
+ ['purpose','Payment for','','textarea','pay'],
+ ['property','','Rented property address','textarea','rent'],
+ ['period','','Rent period (e.g. April 2026)','input','rent'],
+ ['notes','Notes (optional)','Notes (optional)','textarea','']
+];
+var MODES=['Cash','UPI','Bank transfer','Cheque','Card','Online'];
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function $(s){return document.querySelector(s)}
+function el(tag,cls,text){
+ var e=document.createElement(tag);
+ if(cls){e.className=cls}
+ if(text!==undefined&&text!==''){e.textContent=text}
+ return e;
+}
+function load(){
+ try{
+  var t=localStorage.getItem(KEY);
+  if(t){var o=JSON.parse(t);if(o&&typeof o.amount==='string'){return o}}
+ }catch(e){}
+ return clone(SAMPLE);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();
+
+function buildFields(){
+ var box=$('#fields');
+ box.textContent='';
+ var rent=S.type==='rent';
+ FIELDS.forEach(function(f){
+  var k=f[0];
+  if(f[4]==='rent'&&!rent){return}
+  if(f[4]==='pay'&&rent){return}
+  var label=rent?f[2]:f[1];
+  var l=el('label','field',label);
+  var i;
+  if(f[3]==='textarea'){i=document.createElement('textarea')}
+  else if(f[3]==='select'){
+   i=document.createElement('select');
+   MODES.forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=m;i.appendChild(o)});
+  }else{
+   i=document.createElement('input');
+   i.type=f[3]==='number'?'number':'text';
+   if(f[3]==='number'){i.step='any';i.inputMode='decimal'}
+  }
+  i.value=S[k];
+  var ev=f[3]==='select'?'change':'input';
+  i.addEventListener(ev,function(){S[k]=i.value;update()});
+  l.appendChild(i);
+  box.appendChild(l);
+ });
+}
+
+/* ---------- numbers ---------- */
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function money(n){
+ return S.cur+' '+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+var ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+var TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function two(n){return n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?' '+ONES[n%10]:'')}
+function words(n){
+ if(n===0){return 'Zero'}
+ var parts=[];
+ var cr=Math.floor(n/10000000);n=n%10000000;
+ var lk=Math.floor(n/100000);n=n%100000;
+ var th=Math.floor(n/1000);n=n%1000;
+ var h=Math.floor(n/100);var r=n%100;
+ if(cr){parts.push((cr<100?two(cr):words(cr))+' Crore')}
+ if(lk){parts.push(two(lk)+' Lakh')}
+ if(th){parts.push(two(th)+' Thousand')}
+ if(h){parts.push(ONES[h]+' Hundred')}
+ if(r){parts.push(two(r))}
+ return parts.join(' ');
+}
+function inWords(total){
+ var r=Math.floor(total);
+ var p=Math.round((total-r)*100);
+ var s='Rupees '+words(r);
+ if(p>0){s+=' and '+two(p)+' Paise'}
+ return s+' Only';
+}
+
+/* ---------- preview ---------- */
+function row(parent,k,v){
+ if(!v.trim()){return}
+ var r=el('div','r-row');
+ r.appendChild(el('span','r-k',k));
+ r.appendChild(el('span','r-v',v.trim()));
+ parent.appendChild(r);
+}
+function render(){
+ var r=$('#resume');
+ var rent=S.type==='rent';
+ r.className='resume t-'+S.template;
+ r.style.setProperty('--ac',S.color);
+ r.textContent='';
+ var amt=num(S.amount);
+
+ var top=el('div','i-top');
+ var biz=el('div','i-biz');
+ biz.appendChild(el('h1','',S.bname.trim()?S.bname.trim():(rent?'Landlord Name':'Your Business')));
+ [S.baddr,S.bphone].forEach(function(x){if(x.trim()){biz.appendChild(el('div','',x.trim()))}});
+ if(rent&&S.bpan.trim()){biz.appendChild(el('div','','PAN: '+S.bpan.trim()))}
+ var meta=el('div','i-meta');
+ meta.appendChild(el('h2','i-title',rent?'RENT RECEIPT':'PAYMENT RECEIPT'));
+ var m1=el('div','');
+ m1.appendChild(document.createTextNode('No: '));
+ m1.appendChild(el('b','',S.no));
+ meta.appendChild(m1);
+ if(S.date.trim()){meta.appendChild(el('div','','Date: '+S.date.trim()))}
+ top.appendChild(biz);
+ top.appendChild(meta);
+ r.appendChild(top);
+
+ var rest=el('div','i-rest');
+ r.appendChild(rest);
+ rest.appendChild(el('div','r-amt',money(amt)));
+ var rows=el('div','r-rows');
+ row(rows,rent?'Received from (Tenant)':'Received from',S.from);
+ if(S.cur==='₹'&&amt>0){row(rows,'Amount in words',inWords(amt))}
+ row(rows,'Payment mode',S.mode);
+ row(rows,'Reference',S.ref);
+ if(rent){
+  row(rows,'Property',S.property);
+  row(rows,'Rent period',S.period);
+ }else{
+  row(rows,'Payment for',S.purpose);
+ }
+ rest.appendChild(rows);
+
+ var who=S.from.trim()?S.from.trim():'the payer';
+ var t;
+ if(rent){
+  t='Received '+money(amt)+' from '+who+' as rent'+(S.period.trim()?' for '+S.period.trim():'')+(S.property.trim()?' of the property at '+S.property.trim():'')+'.';
+ }else{
+  t='Received with thanks '+money(amt)+' from '+who+(S.purpose.trim()?' towards '+S.purpose.trim():'')+'.';
+ }
+ rest.appendChild(el('p','r-text',t));
+ if(S.notes.trim()){rest.appendChild(el('div','r-note',S.notes.trim()))}
+
+ var sg=el('div','r-sign');
+ var st=el('div','r-stamp','');
+ st.textContent=rent?'Revenue stamp (if applicable)':'';
+ if(rent){sg.appendChild(st)}else{sg.appendChild(el('div',''))}
+ var sp=el('div','');
+ sp.appendChild(el('span','s',rent?'Landlord signature':'Authorised signature'));
+ sg.appendChild(sp);
+ rest.appendChild(sg);
+}
+function fit(){
+ var out=$('#pv-outer');
+ var r=$('#resume');
+ var w=out.clientWidth;
+ if(w<50){return}
+ var sc=Math.min(1,w/794);
+ r.style.transform='scale('+sc+')';
+ out.style.height=Math.ceil(r.offsetHeight*sc)+'px';
+}
+function update(){
+ save();
+ render();
+ fit();
+}
+
+/* ---------- controls ---------- */
+function setMode(m){
+ document.body.className='mode-'+m;
+ $('#tab-form').classList.toggle('active',m==='form');
+ $('#tab-prev').classList.toggle('active',m==='prev');
+ if(m==='prev'){fit()}
+}
+function download(){
+ document.title='Receipt '+S.no;
+ window.print();
+}
+function buildAll(){
+ buildFields();
+ $('#type').value=S.type;
+ $('#tpl').value=S.template;
+ $('#clr').value=S.color;
+ $('#cur').value=S.cur;
+}
+function setup(){
+ $('#type').addEventListener('change',function(){S.type=$('#type').value;buildFields();update()});
+ $('#tpl').addEventListener('change',function(){S.template=$('#tpl').value;update()});
+ $('#clr').addEventListener('input',function(){S.color=$('#clr').value;update()});
+ $('#cur').addEventListener('change',function(){S.cur=$('#cur').value;update()});
+ $('#reset').addEventListener('click',function(){
+  if(confirm('Saari jaankari saaf karein?')){S=clone(BLANK);buildAll();update()}
+ });
+ $('#tab-form').addEventListener('click',function(){setMode('form')});
+ $('#tab-prev').addEventListener('click',function(){setMode('prev')});
+ $('#dl').addEventListener('click',download);
+ $('#dl2').addEventListener('click',download);
+ window.addEventListener('resize',fit);
+ window.addEventListener('afterprint',function(){document.title=ORIG});
+}
+
+buildAll();
+setup();
+update();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+})();
+</script>
+</body></html>
