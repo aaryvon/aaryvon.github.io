@@ -146,6 +146,45 @@ $('#go').disabled=false;
 };
 });
 }
+if(t==='aichat'){
+show('AARYVON AI Chatbot','Ask anything in Hindi, Hinglish or English.',
+'<div id="chatlog" class="output" style="min-height:160px;max-height:320px;overflow:auto;color:#f5f7ff"></div><label class="field">Your message<input id="chatin" type="text" placeholder="Type here..."></label><button class="btn primary" id="go">Send</button> <button class="btn" id="clr">Clear</button>',
+function(){
+let hist=[];
+function add(who,txt){
+let d=document.createElement('div');
+d.style.margin='8px 0';
+let b=document.createElement('strong');
+b.textContent=who+': ';
+let s=document.createElement('span');
+s.textContent=txt;
+d.appendChild(b);d.appendChild(s);
+$('#chatlog').appendChild(d);
+$('#chatlog').scrollTop=$('#chatlog').scrollHeight;
+return s;
+}
+async function send(){
+let m=$('#chatin').value.trim();
+if(!m){return}
+$('#chatin').value='';
+add('You',m);
+hist.push('User: '+m.slice(0,500));
+hist=hist.slice(-6);
+let wait=add('AI','Thinking...');
+$('#go').disabled=true;
+try{
+let r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:hist.join('\n'),tool:'chat'})});
+let d=await r.json();
+wait.textContent=d.text??d.error??'No response.';
+if(d.text){hist.push('AI: '+d.text.slice(0,500))}
+}catch(e){wait.textContent='Network error. Please try again.'}
+$('#go').disabled=false;
+}
+$('#go').onclick=send;
+$('#chatin').onkeydown=function(e){if(e.key==='Enter'){send()}};
+$('#clr').onclick=function(){hist=[];$('#chatlog').textContent=''};
+});
+}
 }
 $$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
 </script><section id="pdf-tools" class="tools-section" style="padding:30px 15px;">
