@@ -82,7 +82,7 @@ if(t==='caption')show('Caption Helper','Template-based helper, not AI-generated.
 if(t==='compress'||t==='resize')show(t==='compress'?'Image Compressor':'Image Resizer','Select an image. Processing happens in your browser.',`<label class="field">Choose image<input id="file" type="file" accept="image/*"></label>${t==='resize'?inp('Width in pixels','w')+inp('Height in pixels','h'):inp('JPEG quality (10–100)','q')}<button class="btn primary" id="go">Process image</button>${out}`,()=>$('#go').onclick=()=>{let f=$('#file').files[0];if(!f)return $('#out').textContent='Choose an image first.';let im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{let c=document.createElement('canvas'),w=im.width,h=im.height;if(t==='resize'){w=Math.max(1,+$('#w').value||w);h=Math.max(1,+$('#h').value||h)}c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let quality=t==='compress'?Math.min(1,Math.max(.1,(+$('#q').value||75)/100)):.9;c.toBlob(blob=>{let link=URL.createObjectURL(blob);$('#out').innerHTML=`New file: ${(blob.size/1024).toFixed(1)} KB<br><a href="${link}" download="aaryvon-image.jpg">Download processed image</a><br><img alt="Processed preview" src="${link}">`},'image/jpeg',quality);URL.revokeObjectURL(url)};im.src=url});
 if(t==='speech')show('Text to Speech','Uses speech voices available in your browser.',txt('Text to read','v')+`<button class="btn primary" id="go">Speak</button> <button class="btn" id="stop">Stop</button>${out}`,()=>{$('#go').onclick=()=>{if(!('speechSynthesis'in window))return $('#out').textContent='Not supported in this browser.';speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($('#v').value))};$('#stop').onclick=()=>speechSynthesis.cancel()});
 if(t==='datediff')show('Date Difference','Find the number of days between two dates.',inp('Start date','a','date')+inp('End date','b','date')+`<button class="btn primary" id="go">Calculate days</button>${out}`,()=>$('#go').onclick=()=>{let a=new Date($('#a').value),b=new Date($('#b').value);if(!$('#a').value||!$('#b').value)return $('#out').textContent='Choose both dates.';$('#out').textContent=`${Math.abs(Math.round((b-a)/86400000))} days`});
-if(t==='stt')show('Speech to Text','Speak and get text. Works best in Chrome.',
+/*if(t==='stt')show('Speech to Text','Speak and get text. Works best in Chrome.',
 <label class="field">Language<select id="slang"><option value="hi-IN">हिन्दी</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select></label><button class="btn primary" id="go">Start listening</button> <button class="btn" id="stop">Stop</button>${out},
 ()=>{let r=null,fin='';
 $('#go').onclick=()=>{const SR=window.SpeechRecognition??window.webkitSpeechRecognition;
@@ -109,6 +109,43 @@ show(c.title,c.desc,
  }catch(e){$('#out').textContent='Network error. Please try again.'}
  $('#go').disabled=false;
 }});}
+*/
+  if(t==='stt'){
+show('Speech to Text','Speak and get text. Works best in Chrome.',
+'<label class="field">Language<select id="slang"><option value="hi-IN">हिन्दी</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select></label><button class="btn primary" id="go">Start listening</button> <button class="btn" id="stop">Stop</button>'+out,
+function(){
+let r=null,fin='';
+$('#go').onclick=function(){
+let SR=window.SpeechRecognition??window.webkitSpeechRecognition;
+if(!SR){$('#out').textContent='Not supported in this browser. Try Chrome.';return}
+r=new SR();r.lang=$('#slang').value;r.continuous=true;r.interimResults=true;fin='';
+r.onresult=function(e){let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){let s=e.results[i][0].transcript;if(e.results[i].isFinal){fin+=s+' '}else{tmp+=s}}$('#out').textContent=fin+tmp};
+r.onerror=function(e){$('#out').textContent='Error: '+e.error};
+r.start();$('#out').textContent='Listening...';
+};
+$('#stop').onclick=function(){if(r){r.stop()}};
+});
+}
+if(AI[t]){
+let c=AI[t];
+let extra='';
+if(t==='aitranslate'){extra='<label class="field">Translate to<select id="slang"><option>Hindi</option><option>English</option><option>Marathi</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Gujarati</option><option>Urdu</option></select></label>'}
+show(c.title,c.desc,extra+txt(c.label,'v')+'<button class="btn primary" id="go">Generate</button>'+out,
+function(){
+$('#go').onclick=async function(){
+let v=$('#v').value.trim();
+if(!v){$('#out').textContent='Please enter some text first.';return}
+if(t==='aitranslate'){v='Translate to '+$('#slang').value+':\n'+v}
+$('#go').disabled=true;$('#out').textContent='Thinking...';
+try{
+let r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:v,tool:c.tool})});
+let d=await r.json();
+$('#out').textContent=d.text??d.error??'No response.';
+}catch(e){$('#out').textContent='Network error. Please try again.'}
+$('#go').disabled=false;
+};
+});
+}
 }
 $$('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
 </script><section id="pdf-tools" class="tools-section" style="padding:30px 15px;">
