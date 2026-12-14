@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Cover Letter Maker - AARYVON</title>
+<meta name="description" content="Free cover letter maker with AI help. Fill the form, pick a design and download your cover letter as PDF. Works in Hindi and English.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.resume{width:794px;min-height:1123px;background:#fff;color:#1b1f2a;transform-origin:top left;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif;font-size:14.5px;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.r-head{padding:44px 56px 18px}
+.r-body{padding:10px 56px 48px}
+.r-name{margin:0;font-size:30px;line-height:1.15}
+.r-contact{margin-top:6px;font-size:13px;color:#4a5263}
+.l-date{margin:0 0 16px;color:#4a5263}
+.l-to{margin:0 0 18px}
+.l-to div{line-height:1.5}
+.l-sub{font-weight:700;margin:0 0 12px;color:var(--ac)}
+.l-p{margin:0 0 12px;white-space:pre-wrap}
+.l-close{margin-top:18px}
+.l-sign{margin-top:26px;font-weight:700}
+.t-classic .r-head{text-align:center;border-bottom:2px solid var(--ac);margin:0 56px;padding:44px 0 16px}
+.t-classic .r-name{font-family:Georgia,"Noto Serif Devanagari",serif;font-size:34px}
+.t-modern .r-head{background:var(--ac);color:#fff;padding:38px 56px 26px}
+.t-modern .r-contact{color:#fff;opacity:.92}
+.t-modern .r-body{padding-top:26px}
+.t-modern .l-sub{color:#1b1f2a;border-left:4px solid var(--ac);padding-left:10px}
+
+@media(min-width:900px){
+ .layout{grid-template-columns:420px minmax(0,1fr);align-items:start}
+ .tabs{display:none}
+ .pane-form,.pane-preview{display:block!important}
+ .pane-preview{position:sticky;top:12px}
+}
+@media(max-width:899px){
+ body.mode-form .pane-preview{display:none}
+ body.mode-prev .pane-form{display:none}
+ .pv-bar{display:none}
+}
+@page{size:A4;margin:10mm 0}
+@media print{
+ html,body{background:#fff!important}
+ .noprint{display:none!important}
+ .wrap{width:auto;margin:0;padding:0}
+ .layout{display:block}
+ .pane-preview{display:block!important;position:static}
+ #pv-outer{height:auto!important;overflow:visible!important;border:0;border-radius:0;background:#fff}
+ #resume{transform:none!important;width:210mm;min-height:0}
+ .l-p{break-inside:avoid}
+}
+</style></head>
+<body class="mode-form">
+<header class="noprint"><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro noprint"><h1>Free Cover Letter Maker</h1><p>Form bharein, design chunein aur PDF download karein. Hindi aur English dono chalte hain.</p></div>
+ <div class="tabs noprint">
+  <button class="btn tab active" id="tab-form" type="button">Edit</button>
+  <button class="btn tab" id="tab-prev" type="button">Preview</button>
+  <button class="btn primary" id="dl2" type="button">Download PDF</button>
+ </div>
+ <div class="layout">
+  <section class="pane-form noprint">
+   <div class="ctrl">
+    <label class="field">Design<select id="tpl"><option value="classic">Classic</option><option value="modern">Modern</option></select></label>
+    <label class="field">Colour<input type="color" id="clr" value="#1f4e8c"></label>
+   </div>
+   <div id="fields"></div>
+   <div class="row" style="margin-top:18px"><button class="btn small" id="fromres" type="button">Resume se naam/contact lein</button><button class="btn small danger" id="reset" type="button">Clear everything</button></div>
+   <p class="note">Aapki jaankari sirf aapke browser mein rehti hai. AI button dabane par sirf zaroori text AI ko bheja jata hai. AI ka likha letter ek baar padh kar apne hisaab se badal lein.</p>
+  </section>
+  <section class="pane-preview">
+   <div class="pv-bar noprint"><button class="btn primary" id="dl" type="button">Download PDF</button><span class="hint">Print window mein "Save as PDF" chunein.</span></div>
+   <div id="pv-outer"><div id="resume" class="resume"></div></div>
+  </section>
+ </div>
+</main>
+<script>
+(function(){
+var AI_URL='https://withered-pine-f129.desichaosdiary.workers.dev';
+var KEY='aaryvon_cover_v1';
+var RKEY='aaryvon_resume_v1';
+var ORIG=document.title;
+function today(){try{return new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}}
+
+var SAMPLE={template:'classic',color:'#1f4e8c',name:'Aarav Sharma',phone:'+91 98765 43210',email:'aarav.sharma@example.com',address:'Pune, Maharashtra',date:today(),rname:'Hiring Manager',company:'BrightPath Media',caddr:'Mumbai',position:'Digital Marketing Executive',body:'I am writing to apply for the Digital Marketing Executive position at BrightPath Media. With 3 years of experience in social media, SEO and content, I am confident I can help grow your online reach.\n\nIn my current role I grew an Instagram page from 5K to 20K followers in 8 months and doubled website traffic through SEO blogs. I enjoy turning ideas into measurable results.\n\nI would welcome the chance to discuss how my skills can support your team. Thank you for your time and consideration.',closing:'Yours sincerely'};
+var BLANK={template:'classic',color:'#1f4e8c',name:'',phone:'',email:'',address:'',date:today(),rname:'',company:'',caddr:'',position:'',body:'',closing:'Yours sincerely'};
+var FIELDS=[
+ ['name','Your full name','input',''],
+ ['phone','Phone','input',''],
+ ['email','Email','input',''],
+ ['address','Your city / address','input',''],
+ ['date','Date','input',''],
+ ['rname','Recipient name / title','input','e.g. Hiring Manager'],
+ ['company','Company','input',''],
+ ['caddr','Company address / city','input',''],
+ ['position','Job you are applying for','input','e.g. Sales Executive'],
+ ['body','Letter (blank line between paragraphs)','textarea','']
+];
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function $(s){return document.querySelector(s)}
+function el(tag,cls,text){
+ var e=document.createElement(tag);
+ if(cls){e.className=cls}
+ if(text!==undefined&&text!==''){e.textContent=text}
+ return e;
+}
+function load(){
+ try{
+  var t=localStorage.getItem(KEY);
+  if(t){var o=JSON.parse(t);if(o&&typeof o.body==='string'){return o}}
+ }catch(e){}
+ return clone(SAMPLE);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function resumeData(){
+ try{var t=localStorage.getItem(RKEY);if(t){return JSON.parse(t)}}catch(e){}
+ return null;
+}
+var S=load();
+var inputs={};
+
+function field(label,tag,value,ph,fn){
+ var l=el('label','field',label);
+ var i=document.createElement(tag==='textarea'?'textarea':'input');
+ if(tag!=='textarea'){i.type='text'}else{i.style.minHeight='220px'}
+ i.value=value;
+ i.placeholder=ph;
+ i.addEventListener('input',function(){fn(i.value)});
+ l.appendChild(i);
+ return {label:l,input:i};
+}
+
+/* ---------- AI ---------- */
+async function askAI(prompt){
+ var r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt.slice(0,3500),tool:'write'})});
+ var d=await r.json();
+ if(d.text){return d.text.replace(/[*#]/g,'').trim()}
+ throw new Error(d.error?d.error:'No response');
+}
+function busy(btn,text,fn){
+ var old=btn.textContent;
+ btn.disabled=true;
+ btn.textContent=text;
+ return fn().catch(function(e){alert('AI abhi available nahi hai. '+String(e.message).slice(0,150))}).then(function(){btn.disabled=false;btn.textContent=old});
+}
+function aiLetter(btn,input){
+ if(!S.position.trim()){alert('Pehle "Job you are applying for" bharein.');return}
+ var rd=resumeData();
+ var extra='';
+ if(rd){extra='\nMy skills: '+(rd.skills?rd.skills:'')+'\nMy summary: '+(rd.summary?rd.summary:'')+'\nMy experience: '+(rd.exp?rd.exp.map(function(e){return e.role+' at '+e.company+'. '+e.details}).join(' | '):'')}
+ var p='Write the body of a cover letter in 3 short paragraphs (opening, strengths, closing). Do not include the greeting, subject line, sign-off or my name. Plain text only, no symbols, blank line between paragraphs. Keep it honest and under 170 words. Use the same language as the job title.\nJob: '+S.position+'\nCompany: '+S.company+'\nCandidate name: '+S.name+extra;
+ busy(btn,'Writing...',async function(){var t=await askAI(p);S.body=t;input.value=t;update()});
+}
+
+/* ---------- form ---------- */
+function buildFields(){
+ var box=$('#fields');
+ box.textContent='';
+ FIELDS.forEach(function(f){
+  var k=f[0];
+  var x=field(f[1],f[2],S[k],f[3],function(v){S[k]=v;update()});
+  inputs[k]=x.input;
+  box.appendChild(x.label);
+  if(k==='body'){
+   var b=el('button','btn small','Write letter with AI');
+   b.type='button';
+   b.addEventListener('click',function(){aiLetter(b,x.input)});
+   box.appendChild(b);
+  }
+ });
+ var cl=field('Sign-off','input',S.closing,'Yours sincerely',function(v){S.closing=v;update()});
+ box.appendChild(cl.label);
+ inputs.closing=cl.input;
+}
+
+/* ---------- letter preview ---------- */
+function render(){
+ var r=$('#resume');
+ r.className='resume t-'+S.template;
+ r.style.setProperty('--ac',S.color);
+ r.textContent='';
+
+ var head=el('div','r-head');
+ head.appendChild(el('h1','r-name',S.name?S.name:'Your Name'));
+ var c=[S.phone,S.email,S.address].filter(function(x){return x&&x.trim()});
+ if(c.length){head.appendChild(el('div','r-contact',c.join('   •   ')))}
+ r.appendChild(head);
+
+ var body=el('div','r-body');
+ r.appendChild(body);
+ if(S.date.trim()){body.appendChild(el('p','l-date',S.date.trim()))}
+ var to=el('div','l-to');
+ [S.rname,S.company,S.caddr].forEach(function(x){if(x.trim()){to.appendChild(el('div','',x.trim()))}});
+ if(to.childNodes.length){body.appendChild(to)}
+ body.appendChild(el('p','l-p',S.rname.trim()?'Dear '+S.rname.trim()+',':'Dear Sir/Madam,'));
+ if(S.position.trim()){body.appendChild(el('p','l-sub','Subject: Application for '+S.position.trim()))}
+ S.body.split(/\n\s*\n/).forEach(function(p){
+  p=p.trim();
+  if(p){body.appendChild(el('p','l-p',p))}
+ });
+ if(S.closing.trim()){body.appendChild(el('div','l-close',S.closing.trim()+','))}
+ body.appendChild(el('div','l-sign',S.name?S.name:'Your Name'));
+}
+function fit(){
+ var out=$('#pv-outer');
+ var r=$('#resume');
+ var w=out.clientWidth;
+ if(w<50){return}
+ var sc=Math.min(1,w/794);
+ r.style.transform='scale('+sc+')';
+ out.style.height=Math.ceil(r.offsetHeight*sc)+'px';
+}
+function update(){
+ save();
+ render();
+ fit();
+}
+
+/* ---------- controls ---------- */
+function setMode(m){
+ document.body.className='mode-'+m;
+ $('#tab-form').classList.toggle('active',m==='form');
+ $('#tab-prev').classList.toggle('active',m==='prev');
+ if(m==='prev'){fit()}
+}
+function download(){
+ document.title=(S.name?S.name:'Cover Letter')+' - Cover Letter';
+ window.print();
+}
+function buildAll(){
+ buildFields();
+ $('#tpl').value=S.template;
+ $('#clr').value=S.color;
+}
+function setup(){
+ $('#tpl').addEventListener('change',function(){S.template=$('#tpl').value;update()});
+ $('#clr').addEventListener('input',function(){S.color=$('#clr').value;update()});
+ $('#fromres').addEventListener('click',function(){
+  var rd=resumeData();
+  if(!rd){alert('Resume abhi bana nahi hai. Pehle Resume Builder mein jaankari bharein.');return}
+  ['name','phone','email','address'].forEach(function(k){if(rd[k]){S[k]=rd[k]}});
+  buildAll();update();
+ });
+ $('#reset').addEventListener('click',function(){
+  if(confirm('Saari jaankari saaf karein?')){S=clone(BLANK);buildAll();update()}
+ });
+ $('#tab-form').addEventListener('click',function(){setMode('form')});
+ $('#tab-prev').addEventListener('click',function(){setMode('prev')});
+ $('#dl').addEventListener('click',download);
+ $('#dl2').addEventListener('click',download);
+ window.addEventListener('resize',fit);
+ window.addEventListener('afterprint',function(){document.title=ORIG});
+}
+
+buildAll();
+setup();
+update();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+})();
+</script>
+</body></html>
