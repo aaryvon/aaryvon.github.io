@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Media and SEO Tools - AARYVON</title>
+<meta name="description" content="Free AI social media and SEO tools: caption, hashtag, bio, YouTube title, meta tags, keywords and blog ideas.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
+.out{white-space:pre-wrap;background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:200px;line-height:1.7}
+.out.empty{color:var(--muted)}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.grp{margin:16px 0 6px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.tl{display:flex;flex-wrap:wrap;gap:8px}
+.tl button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
+.tl button.on{background:#2b3e67;border-color:#6e8bc8}
+</style></head>
+<body>
+<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro"><h1>Social Media &amp; SEO Tools</h1><p>Caption, hashtag, bio, YouTube title, meta tags, keywords aur blog ideas, AI se second me. Hindi aur English dono chalte hain.</p></div>
+ <section class="pane-form">
+  <div class="grp">Social media</div>
+  <div class="tl" id="tl-social"></div>
+  <div class="grp">SEO</div>
+  <div class="tl" id="tl-seo"></div>
+  <h3 class="sec" id="tname">Tool</h3>
+  <p class="hint" id="thint"></p>
+  <label class="field"><span id="tlabel">Topic</span><textarea id="topic"></textarea></label>
+  <div class="grid2">
+   <label class="field">Tone<select id="tone"><option>Friendly</option><option>Professional</option><option>Funny</option><option>Inspiring</option><option>Bold</option></select></label>
+   <label class="field">Language<select id="lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></label>
+  </div>
+  <div class="row"><button class="btn primary" id="go" type="button">Generate</button></div>
+  <h3 class="sec">Result</h3>
+  <div id="out" class="out empty">Aapka result yahan dikhega.</div>
+  <div class="row"><button class="btn small" id="copy" type="button">Copy</button><button class="btn small" id="again" type="button">Generate again</button></div>
+  <p class="note">Private ya sensitive jaankari AI tool mein na daalein. AI ka likha ek baar padh kar apne hisaab se badal lein.</p>
+ </section>
+</main>
+<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
+<script>
+(function(){
+var AI_URL='https://withered-pine-f129.desichaosdiary.workers.dev';
+function $(s){return document.querySelector(s)}
+var PLAIN=' Plain text only, no markdown symbols like asterisks or hash signs.';
+var TOOLS=[
+ {id:'caption',g:'social',n:'Caption Writer',hint:'Post ke liye 5 alag captions.',lab:'Post kis baare me hai?',ph:'e.g. Meri nayi cafe ka opening day',
+  p:function(t,tone,lang){return 'Write 5 different social media captions for this post. Each caption 1-3 short lines with fitting emojis and a call to action. Tone: '+tone+'. Language: '+lang+'. Number them 1 to 5.'+PLAIN+'\nPost: '+t}},
+ {id:'hashtag',g:'social',n:'Hashtag Generator',hint:'Trending-style hashtags, groups me.',lab:'Topic ya niche',ph:'e.g. fitness for beginners',
+  p:function(t,tone,lang){return 'Give 30 relevant hashtags for this topic, grouped as: High reach (10), Medium (10), Niche (10). Put hashtags on one line per group, separated by spaces. Language of words: '+lang+'.\nTopic: '+t}},
+ {id:'bio',g:'social',n:'Bio Generator',hint:'Instagram / LinkedIn bio ke 5 options.',lab:'Aap kya karte ho?',ph:'e.g. Fitness coach from Pune, helping people lose weight',
+  p:function(t,tone,lang){return 'Write 5 short profile bio options (max 150 characters each) with a few emojis. Tone: '+tone+'. Language: '+lang+'. Number them 1 to 5.'+PLAIN+'\nAbout me: '+t}},
+ {id:'ytitle',g:'social',n:'YouTube Title & Description',hint:'10 titles aur 1 description.',lab:'Video kis baare me hai?',ph:'e.g. Phone ki battery life badhane ke 5 tareeke',
+  p:function(t,tone,lang){return 'Write 10 catchy YouTube video titles (under 70 characters), then one SEO-friendly description of about 100 words with a short hashtag line at the end. Tone: '+tone+'. Language: '+lang+'.'+PLAIN+'\nVideo topic: '+t}},
+ {id:'meta',g:'seo',n:'Meta Title & Description',hint:'Google result ke liye 3 options.',lab:'Page ya blog kis baare me hai?',ph:'e.g. Online EMI calculator for home loan',
+  p:function(t,tone,lang){return 'Write 3 options of SEO meta title (max 60 characters) and meta description (max 155 characters) for this page. Label them Option 1 to 3 and show the title and description on separate lines. Language: '+lang+'.'+PLAIN+'\nPage: '+t}},
+ {id:'keywords',g:'seo',n:'Keyword Ideas',hint:'Related keywords aur long-tail ideas.',lab:'Main keyword ya topic',ph:'e.g. home loan EMI',
+  p:function(t,tone,lang){return 'Suggest 30 SEO keyword ideas for this topic: 10 short keywords, 10 long-tail keywords, 10 question-style keywords people search. One per line, grouped with a heading line. Language: '+lang+'.'+PLAIN+'\nTopic: '+t}},
+ {id:'blogtitle',g:'seo',n:'Blog Title Ideas',hint:'15 click-worthy blog titles.',lab:'Blog ka topic',ph:'e.g. Work from home tips',
+  p:function(t,tone,lang){return 'Write 15 click-worthy, SEO-friendly blog post titles (under 65 characters) for this topic. Tone: '+tone+'. Language: '+lang+'. Number them.'+PLAIN+'\nTopic: '+t}},
+ {id:'outline',g:'seo',n:'Blog Outline',hint:'H1, H2 aur points wala outline.',lab:'Blog ka topic',ph:'e.g. How to start freelancing in India',
+  p:function(t,tone,lang){return 'Create a detailed blog post outline: one H1 title, an intro line, 6 to 8 H2 sections each with 2-3 bullet points, an FAQ with 4 questions, and a conclusion. Tone: '+tone+'. Language: '+lang+'.'+PLAIN+'\nTopic: '+t}}
+];
+var cur=TOOLS[0];
+var last='';
+
+function pick(t){
+ cur=t;
+ $('#tname').textContent=t.n;
+ $('#thint').textContent=t.hint;
+ $('#tlabel').textContent=t.lab;
+ $('#topic').placeholder=t.ph;
+ var bs=document.querySelectorAll('.tl button');
+ for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-id')===t.id)}
+}
+function build(){
+ TOOLS.forEach(function(t){
+  var b=document.createElement('button');
+  b.type='button';
+  b.textContent=t.n;
+  b.setAttribute('data-id',t.id);
+  b.addEventListener('click',function(){pick(t)});
+  $(t.g==='social'?'#tl-social':'#tl-seo').appendChild(b);
+ });
+ pick(TOOLS[0]);
+}
+async function askAI(prompt){
+ var r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt.slice(0,3500),tool:'write'})});
+ var d=await r.json();
+ if(d.text){return d.text.replace(/[*#]/g,'').trim()}
+ throw new Error(d.error?d.error:'No response');
+}
+function go(){
+ var topic=$('#topic').value.trim();
+ if(!topic){alert('Pehle topic likhein.');return}
+ var b=$('#go');
+ b.disabled=true;
+ b.textContent='Writing...';
+ askAI(cur.p(topic,$('#tone').value,$('#lang').value)).then(function(t){
+  last=t;
+  var o=$('#out');
+  o.className='out';
+  o.textContent=t;
+ }).catch(function(e){
+  alert('AI abhi available nahi hai. '+String(e.message).slice(0,150));
+ }).then(function(){
+  b.disabled=false;
+  b.textContent='Generate';
+ });
+}
+function copy(){
+ if(!last){return}
+ if(navigator.clipboard){navigator.clipboard.writeText(last).then(function(){alert('Copy ho gaya')},function(){alert('Copy nahi ho paya')})}
+}
+build();
+$('#go').addEventListener('click',go);
+$('#again').addEventListener('click',go);
+$('#copy').addEventListener('click',copy);
+})();
+</script>
+</body></html>
