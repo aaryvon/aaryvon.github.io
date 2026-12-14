@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF AI Tool - AARYVON</title>
+<meta name="description" content="Free PDF AI tool: upload a PDF, get a summary, key points or ask questions. Works in Hindi and English.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
+.out{white-space:pre-wrap;background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:160px;line-height:1.7}
+.out.empty{color:var(--muted)}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.stat{color:var(--muted);font-size:.9rem;margin:6px 0}
+</style></head>
+<body>
+<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro"><h1>PDF AI Tool</h1><p>PDF upload karein. Summary, key points ya apne sawal ka jawab paayein. Hindi aur English dono chalte hain.</p></div>
+ <section class="pane-form">
+  <label class="field">PDF file<input type="file" id="file" accept="application/pdf"></label>
+  <div class="stat" id="stat">Abhi koi PDF nahi chuni.</div>
+  <div class="grid2">
+   <label class="field">Answer language<select id="lang"><option>Same as the PDF</option><option>English</option><option>Hindi</option><option>Hinglish</option></select></label>
+   <label class="field">Summary length<select id="len"><option>Short (5 lines)</option><option>Medium (10 lines)</option><option>Detailed</option></select></label>
+  </div>
+  <div class="row"><button class="btn primary" id="sum" type="button">Summarize</button><button class="btn" id="kp" type="button">Key points</button></div>
+  <label class="field">Apna sawal poochein<textarea id="q" placeholder="e.g. Is document me last date kya hai?"></textarea></label>
+  <div class="row"><button class="btn primary" id="ask" type="button">Ask</button></div>
+  <h3 class="sec">Result</h3>
+  <div id="out" class="out empty">Aapka result yahan dikhega.</div>
+  <div class="row"><button class="btn small" id="copy" type="button">Copy</button></div>
+  <p class="note">PDF ka text aapke browser me nikalta hai. AI ko sirf PDF ka shuru ka hissa (lagbhag 12,000 akshar) bheja jata hai, isliye bahut lambi PDF ka sirf pehla hissa padha jayega. Scanned PDF (sirf photo wali) me text nahi hota, wo nahi chalegi. Private ya sensitive PDF (bank, Aadhaar, medical) yahan upload na karein.</p>
+ </section>
+</main>
+<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+var AI_URL='https://withered-pine-f129.desichaosdiary.workers.dev';
+var MAXC=12000;
+function $(s){return document.querySelector(s)}
+var docText='';
+var last='';
+
+function setStat(t){$('#stat').textContent=t}
+async function readPdf(file){
+ if(!window.pdfjsLib){throw new Error('PDF library load nahi hui. Internet check karein.')}
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ var buf=await file.arrayBuffer();
+ var pdf=await pdfjsLib.getDocument({data:buf}).promise;
+ var out='';
+ var pages=pdf.numPages;
+ for(var i=1;i<=pages&&out.length<MAXC;i++){
+  var pg=await pdf.getPage(i);
+  var tc=await pg.getTextContent();
+  out+=tc.items.map(function(x){return x.str}).join(' ')+'\n';
+ }
+ return {text:out.replace(/[ \t]+/g,' ').trim(),pages:pages};
+}
+async function onFile(){
+ var f=$('#file').files[0];
+ docText='';
+ if(!f){setStat('Abhi koi PDF nahi chuni.');return}
+ if(f.size>15*1024*1024){setStat('PDF bahut badi hai (15 MB se kam chuno).');return}
+ setStat('PDF padh raha hu...');
+ try{
+  var r=await readPdf(f);
+  if(r.text.length<20){setStat('Is PDF me text nahi mila. Shayad ye scanned photo wali PDF hai.');return}
+  docText=r.text.slice(0,MAXC);
+  setStat(f.name+' - '+r.pages+' pages, '+docText.length+' akshar padhe gaye.');
+ }catch(e){
+  setStat('PDF nahi padh paya: '+String(e.message).slice(0,100));
+ }
+}
+async function askAI(prompt){
+ var r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt,tool:'pdf'})});
+ var d=await r.json();
+ if(d.text){return d.text.replace(/[*#]/g,'').trim()}
+ throw new Error(d.error?d.error:'No response');
+}
+function langLine(){
+ var l=$('#lang').value;
+ return l==='Same as the PDF'?'Answer in the same language as the document.':'Answer in '+l+'.';
+}
+function run(btn,label,instr){
+ if(!docText){alert('Pehle ek PDF chuno.');return}
+ var old=btn.textContent;
+ btn.disabled=true;
+ btn.textContent=label;
+ var p=instr+' '+langLine()+' Plain text only, no markdown symbols.\n\nDOCUMENT TEXT:\n'+docText;
+ askAI(p).then(function(t){
+  last=t;
+  var o=$('#out');
+  o.className='out';
+  o.textContent=t;
+ }).catch(function(e){
+  alert('AI abhi available nahi hai. '+String(e.message).slice(0,150));
+ }).then(function(){
+  btn.disabled=false;
+  btn.textContent=old;
+ });
+}
+function copy(){
+ if(!last){return}
+ if(navigator.clipboard){navigator.clipboard.writeText(last).then(function(){alert('Copy ho gaya')},function(){alert('Copy nahi ho paya')})}
+}
+$('#file').addEventListener('change',onFile);
+$('#sum').addEventListener('click',function(){
+ run($('#sum'),'Working...','Summarize the document below. Length: '+$('#len').value+'.');
+});
+$('#kp').addEventListener('click',function(){
+ run($('#kp'),'Working...','List the 8 most important key points of the document below, one per line, each starting with a dash.');
+});
+$('#ask').addEventListener('click',function(){
+ var q=$('#q').value.trim();
+ if(!q){alert('Pehle apna sawal likhein.');return}
+ run($('#ask'),'Working...','Answer this question using only the document below. If the answer is not in the document, say so. Question: '+q);
+});
+$('#copy').addEventListener('click',copy);
+})();
+</script>
+</body></html>
