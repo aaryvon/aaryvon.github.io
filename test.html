@@ -56,7 +56,14 @@ function filter(){let q=$('#search').value.toLowerCase();$$('.tool').forEach(e=>
 $('#search').oninput=filter;$('#find').onclick=filter;$$('.chip').forEach(b=>b.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.cat;filter()});
 const panel=$('#panel'),body=$('#toolbody');$('#close').onclick=()=>panel.classList.remove('open');
 const inp=(label,id,type='number',ph='')=>`<label class="field">${label}<input id="${id}" type="${type}" placeholder="${ph}"></label>`,txt=(label,id)=>`<label class="field">${label}<textarea id="${id}"></textarea></label>`,out='<div class="output" id="out" aria-live="polite"></div>';
-function show(title,desc,html,setup){body.innerHTML=`<h2>${title}</h2><p class="desc">${desc}</p>${html}`;panel.classList.add('open');panel.scrollIntoView({behavior:'smooth'});if(setup)setup()}
+const AI_URL='https://withered-pine-f129.desichaosdiary.workers.dev';
+const AI={
+ aiwrite:{title:'AI Writing Tool',desc:'Write emails, posts, essays and more.',tool:'write',label:'What should I write?'},
+ aitranslate:{title:'AI Translation',desc:'Translate text into another language.',tool:'translate',label:'Text to translate'},
+ aicode:{title:'AI Code Assistant',desc:'Ask coding questions or get code.',tool:'code',label:'Your coding question'},
+ airesume:{title:'AI Resume Maker',desc:'Enter your details and get a resume.',tool:'resume',label:'Name, education, skills, experience'}
+};
+  function show(title,desc,html,setup){body.innerHTML=`<h2>${title}</h2><p class="desc">${desc}</p>${html}`;panel.classList.add('open');panel.scrollIntoView({behavior:'smooth'});if(setup)setup()}
 function openTool(t){
 if(t==='words'||t==='chars')show(t==='words'?'Word Counter':'Character Counter','Type or paste your text.',txt('Your text','v')+out,()=>$('#v').oninput=()=>{let s=$('#v').value;$('#out').textContent=t==='words'?`Words: ${s.trim()?s.trim().split(/\s+/).length:0} · Characters: ${s.length} · Sentences: ${(s.match(/[.!?]+/g)||[]).length}`:`Characters: ${s.length} · Without spaces: ${s.replace(/\s/g,'').length}`});
 if(t==='case')show('Case Converter','Convert text in one tap.',txt('Your text','v')+`<div class="actions"><button class="btn" id="up">UPPERCASE</button><button class="btn" id="lo">lowercase</button><button class="btn" id="ti">Title Case</button></div>${out}`,()=>{$('#up').onclick=()=>$('#out').textContent=$('#v').value.toUpperCase();$('#lo').onclick=()=>$('#out').textContent=$('#v').value.toLowerCase();$('#ti').onclick=()=>$('#out').textContent=$('#v').value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())});
