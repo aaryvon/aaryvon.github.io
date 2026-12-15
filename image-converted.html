@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free Batch Image Format Converter — Convert WEBP to JPG, PNG to JPG, JPG to WEBP, and AVIF images locally in your browser with zero quality loss.">
+  <meta name="theme-color" content="#060913">
+  <title>Batch Image Format Converter Studio — AARYVON</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(129, 140, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 14% 0%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 86% 8%, rgba(45, 212, 191, 0.14), transparent 38%),
+        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1160px, 92%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, #a5b4fc, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.68);
+      color: var(--text);
+      font: 600 0.88rem/1 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--border-glow);
+      background: rgba(51, 65, 85, 0.85);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 10px 25px -8px rgba(99, 102, 241, 0.55);
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .hero {
+      text-align: center;
+      padding: 36px 0 24px;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      color: #a5b4fc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Control Deck */
+    .deck {
+      background: linear-gradient(165deg, rgba(19, 28, 50, 0.8), rgba(10, 15, 30, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.72);
+      margin-bottom: 24px;
+    }
+
+    .dropzone {
+      position: relative;
+      border: 2px dashed rgba(129, 140, 248, 0.36);
+      border-radius: 16px;
+      background: rgba(6, 10, 22, 0.7);
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent-2);
+      background: rgba(99, 102, 241, 0.08);
+      box-shadow: inset 0 0 30px rgba(99, 102, 241, 0.14);
+    }
+
+    .dropzone input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dz-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin: 0 auto 12px;
+    }
+
+    .settings-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 14px;
+      margin-top: 20px;
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    .field select:focus { border-color: var(--accent); }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .slider-head span {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-2);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 38px;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    /* Queue List */
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .queue-grid {
+      display: grid;
+      gap: 12px;
+      padding-bottom: 68px;
+    }
+
+    .file-row {
+      background: linear-gradient(165deg, rgba(19, 28, 50, 0.76), rgba(10, 15, 30, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 56px 1fr auto auto;
+      gap: 16px;
+      align-items: center;
+      transition: border-color 0.2s;
+    }
+
+    .file-row:hover { border-color: var(--border-glow); }
+
+    .thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #050811;
+      border: 1px solid var(--border);
+    }
+
+    .file-info { min-width: 0; }
+
+    .file-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .size-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(45, 212, 191, 0.13);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: #5eead4;
+      font-weight: 700;
+    }
+
+    .hide { display: none; }
+
+    @media (max-width: 860px) {
+      .settings-bar { grid-template-columns: 1fr; }
+      .file-row { grid-template-columns: 48px 1fr; }
+      .size-pill, .file-row .btn { grid-column: 1 / -1; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+      <a href="index.html" class="btn">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">🔄 Batch Image Engine · Offline & Private</div>
+      <h1>Image Format Converter</h1>
+      <p>Convert single or multiple images between JPG, PNG, WEBP & AVIF instantly in your browser—zero uploads, zero limits.</p>
+    </section>
+
+    <section class="deck">
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*" multiple>
+        <div class="dz-badge">🖼️</div>
+        <strong style="display:block;font-size:1.02rem;margin-bottom:4px">Drop images here or click to select multiple files</strong>
+        <span style="color:var(--muted);font-size:0.85rem">Supports WEBP, PNG, JPG, JPEG, GIF, BMP & SVG</span>
+      </div>
+
+      <div class="settings-bar">
+        <label class="field">
+          Convert To Format
+          <select id="targetFormat">
+            <option value="image/jpeg">JPG / JPEG (Best for Forms & Web)</option>
+            <option value="image/png">PNG (Lossless & Transparent)</option>
+            <option value="image/webp">WEBP (Ultra-Light Modern Web)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          Transparent Fill (For JPG)
+          <select id="bgFill">
+            <option value="#ffffff">Pure White (#FFFFFF)</option>
+            <option value="#000000">Pitch Black (#000000)</option>
+            <option value="#f1f5f9">Soft Light Gray</option>
+          </select>
+        </label>
+
+        <div class="field">
+          <div class="slider-head">Output Quality <span id="qualVal">90%</span></div>
+          <input type="range" id="qualityRange" min="20" max="100" value="90">
+        </div>
+
+        <button class="btn primary" id="convertAllBtn" style="height:44px;padding:0 22px">⚡ Convert All</button>
+      </div>
+    </section>
+
+    <section id="queueSection" class="hide">
+      <div class="queue-header">
+        <strong id="queueTitle" style="font-size:1.05rem">Selected Images (0)</strong>
+        <div style="display:flex;gap:10px">
+          <button class="btn" id="clearQueueBtn">Clear All</button>
+          <button class="btn primary" id="dlAllBtn" disabled>⬇ Download All</button>
+        </div>
+      </div>
+      <div class="queue-grid" id="queueGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let items = [];
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    $('qualityRange').addEventListener('input', () => {
+      $('qualVal').textContent = $('qualityRange').value + '%';
+    });
+
+    function addFiles(fileList) {
+      const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      files.forEach(file => {
+        const id = Math.random().toString(36).slice(2, 9);
+        items.push({
+          id,
+          file,
+          previewUrl: URL.createObjectURL(file),
+          outUrl: null,
+          outBytes: 0,
+          outExt: 'jpg'
+        });
+      });
+
+      renderQueue();
+      convertAll();
+    }
+
+    $('fileInput').addEventListener('change', e => addFiles(e.target.files));
+
+    const dz = $('dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('drag');
+      addFiles(e.dataTransfer.files);
+    });
+
+    function renderQueue() {
+      const sec = $('queueSection');
+      const grid = $('queueGrid');
+      if (!items.length) {
+        sec.classList.add('hide');
+        return;
+      }
+      sec.classList.remove('hide');
+      $('queueTitle').textContent = `Converted Images (${items.length})`;
+      grid.innerHTML = '';
+
+      let allReady = true;
+      items.forEach(item => {
+        if (!item.outUrl) allReady = false;
+        const baseName = item.file.name.replace(/\.[^/.]+$/, '');
+        const outName = `${baseName}.${item.outExt}`;
+
+        const row = document.createElement('div');
+        row.className = 'file-row';
+        row.innerHTML = `
+          <img class="thumb" src="${item.previewUrl}" alt="">
+          <div class="file-info">
+            <div class="file-name">${outName}</div>
+            <div class="file-meta">Original: ${formatBytes(item.file.size)}</div>
+          </div>
+          <div class="size-pill">${item.outUrl ? 'New: ' + formatBytes(item.outBytes) : 'Converting...'}</div>
+          <a class="btn primary" ${item.outUrl ? `href="${item.outUrl}" download="${outName}"` : 'style="pointer-events:none;opacity:0.5"'}>⬇ Save</a>
+        `;
+        grid.appendChild(row);
+      });
+
+      $('dlAllBtn').disabled = !allReady;
+    }
+
+    function convertSingle(item, mime, quality, bgHex) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+
+          if (mime === 'image/jpeg') {
+            ctx.fillStyle = bgHex;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+          ctx.drawImage(img, 0, 0);
+
+          canvas.toBlob(blob => {
+            if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+            item.outUrl = URL.createObjectURL(blob);
+            item.outBytes = blob.size;
+            item.outExt = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+            resolve();
+          }, mime, quality);
+        };
+        img.src = item.previewUrl;
+      });
+    }
+
+    async function convertAll() {
+      if (!items.length) return;
+      const mime = $('targetFormat').value;
+      const quality = (+$('qualityRange').value) / 100;
+      const bgHex = $('bgFill').value;
+
+      for (const item of items) {
+        await convertSingle(item, mime, quality, bgHex);
+      }
+      renderQueue();
+    }
+
+    $('convertAllBtn').addEventListener('click', convertAll);
+    $('targetFormat').addEventListener('change', convertAll);
+    $('bgFill').addEventListener('change', convertAll);
+    $('qualityRange').addEventListener('change', convertAll);
+
+    $('dlAllBtn').addEventListener('click', () => {
+      items.forEach((item, idx) => {
+        if (!item.outUrl) return;
+        setTimeout(() => {
+          const a = document.createElement('a');
+          const baseName = item.file.name.replace(/\.[^/.]+$/, '');
+          a.href = item.outUrl;
+          a.download = `${baseName}.${item.outExt}`;
+          a.click();
+        }, idx * 220);
+      });
+    });
+
+    $('clearQueueBtn').addEventListener('click', () => {
+      items.forEach(i => {
+        URL.revokeObjectURL(i.previewUrl);
+        if (i.outUrl) URL.revokeObjectURL(i.outUrl);
+      });
+      items = [];
+      renderQueue();
+    });
+  </script>
+</body>
+</html>
