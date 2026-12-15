@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Certificate Maker - AARYVON</title>
+<meta name="description" content="Free certificate maker with 3 designs. Make course, award or participation certificates and download PDF.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.cert{width:1123px;height:794px;background:#fff;color:#1b1f2a;transform-origin:top left;position:relative;overflow:hidden;font-family:"Playfair Display",Georgia,"Noto Serif Devanagari",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.c-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:70px 110px 64px}
+.c-org{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:700;min-height:48px}
+.c-org img{height:56px;width:auto;max-width:160px;object-fit:contain}
+.c-title{margin:14px 0 0;font-size:54px;line-height:1.15;color:var(--ac);font-weight:700;letter-spacing:.02em}
+.c-pre{margin:22px 0 0;font-size:19px;font-style:italic;color:#4a5263}
+.c-name{margin:12px 0 0;font-size:64px;line-height:1.2;font-family:"Great Vibes","Noto Serif Devanagari",cursive;color:#1b1f2a;border-bottom:2px solid var(--ac);padding:0 40px 4px;min-width:420px}
+.c-body{margin:22px 0 0;font-size:18px;line-height:1.7;color:#3a4254;max-width:780px;white-space:pre-wrap}
+.c-meta{margin:14px 0 0;font-size:14px;color:#5b6475;letter-spacing:.04em}
+.c-foot{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 150px 1fr;align-items:end;gap:20px}
+.c-sig{text-align:center}
+.c-sig .ln{border-top:1.5px solid #6b7488;padding-top:6px;font-size:17px;font-weight:700;margin:0 20px}
+.c-sig .rl{font-size:14px;color:#5b6475}
+.c-seal{width:112px;height:112px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--ac) 0 52%,#fff 53% 56%,var(--ac) 57% 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;box-shadow:0 0 0 4px #ffffff,0 0 0 6px var(--ac)}
+
+.d-classic{background:#fffdf7}
+.d-classic::before{content:"";position:absolute;inset:22px;border:3px solid var(--ac)}
+.d-classic::after{content:"";position:absolute;inset:34px;border:1px solid var(--ac)}
+.d-classic .c-in{padding:80px 120px 70px}
+
+.d-modern::before{content:"";position:absolute;left:0;top:0;bottom:0;width:70px;background:var(--ac)}
+.d-modern::after{content:"";position:absolute;left:70px;top:0;bottom:0;width:10px;background:#ffffff;box-shadow:10px 0 0 var(--ac)}
+.d-modern{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+.d-modern .c-in{padding:60px 90px 56px 170px}
+.d-modern .c-title{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:46px}
+
+.d-royal{background:#101a33;color:#f3ead0}
+.d-royal::before{content:"";position:absolute;inset:22px;border:3px solid #d4af37}
+.d-royal::after{content:"";position:absolute;inset:34px;border:1px solid #d4af37}
+.d-royal .c-in{padding:80px 120px 70px}
+.d-royal .c-org,.d-royal .c-title{color:#d4af37}
+.d-royal .c-pre,.d-royal .c-body,.d-royal .c-meta,.d-royal .c-sig .rl{color:#dcd3b6}
+.d-royal .c-name{color:#fff;border-bottom-color:#d4af37}
+.d-royal .c-sig .ln{border-top-color:#d4af37;color:#f3ead0}
+.d-royal .c-seal{background:radial-gradient(circle at 50% 50%,#d4af37 0 52%,#101a33 53% 56%,#d4af37 57% 100%);color:#101a33;box-shadow:0 0 0 4px #101a33,0 0 0 6px #d4af37}
+
+@media(min-width:900px){
+ .layout{grid-template-columns:420px minmax(0,1fr);align-items:start}
+ .tabs{display:none}
+ .pane-form,.pane-preview{display:block!important}
+ .pane-preview{position:sticky;top:12px}
+}
+@media(max-width:899px){
+ body.mode-form .pane-preview{display:none}
+ body.mode-prev .pane-form{display:none}
+ .pv-bar{display:none}
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+ html,body{background:#fff!important}
+ .noprint{display:none!important}
+ .wrap{width:auto;margin:0;padding:0}
+ .layout{display:block}
+ .pane-preview{display:block!important;position:static}
+ #pv-outer{height:auto!important;overflow:visible!important;border:0;border-radius:0;background:#fff}
+ #resume{transform:none!important;width:297mm;height:209.5mm}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="mode-form">
+<header class="noprint"><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro noprint"><h1>Free Certificate Maker</h1><p>Course, award ya participation certificate banayein, design chunein aur PDF download karein.</p></div>
+ <div class="tabs noprint">
+  <button class="btn tab active" id="tab-form" type="button">Edit</button>
+  <button class="btn tab" id="tab-prev" type="button">Preview</button>
+  <button class="btn primary" id="dl2" type="button">Download PDF</button>
+ </div>
+ <div class="layout">
+  <section class="pane-form noprint">
+   <div class="grid2">
+    <label class="field">Design<select id="tpl"><option value="classic">Classic (frame)</option><option value="modern">Modern (side band)</option><option value="royal">Royal (dark and gold)</option></select></label>
+    <label class="field">Colour<input type="color" id="clr" value="#1f4e8c"></label>
+   </div>
+   <div class="row" id="presets" style="margin:-2px 0 6px"></div>
+   <div class="field">Logo (optional)
+    <input type="file" id="logo" accept="image/*">
+    <div class="row"><button class="btn small danger" id="rmlogo" type="button">Remove logo</button></div>
+   </div>
+   <div id="fields"></div>
+   <label class="field">Seal<select id="seal"><option value="yes">Show seal</option><option value="no">No seal</option></select></label>
+   <div class="row" style="margin-top:18px"><button class="btn small danger" id="reset" type="button">Clear everything</button></div>
+   <p class="note">Aapki jaankari sirf aapke browser mein rehti hai, kisi server par upload nahi hoti. Logo save nahi hota, page dobara kholne par phir se lagana padega. PDF banate waqt print window me Layout: Landscape aur Margins: None rakhein.</p>
+  </section>
+  <section class="pane-preview">
+   <div class="pv-bar noprint"><button class="btn primary" id="dl" type="button">Download PDF</button><span class="hint">Print window mein "Save as PDF" chunein, Landscape.</span></div>
+   <div id="pv-outer"><div id="resume" class="cert"></div></div>
+  </section>
+ </div>
+</main>
+<script>
+(function(){
+var KEY='aaryvon_certificate_v1';
+var ORIG=document.title;
+var logoURL='';
+
+var SAMPLE={design:'classic',color:'#1f4e8c',seal:'yes',org:'AARYVON Academy',title:'Certificate of Achievement',pre:'This certificate is proudly presented to',name:'Aarav Sharma',body:'for successfully completing the Digital Marketing course with outstanding performance and dedication.',date:'Date: 15 December 2026',certno:'Certificate No: AC-2026-001',s1n:'Rajesh Verma',s1t:'Director',s2n:'Sunita Rao',s2t:'Course Head'};
+var BLANK={design:'classic',color:'#1f4e8c',seal:'yes',org:'',title:'Certificate of Achievement',pre:'This certificate is proudly presented to',name:'',body:'',date:'',certno:'',s1n:'',s1t:'',s2n:'',s2t:''};
+var FIELDS=[
+ ['org','Organisation / school name','input'],
+ ['title','Certificate title','input'],
+ ['pre','Line before the name','input'],
+ ['name','Recipient name','input'],
+ ['body','Reason / description','textarea'],
+ ['date','Date (or place and date)','input'],
+ ['certno','Certificate number (optional)','input'],
+ ['s1n','Signatory 1 name','input'],
+ ['s1t','Signatory 1 title','input'],
+ ['s2n','Signatory 2 name (optional)','input'],
+ ['s2t','Signatory 2 title','input']
+];
+var COLORS=['#1f4e8c','#0f766e','#9b1c3a','#6d28d9','#c2410c','#1b1f2a'];
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function $(s){return document.querySelector(s)}
+function el(tag,cls,text){
+ var e=document.createElement(tag);
+ if(cls){e.className=cls}
+ if(text!==undefined&&text!==''){e.textContent=text}
+ return e;
+}
+function load(){
+ try{
+  var t=localStorage.getItem(KEY);
+  if(t){var o=JSON.parse(t);if(o&&typeof o.name==='string'&&o.design){return o}}
+ }catch(e){}
+ return clone(SAMPLE);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();
+
+function buildFields(){
+ var box=$('#fields');
+ box.textContent='';
+ FIELDS.forEach(function(f){
+  var k=f[0];
+  var l=el('label','field',f[1]);
+  var i=document.createElement(f[2]==='textarea'?'textarea':'input');
+  if(f[2]!=='textarea'){i.type='text'}
+  i.value=S[k];
+  i.addEventListener('input',function(){S[k]=i.value;update()});
+  l.appendChild(i);
+  box.appendChild(l);
+ });
+}
+
+function sig(name,role){
+ var d=el('div','c-sig');
+ if(name.trim()){
+  d.appendChild(el('div','ln',name.trim()));
+  if(role.trim()){d.appendChild(el('div','rl',role.trim()))}
+ }
+ return d;
+}
+function render(){
+ var r=$('#resume');
+ r.className='cert d-'+S.design;
+ r.style.setProperty('--ac',S.color);
+ r.textContent='';
+ var inn=el('div','c-in');
+ r.appendChild(inn);
+
+ var org=el('div','c-org');
+ if(logoURL){
+  var im=document.createElement('img');
+  im.src=logoURL;
+  im.alt='';
+  org.appendChild(im);
+ }
+ if(S.org.trim()){org.appendChild(el('span','',S.org.trim()))}
+ inn.appendChild(org);
+ inn.appendChild(el('h1','c-title',S.title.trim()?S.title.trim():'Certificate'));
+ if(S.pre.trim()){inn.appendChild(el('div','c-pre',S.pre.trim()))}
+ inn.appendChild(el('div','c-name',S.name.trim()?S.name.trim():'Recipient Name'));
+ if(S.body.trim()){inn.appendChild(el('div','c-body',S.body.trim()))}
+ var meta=[S.date,S.certno].filter(function(x){return x.trim()});
+ if(meta.length){inn.appendChild(el('div','c-meta',meta.join('     •     ')))}
+
+ var foot=el('div','c-foot');
+ foot.appendChild(sig(S.s1n,S.s1t));
+ var mid=el('div','');
+ if(S.seal==='yes'){mid.appendChild(el('div','c-seal','★'))}
+ foot.appendChild(mid);
+ foot.appendChild(sig(S.s2n,S.s2t));
+ inn.appendChild(foot);
+}
+function fit(){
+ var out=$('#pv-outer');
+ var r=$('#resume');
+ var w=out.clientWidth;
+ if(w<50){return}
+ var sc=Math.min(1,w/1123);
+ r.style.transform='scale('+sc+')';
+ out.style.height=Math.ceil(794*sc)+'px';
+}
+function update(){
+ save();
+ render();
+ fit();
+}
+
+function setMode(m){
+ document.body.className='mode-'+m;
+ $('#tab-form').classList.toggle('active',m==='form');
+ $('#tab-prev').classList.toggle('active',m==='prev');
+ if(m==='prev'){fit()}
+}
+function download(){
+ document.title=(S.name.trim()?S.name.trim():'Certificate')+' - Certificate';
+ window.print();
+}
+function buildAll(){
+ buildFields();
+ $('#tpl').value=S.design;
+ $('#clr').value=S.color;
+ $('#seal').value=S.seal;
+}
+function setup(){
+ $('#tpl').addEventListener('change',function(){S.design=$('#tpl').value;update()});
+ $('#clr').addEventListener('input',function(){S.color=$('#clr').value;update()});
+ $('#seal').addEventListener('change',function(){S.seal=$('#seal').value;update()});
+ var pr=$('#presets');
+ COLORS.forEach(function(c){
+  var b=document.createElement('button');
+  b.type='button';
+  b.className='sw';
+  b.style.cssText='width:30px;height:30px;border-radius:50%;border:2px solid #ffffff55;cursor:pointer;padding:0;background:'+c;
+  b.setAttribute('aria-label','Colour '+c);
+  b.addEventListener('click',function(){S.color=c;$('#clr').value=c;update()});
+  pr.appendChild(b);
+ });
+ $('#logo').addEventListener('change',function(){
+  var f=$('#logo').files[0];
+  if(!f){return}
+  var rd=new FileReader();
+  rd.onload=function(){logoURL=String(rd.result);update()};
+  rd.readAsDataURL(f);
+ });
+ $('#rmlogo').addEventListener('click',function(){logoURL='';$('#logo').value='';update()});
+ $('#reset').addEventListener('click',function(){
+  if(confirm('Saari jaankari saaf karein?')){S=clone(BLANK);buildAll();update()}
+ });
+ $('#tab-form').addEventListener('click',function(){setMode('form')});
+ $('#tab-prev').addEventListener('click',function(){setMode('prev')});
+ $('#dl').addEventListener('click',download);
+ $('#dl2').addEventListener('click',download);
+ window.addEventListener('resize',fit);
+ window.addEventListener('afterprint',function(){document.title=ORIG});
+}
+
+buildAll();
+setup();
+update();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+})();
+</script>
+</body></html>
