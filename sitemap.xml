@@ -1,3 +1,32 @@
-User-agent: *
-Allow: /
-Sitemap: https://aaryvon.github.io/sitemap.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://aaryvon.github.io/</loc><priority>1.0</priority></url>
+  <url><loc>https://aaryvon.github.io/exam-photo.html</loc><priority>0.9</priority></url>
+  <url><loc>https://aaryvon.github.io/photo-date-name.html</loc><priority>0.9</priority></url>
+  <url><loc>https://aaryvon.github.io/ocr-text.html</loc><priority>0.9</priority></url>
+  <url><loc>https://aaryvon.github.io/pdf-tools.html</loc><priority>0.9</priority></url>
+  <url><loc>https://aaryvon.github.io/yt-thumbnail.html</loc><priority>0.9</priority></url>
+  <url><loc>https://aaryvon.github.io/image-converter.html</loc><priority>0.9</priority></url>
+  <url><loc>https://aaryvon.github.io/passport-photo.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/typing-test.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/cgpa-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/gst-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/investment-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/salary-slip.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/upi-qr.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/resume.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/script.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/cover.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/biodata.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/certificate.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/Wedding-card.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/letter-maker.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/social-seo.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/pdf-ai.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/invoice.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/receipt.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aaryvon.github.io/about.html</loc><priority>0.5</priority></url>
+  <url><loc>https://aaryvon.github.io/privacy.html</loc><priority>0.5</priority></url>
+  <url><loc>https://aaryvon.github.io/contact.html</loc><priority>0.5</priority></url>
+</urlset>
+
