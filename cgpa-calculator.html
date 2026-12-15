@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CGPA to Percentage Calculator - AARYVON</title>
+<meta name="description" content="Free CGPA to percentage, percentage to CGPA, marks percentage and SGPA to CGPA calculator.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chips button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
+.chips button.on{background:#2b3e67;border-color:#6e8bc8}
+.res{background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff14}
+.res div:last-child{border-bottom:0}
+.res .big{font-size:1.3rem;font-weight:800;color:var(--mint)}
+.res .k{color:var(--muted)}
+footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:14px 0 6px;background:#0a1428;border:1px solid var(--line)}.bar i{display:block;height:100%}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.tw{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}table.yt{border-collapse:collapse;width:100%;font-size:.85rem}.yt th,.yt td{padding:8px 12px;text-align:right;border-bottom:1px solid #ffffff14;white-space:nowrap}.yt th{color:var(--muted);font-weight:600;background:#0e1830}.yt th:first-child,.yt td:first-child{text-align:left}
+.sub{display:grid;grid-template-columns:1.4fr 1fr 1fr 40px;gap:8px;margin:8px 0;align-items:center}
+.sub input{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;width:100%;min-width:0}
+.sub .btn{padding:8px 0;text-align:center}
+.sub.hd{color:var(--muted);font-size:.8rem;margin-bottom:0}
+</style></head>
+<body>
+<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro"><h1>CGPA &amp; Percentage Calculator</h1><p>CGPA se percentage, percentage se CGPA, marks ka percentage aur SGPA se CGPA nikaalein.</p></div>
+ <section class="pane-form">
+  <div class="chips" id="modes"></div>
+
+  <div id="p-cgpa">
+   <div class="grid2">
+    <label class="field">CGPA (10 me se)<input type="number" id="cg" inputmode="decimal" step="any" value="8.2"></label>
+    <label class="field">Formula<select id="cgf"><option value="9.5">CBSE: CGPA x 9.5</option><option value="10">Seedha: CGPA x 10</option><option value="vtu">VTU: (CGPA - 0.75) x 10</option><option value="mu">Mumbai University: 7.1 x CGPA + 11</option><option value="custom">Apna multiplier</option></select></label>
+    <label class="field" id="w-mul">Multiplier<input type="number" id="mul" inputmode="decimal" step="any" value="9.5"></label>
+   </div>
+  </div>
+
+  <div id="p-pct">
+   <div class="grid2">
+    <label class="field">Percentage<input type="number" id="pc" inputmode="decimal" step="any" value="78"></label>
+    <label class="field">Formula<select id="pcf"><option value="9.5">CBSE: % / 9.5</option><option value="10">Seedha: % / 10</option></select></label>
+   </div>
+  </div>
+
+  <div id="p-marks">
+   <div class="sub hd"><span>Subject</span><span>Mile</span><span>Kul</span><span></span></div>
+   <div id="subs"></div>
+   <div class="row"><button class="btn small" id="addsub" type="button">+ Subject jodein</button></div>
+  </div>
+
+  <div id="p-sgpa">
+   <div class="sub hd"><span>Semester</span><span>SGPA</span><span>Credits</span><span></span></div>
+   <div id="sems"></div>
+   <div class="row"><button class="btn small" id="addsem" type="button">+ Semester jodein</button></div>
+  </div>
+
+  <div class="res" id="res"></div>
+  <div class="row"><button class="btn small" id="copy" type="button">Copy result</button></div>
+  <p class="note">CGPA se percentage ka formula har university aur board ka alag hota hai. CBSE me CGPA x 9.5 chalta hai. Apni university ka formula unki website ya marksheet par dekh kar sahi wala chunein, ya "Apna multiplier" use karein. Ye calculator sirf hisaab lagata hai, official result nahi hai.</p>
+ </section>
+</main>
+<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
+<script>
+(function(){
+function $(s){return document.querySelector(s)}
+var MODES=[['cgpa','CGPA → %'],['pct','% → CGPA'],['marks','Marks %'],['sgpa','SGPA → CGPA']];
+var mode='cgpa';
+var last='';
+function f2(x){return (Math.round(x*100)/100).toFixed(2)}
+function line(box,k,v,big){
+ var d=document.createElement('div');
+ var a=document.createElement('span');
+ a.className='k';
+ a.textContent=k;
+ var b=document.createElement('span');
+ if(big){b.className='big'}
+ b.textContent=v;
+ d.appendChild(a);
+ d.appendChild(b);
+ box.appendChild(d);
+}
+function addRow(box,a,b,c,phA,phB,phC){
+ var d=document.createElement('div');
+ d.className='sub';
+ var i1=document.createElement('input');
+ i1.type='text';
+ i1.value=a;
+ i1.placeholder=phA;
+ var i2=document.createElement('input');
+ i2.type='number';
+ i2.inputMode='decimal';
+ i2.step='any';
+ i2.value=b;
+ i2.placeholder=phB;
+ var i3=document.createElement('input');
+ i3.type='number';
+ i3.inputMode='decimal';
+ i3.step='any';
+ i3.value=c;
+ i3.placeholder=phC;
+ var x=document.createElement('button');
+ x.type='button';
+ x.className='btn danger';
+ x.textContent='×';
+ x.addEventListener('click',function(){d.remove();calc()});
+ [i1,i2,i3].forEach(function(i){i.addEventListener('input',calc)});
+ d.appendChild(i1);
+ d.appendChild(i2);
+ d.appendChild(i3);
+ d.appendChild(x);
+ box.appendChild(d);
+}
+function rowsOf(box){
+ var out=[];
+ var ds=box.querySelectorAll('.sub');
+ for(var i=0;i<ds.length;i++){
+  var ins=ds[i].querySelectorAll('input');
+  out.push([ins[0].value,parseFloat(ins[1].value),parseFloat(ins[2].value)]);
+ }
+ return out;
+}
+function bad(box){line(box,'Sahi number daalein','');last=''}
+function calc(){
+ var box=$('#res');
+ box.textContent='';
+ last='';
+ $('#w-mul').style.display=($('#cgf').value==='custom')?'grid':'none';
+ if(mode==='cgpa'){
+  var cg=parseFloat($('#cg').value);
+  if(!(isFinite(cg)&&cg>=0&&cg<=10)){bad(box);return}
+  var f=$('#cgf').value;
+  var pc;
+  if(f==='vtu'){pc=(cg-0.75)*10}
+  else if(f==='mu'){pc=7.1*cg+11}
+  else if(f==='custom'){
+   var m=parseFloat($('#mul').value);
+   if(!isFinite(m)){bad(box);return}
+   pc=cg*m;
+  }else{pc=cg*parseFloat(f)}
+  if(pc<0){pc=0}
+  line(box,'CGPA',f2(cg));
+  line(box,'Percentage',f2(pc)+' %',true);
+  last='CGPA '+f2(cg)+' = '+f2(pc)+' %';
+ }else if(mode==='pct'){
+  var p=parseFloat($('#pc').value);
+  if(!(isFinite(p)&&p>=0&&p<=100)){bad(box);return}
+  var d=parseFloat($('#pcf').value);
+  line(box,'Percentage',f2(p)+' %');
+  line(box,'CGPA',f2(p/d),true);
+  last=f2(p)+' % = CGPA '+f2(p/d);
+ }else if(mode==='marks'){
+  var rs=rowsOf($('#subs'));
+  var got=0;
+  var tot=0;
+  var n=0;
+  var okAll=rs.length>0;
+  rs.forEach(function(r){
+   if(isFinite(r[1])&&isFinite(r[2])&&r[2]>0&&r[1]>=0&&r[1]<=r[2]){got+=r[1];tot+=r[2];n++}
+   else{okAll=false}
+  });
+  if(!(okAll&&tot>0)){bad(box);return}
+  line(box,'Subjects',String(n));
+  line(box,'Kul marks',got+' / '+tot);
+  line(box,'Percentage',f2(got/tot*100)+' %',true);
+  last='Marks '+got+'/'+tot+' = '+f2(got/tot*100)+' %';
+ }else{
+  var ss=rowsOf($('#sems'));
+  var w=0;
+  var cr=0;
+  var plain=0;
+  var okS=ss.length>0;
+  var useCr=true;
+  ss.forEach(function(r){
+   if(!(isFinite(r[1])&&r[1]>=0&&r[1]<=10)){okS=false}
+   if(isFinite(r[2])&&r[2]>0){w+=r[1]*r[2];cr+=r[2]}else{useCr=false}
+   plain+=r[1];
+  });
+  if(!okS){bad(box);return}
+  var cgpa=useCr&&cr>0?w/cr:plain/ss.length;
+  line(box,'Semesters',String(ss.length));
+  line(box,useCr?'CGPA (credits ke hisaab se)':'CGPA (seedha average)',f2(cgpa),true);
+  line(box,'Percentage (CGPA x 9.5)',f2(cgpa*9.5)+' %');
+  last='CGPA '+f2(cgpa)+' (approx '+f2(cgpa*9.5)+' %)';
+ }
+}
+function setMode(k){
+ mode=k;
+ ['cgpa','pct','marks','sgpa'].forEach(function(m){$('#p-'+m).style.display=(m===k)?'block':'none'});
+ var bs=document.querySelectorAll('#modes button');
+ for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-k')===k)}
+ calc();
+}
+MODES.forEach(function(m){
+ var b=document.createElement('button');
+ b.type='button';
+ b.textContent=m[1];
+ b.setAttribute('data-k',m[0]);
+ b.addEventListener('click',function(){setMode(m[0])});
+ $('#modes').appendChild(b);
+});
+['#cg','#mul','#pc'].forEach(function(s){$(s).addEventListener('input',calc)});
+$('#cgf').addEventListener('change',calc);
+$('#pcf').addEventListener('change',calc);
+var names=['Subject 1','Subject 2','Subject 3','Subject 4','Subject 5'];
+var vals=[78,82,69,91,74];
+for(var i=0;i<5;i++){addRow($('#subs'),names[i],vals[i],100,'Naam','Mile','Kul')}
+for(var j=1;j<=4;j++){addRow($('#sems'),'Sem '+j,[8.1,8.4,7.9,8.6][j-1],20,'Naam','SGPA','Credits')}
+$('#addsub').addEventListener('click',function(){addRow($('#subs'),'Subject '+($('#subs').children.length+1),'',100,'Naam','Mile','Kul');calc()});
+$('#addsem').addEventListener('click',function(){addRow($('#sems'),'Sem '+($('#sems').children.length+1),'',20,'Naam','SGPA','Credits');calc()});
+$('#copy').addEventListener('click',function(){
+ if(last&&navigator.clipboard){navigator.clipboard.writeText(last).then(function(){alert('Copy ho gaya')},function(){alert('Copy nahi ho paya')})}
+});
+setMode('cgpa');
+})();
+</script>
+</body></html>
