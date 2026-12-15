@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing Test English Hindi - AARYVON</title>
+<meta name="description" content="Free typing speed test in English and Hindi. Check your WPM and accuracy.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chips button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
+.chips button.on{background:#2b3e67;border-color:#6e8bc8}
+.res{background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff14}
+.res div:last-child{border-bottom:0}
+.res .big{font-size:1.3rem;font-weight:800;color:var(--mint)}
+.res .k{color:var(--muted)}
+footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:14px 0 6px;background:#0a1428;border:1px solid var(--line)}.bar i{display:block;height:100%}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.tw{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}table.yt{border-collapse:collapse;width:100%;font-size:.85rem}.yt th,.yt td{padding:8px 12px;text-align:right;border-bottom:1px solid #ffffff14;white-space:nowrap}.yt th{color:var(--muted);font-weight:600;background:#0e1830}.yt th:first-child,.yt td:first-child{text-align:left}
+.box{background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:14px;height:150px;overflow:hidden;position:relative;font-size:1.15rem;line-height:1.9;user-select:none}
+.box.hi{font-family:"Noto Sans Devanagari",system-ui,sans-serif;font-size:1.2rem}
+.box span{padding:1px 3px;border-radius:5px;margin-right:2px}
+.box .ok{color:var(--mint)}
+.box .no{color:#ff9aa8;text-decoration:line-through}
+.box .cur{background:#2b3e67;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#0e1830;border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 4px}
+.stat b{display:block;font-size:1.4rem;color:var(--mint)}
+.stat small{color:var(--muted)}
+#inp{width:100%;background:#0a1428;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:14px;font-size:1.1rem}
+#inp:focus{outline:2px solid #6e8bc8}
+.hi-inp{font-family:"Noto Sans Devanagari",system-ui,sans-serif}
+</style></head>
+<body>
+<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro"><h1>Typing Speed Test</h1><p>English ya Hindi me apni typing speed (WPM) aur accuracy check karein.</p></div>
+ <section class="pane-form">
+  <div class="grid2">
+   <label class="field">Bhasha<select id="lang"><option value="en">English</option><option value="hi">Hindi</option></select></label>
+   <label class="field">Samay<select id="dur"><option value="30">30 second</option><option value="60" selected>1 minute</option><option value="120">2 minute</option><option value="300">5 minute</option></select></label>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="s-time">60</b><small>Second bache</small></div>
+   <div class="stat"><b id="s-wpm">0</b><small>WPM</small></div>
+   <div class="stat"><b id="s-acc">100%</b><small>Accuracy</small></div>
+  </div>
+  <div class="box" id="box"></div>
+  <div class="field"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Yahan type karna shuru karein. Pehle akshar se timer chalu hoga."></div>
+  <div class="row"><button class="btn primary" id="restart" type="button">Naya test</button></div>
+  <div class="res" id="res" style="display:none"></div>
+  <p class="note" id="best"></p>
+  <p class="note">Har shabd likhne ke baad space dabayein. Galat likha hua shabd laal ho jata hai. WPM har 5 akshar ko ek shabd maan kar nikala jata hai, sirf sahi shabdon ke hisaab se. Hindi me type karne ke liye apne phone ya computer ka Hindi keyboard chalu karein. Sarkari exams me typing test ke apne alag niyam hote hain, ye sirf practice ke liye hai.</p>
+ </section>
+</main>
+<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
+<script>
+(function(){
+function $(s){return document.querySelector(s)}
+var EN=[
+'The sun was setting behind the hills when the farmer finished his work in the field. He washed his hands at the well and walked slowly towards home. The children were waiting at the gate and ran to meet him. That evening the whole family sat together and shared a simple meal under the open sky.',
+'Learning to type fast is a useful skill for students and office workers alike. It saves time, reduces effort and helps you finish your work with fewer mistakes. The best way to improve is to practise a little every day, keep your back straight and look at the screen instead of the keys.',
+'A good library is a quiet place where people come to read, think and learn. Shelves full of books tell stories of faraway lands and of ordinary lives. Anyone can borrow a book, take it home and travel through it without spending a single rupee on the journey.',
+'Rain arrived early this year and the river rose higher than anyone remembered. People gathered on the bridge to watch the brown water rush past. By morning the clouds had cleared and the market opened again, with vendors calling out the prices of fresh vegetables and fruit.'
+];
+var HI=[
+'सुबह की ठंडी हवा में पक्षियों की आवाज़ बहुत अच्छी लग रही थी। बच्चे स्कूल जाने की तैयारी कर रहे थे और माँ रसोई में नाश्ता बना रही थी। पिताजी ने अख़बार उठाया और चाय के साथ पढ़ने बैठ गए। पूरा घर रोज़ की तरह हँसी और बातों से भरा हुआ था।',
+'अच्छी आदतें धीरे धीरे बनती हैं। रोज़ थोड़ा समय पढ़ाई के लिए निकालना, समय पर सोना और जल्दी उठना जीवन को आसान बना देता है। जो लोग मेहनत से नहीं घबराते, वे एक दिन अपनी मंज़िल तक ज़रूर पहुँच जाते हैं।',
+'हमारे देश में त्योहार सब लोग मिलकर मनाते हैं। घरों में दीपक जलते हैं, बाज़ार रंग बिरंगी चीज़ों से सज जाते हैं और लोग एक दूसरे को मिठाई बाँटते हैं। त्योहार हमें साथ रहना और खुशियाँ बाँटना सिखाते हैं।',
+'किताबें हमारी सबसे अच्छी दोस्त होती हैं। वे हमें नई बातें सिखाती हैं और मुश्किल समय में सही रास्ता दिखाती हैं। जो बच्चा रोज़ कुछ पन्ने पढ़ता है, उसकी सोच और भाषा दोनों समय के साथ बेहतर होती जाती हैं।'
+];
+var words=[];
+var idx=0;
+var okW=0;
+var badW=0;
+var okChars=0;
+var typedChars=0;
+var started=false;
+var t0=0;
+var timer=null;
+var total=60;
+var spans=[];
+var done=false;
+function shuffle(a){
+ var b=a.slice();
+ for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}
+ return b;
+}
+function build(){
+ var src=$('#lang').value==='hi'?HI:EN;
+ var need=Math.ceil(total/60*90)+40;
+ words=[];
+ while(words.length<need){
+  shuffle(src).forEach(function(p){
+   p.split(/\s+/).forEach(function(w){if(w){words.push(w)}});
+  });
+ }
+ var box=$('#box');
+ box.textContent='';
+ spans=[];
+ words.forEach(function(w){
+  var s=document.createElement('span');
+  s.textContent=w;
+  box.appendChild(s);
+  box.appendChild(document.createTextNode(' '));
+  spans.push(s);
+ });
+ box.className='box'+($('#lang').value==='hi'?' hi':'');
+ $('#inp').className=$('#lang').value==='hi'?'hi-inp':'';
+ box.scrollTop=0;
+}
+function mark(){
+ for(var i=0;i<spans.length;i++){if(spans[i].classList.contains('cur')){spans[i].classList.remove('cur')}}
+ if(spans[idx]){
+  spans[idx].classList.add('cur');
+  var top=spans[idx].offsetTop-spans[0].offsetTop;
+  $('#box').scrollTop=Math.max(0,top-40);
+ }
+}
+function elapsed(){return Math.max(1,(Date.now()-t0)/1000)}
+function wpm(sec){return Math.round((okChars/5)/(sec/60))}
+function acc(){
+ var n=okW+badW;
+ return n===0?100:Math.round(okW/n*100);
+}
+function reset(){
+ if(timer){clearInterval(timer);timer=null}
+ total=parseInt($('#dur').value,10);
+ idx=0;okW=0;badW=0;okChars=0;typedChars=0;started=false;done=false;
+ $('#inp').value='';
+ $('#inp').disabled=false;
+ $('#res').style.display='none';
+ $('#s-time').textContent=String(total);
+ $('#s-wpm').textContent='0';
+ $('#s-acc').textContent='100%';
+ build();
+ mark();
+ showBest();
+}
+function tick(){
+ var left=Math.max(0,total-Math.floor((Date.now()-t0)/1000));
+ $('#s-time').textContent=String(left);
+ $('#s-wpm').textContent=String(wpm(elapsed()));
+ $('#s-acc').textContent=acc()+'%';
+ if(left<=0){finish()}
+}
+function key(){return 'aaryvon_typing_'+$('#lang').value+'_'+total}
+function getBest(){
+ try{var v=localStorage.getItem(key());return v===null?null:parseInt(v,10)}catch(e){return null}
+}
+function showBest(){
+ var b=getBest();
+ $('#best').textContent=b===null?'':'Is bhasha aur samay ka aapka sabse accha score: '+b+' WPM';
+}
+function finish(){
+ if(done){return}
+ done=true;
+ if(timer){clearInterval(timer);timer=null}
+ $('#inp').disabled=true;
+ var w=wpm(Math.min(total,elapsed()));
+ var gross=Math.round((typedChars/5)/(Math.min(total,elapsed())/60));
+ var box=$('#res');
+ box.textContent='';
+ box.style.display='block';
+ function line(k,v,big){
+  var d=document.createElement('div');
+  var a=document.createElement('span');
+  a.className='k';
+  a.textContent=k;
+  var b=document.createElement('span');
+  if(big){b.className='big'}
+  b.textContent=v;
+  d.appendChild(a);
+  d.appendChild(b);
+  box.appendChild(d);
+ }
+ line('Speed (sahi shabdon ke hisaab se)',w+' WPM',true);
+ line('Accuracy',acc()+'%');
+ line('Sahi shabd',String(okW));
+ line('Galat shabd',String(badW));
+ line('Gross speed (galat mila kar)',gross+' WPM');
+ var b=getBest();
+ var msg='';
+ if(!(b!==null&&w<=b)){
+  try{localStorage.setItem(key(),String(w))}catch(e){}
+  if(w>0){msg='Naya best score!'}
+ }
+ if(msg){line('',msg)}
+ showBest();
+}
+function submitWord(){
+ var v=$('#inp').value.replace(/\s+/g,'');
+ $('#inp').value='';
+ if(!v){return}
+ var target=words[idx];
+ typedChars+=v.length+1;
+ if(v===target){
+  okW++;
+  okChars+=target.length+1;
+  spans[idx].className='ok';
+ }else{
+  badW++;
+  spans[idx].className='no';
+ }
+ idx++;
+ mark();
+}
+$('#inp').addEventListener('input',function(){
+ if(done){return}
+ var v=$('#inp').value;
+ if(!started&&v.length>0&&v.trim().length>0){
+  started=true;
+  t0=Date.now();
+  timer=setInterval(tick,250);
+ }
+ if(/\s$/.test(v)){submitWord()}
+});
+$('#inp').addEventListener('keydown',function(e){
+ if(e.key==='Enter'){e.preventDefault();if(!done){submitWord()}}
+});
+$('#restart').addEventListener('click',function(){reset();$('#inp').focus()});
+$('#lang').addEventListener('change',reset);
+$('#dur').addEventListener('change',reset);
+reset();
+})();
+</script>
+</body></html>
