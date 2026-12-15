@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free Photo Name & Date Adder — Add Candidate Name and Date of Photo (DOP) on passport photos for SSC, UPSC, BPSC, Railway & Banking exam forms.">
+  <meta name="theme-color" content="#060913">
+  <title>Photo Name & Date Adder Studio — AARYVON</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(129, 140, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 14% 0%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 86% 8%, rgba(45, 212, 191, 0.14), transparent 38%),
+        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1180px, 92%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, #a5b4fc, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.68);
+      color: var(--text);
+      font: 600 0.88rem/1 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-glow);
+      background: rgba(51, 65, 85, 0.85);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 10px 25px -8px rgba(99, 102, 241, 0.55);
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .hero-head {
+      text-align: center;
+      padding: 32px 0 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      color: #a5b4fc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0 6px;
+      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-head p {
+      margin: 0 auto;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .studio {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding: 12px 0 64px;
+      align-items: start;
+    }
+
+    .glass-card {
+      background: linear-gradient(165deg, rgba(19, 28, 50, 0.8), rgba(10, 15, 30, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.72);
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-2);
+      margin: 0 0 12px;
+    }
+
+    .upload-box {
+      position: relative;
+      border: 2px dashed rgba(129, 140, 248, 0.35);
+      border-radius: 14px;
+      background: rgba(6, 10, 22, 0.7);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 18px;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent-2);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .upload-box input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .slider-head span {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-2);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input { accent-color: var(--accent-2); width: 16px; height: 16px; }
+
+    .toggles {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    /* Live Preview Panel */
+    .preview-card {
+      position: sticky;
+      top: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .status-pill {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      color: #5eead4;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stage {
+      width: 100%;
+      min-height: 330px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: repeating-conic-gradient(#162036 0% 25%, #0b1120 0% 50%) 50% / 22px 22px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      background: #fff;
+    }
+
+    .dl-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 880px) {
+      .studio { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+      .row2, .row3, .dl-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+      <a href="index.html" class="btn">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-head">
+      <div class="pill">🪪 Exam Form Studio · Instant Local Processing</div>
+      <h1>Photo Name & Date Adder</h1>
+      <p>Print Candidate Name & Date of Photo (DOP) cleanly on passport photos for SSC, UPSC, BPSC, RRB & State Govt forms.</p>
+    </section>
+
+    <section class="studio">
+      <!-- Left: Controls -->
+      <div class="glass-card">
+        <div class="section-label">1. Upload Photo</div>
+        <div class="upload-box">
+          <input type="file" id="photoInput" accept="image/*">
+          <strong style="display:block;font-size:0.95rem">📁 Click or Drop Passport Photo Here</strong>
+          <span style="color:var(--muted);font-size:0.82rem">Supports JPG, PNG, WEBP</span>
+        </div>
+
+        <div class="section-label">2. Candidate & Date Details</div>
+        <div class="row2">
+          <div class="field">
+            Candidate Full Name
+            <input type="text" id="candName" placeholder="e.g. AMAN KUMAR">
+          </div>
+          <div class="field">
+            Date of Photo (DOP)
+            <input type="date" id="dopDate">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            Date Label Format
+            <select id="dateFormat">
+              <option value="DOP: ">DOP: DD-MM-YYYY</option>
+              <option value="Date: ">Date: DD-MM-YYYY</option>
+              <option value="">Only Date (DD-MM-YYYY)</option>
+              <option value="none">Hide Date (Name Only)</option>
+            </select>
+          </div>
+          <div class="field">
+            Strip Style
+            <select id="stripStyle">
+              <option value="white">Classic White Strip (Black Text)</option>
+              <option value="slate">Soft Ivory Strip (Black Text)</option>
+              <option value="dark">High-Contrast Dark Bar (White Text)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="check-pill">
+            <input type="checkbox" id="upperCheck" checked>
+            UPPERCASE Name
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="borderCheck" checked>
+            Thin Outer Border
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" id="dividerCheck" checked>
+            Strip Divider Line
+          </label>
+        </div>
+
+        <div class="section-label">3. Fine-Tune & Target KB</div>
+        <div class="row2">
+          <div class="field">
+            <div class="slider-head">Strip Height <span id="stripPctVal">18%</span></div>
+            <input type="range" id="stripPct" min="12" max="28" value="18">
+          </div>
+          <div class="field">
+            <div class="slider-head">Font Size Scale <span id="fontScaleVal">100%</span></div>
+            <input type="range" id="fontScale" min="70" max="135" value="100">
+          </div>
+        </div>
+
+        <div class="row3">
+          <div class="field">
+            Width (px)
+            <input type="number" id="outW" value="350" min="100" max="2000">
+          </div>
+          <div class="field">
+            Height (px)
+            <input type="number" id="outH" value="450" min="100" max="2000">
+          </div>
+          <div class="field">
+            Target Max KB
+            <input type="number" id="targetKb" value="45" min="10" max="1000">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Studio Preview -->
+      <div class="glass-card preview-card">
+        <div class="status-pill" id="statusBadge">Sample Preview · Upload photo to begin</div>
+
+        <div class="stage">
+          <canvas id="previewCanvas" width="350" height="450"></canvas>
+        </div>
+
+        <div class="dl-group">
+          <button class="btn primary" id="dlSingle">⬇ Download Photo (JPG)</button>
+          <button class="btn" id="dlSheet">🖨️ A4 Print Sheet (8 Copies)</button>
+        </div>
+        <span style="color:var(--muted);font-size:0.8rem">🔒 100% Private — Photo never leaves your device.</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let userImg = null;
+    let finalDataUrl = '';
+
+    // Set today's date by default
+    const today = new Date().toISOString().split('T')[0];
+    $('dopDate').value = today;
+
+    function formatIndianDate(iso) {
+      if (!iso) return '01-01-2026';
+      const [y, m, d] = iso.split('-');
+      return `${d}-${m}-${y}`;
+    }
+
+    $('photoInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          userImg = img;
+          renderPhoto();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const inputs = [
+      'candName', 'dopDate', 'dateFormat', 'stripStyle',
+      'upperCheck', 'borderCheck', 'dividerCheck',
+      'stripPct', 'fontScale', 'outW', 'outH', 'targetKb'
+    ];
+    inputs.forEach(id => $(id).addEventListener('input', renderPhoto));
+
+    function renderPhoto() {
+      $('stripPctVal').textContent = $('stripPct').value + '%';
+      $('fontScaleVal').textContent = $('fontScale').value + '%';
+
+      const W = Math.max(100, Math.min(2000, +$('outW').value || 350));
+      const H = Math.max(100, Math.min(2000, +$('outH').value || 450));
+      const targetBytes = Math.max(10, +$('targetKb').value || 45) * 1024;
+
+      const canvas = $('previewCanvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Base background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const stripRatio = (+$('stripPct').value) / 100;
+      const stripH = Math.round(H * stripRatio);
+      const photoH = H - stripH;
+
+      // Draw photo or placeholder silhouette
+      if (userImg) {
+        // Cover-fit image cleanly into photo box
+        const scale = Math.max(W / userImg.width, photoH / userImg.height);
+        const drawW = userImg.width * scale;
+        const drawH = userImg.height * scale;
+        const offsetX = (W - drawW) / 2;
+        const offsetY = (photoH - drawH) / 2;
+        ctx.drawImage(userImg, offsetX, offsetY, drawW, drawH);
+      } else {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(0, 0, W, photoH);
+        ctx.fillStyle = '#64748b';
+        ctx.font = `600 ${Math.round(W * 0.055)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('YOUR PHOTO HERE', W / 2, photoH / 2);
+      }
+
+      // Strip styling
+      const style = $('stripStyle').value;
+      ctx.fillStyle = style === 'dark' ? '#0f172a' : style === 'slate' ? '#f8fafc' : '#ffffff';
+      ctx.fillRect(0, photoH, W, stripH);
+
+      if ($('dividerCheck').checked) {
+        ctx.strokeStyle = style === 'dark' ? '#334155' : '#000000';
+        ctx.lineWidth = Math.max(1, Math.round(H * 0.003));
+        ctx.beginPath();
+        ctx.moveTo(0, photoH);
+        ctx.lineTo(W, photoH);
+        ctx.stroke();
+      }
+
+      // Text rendering
+      let rawName = $('candName').value.trim() || 'RAHUL SHARMA';
+      if ($('upperCheck').checked) rawName = rawName.toUpperCase();
+
+      const fmt = $('dateFormat').value;
+      const formattedDate = formatIndianDate($('dopDate').value);
+      const dateLine = fmt === 'none' ? '' : `${fmt}${formattedDate}`;
+
+      ctx.fillStyle = style === 'dark' ? '#ffffff' : '#000000';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const scaleFactor = (+$('fontScale').value) / 100;
+      const baseFont = Math.max(11, Math.round(stripH * 0.34 * scaleFactor));
+      ctx.font = `700 ${baseFont}px Arial, sans-serif`;
+
+      if (dateLine) {
+        ctx.fillText(rawName, W / 2, photoH + stripH * 0.33, W - 14);
+        ctx.font = `600 ${Math.round(baseFont * 0.92)}px Arial, sans-serif`;
+        ctx.fillText(dateLine, W / 2, photoH + stripH * 0.72, W - 14);
+      } else {
+        ctx.fillText(rawName, W / 2, photoH + stripH * 0.52, W - 14);
+      }
+
+      if ($('borderCheck').checked) {
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = Math.max(2, Math.round(W * 0.006));
+        ctx.strokeRect(0, 0, W, H);
+      }
+
+      // Compress to target KB via binary search
+      let minQ = 0.05, maxQ = 0.98, bestUrl = '', bestBytes = 0;
+      for (let i = 0; i < 10; i++) {
+        const mid = (minQ + maxQ) / 2;
+        const url = canvas.toDataURL('image/jpeg', mid);
+        const bytes = Math.round((url.length - 'data:image/jpeg;base64,'.length) * 3 / 4);
+        if (bytes <= targetBytes) {
+          bestUrl = url;
+          bestBytes = bytes;
+          minQ = mid;
+        } else {
+          maxQ = mid;
+        }
+      }
+      if (!bestUrl) {
+        bestUrl = canvas.toDataURL('image/jpeg', 0.05);
+        bestBytes = Math.round((bestUrl.length - 'data:image/jpeg;base64,'.length) * 3 / 4);
+      }
+
+      finalDataUrl = bestUrl;
+      const kb = (bestBytes / 1024).toFixed(1);
+      $('statusBadge').textContent = `${W}×${H} px · Ready Size: ${kb} KB`;
+    }
+
+    $('dlSingle').addEventListener('click', () => {
+      if (!userImg) {
+        alert('Please upload your photo first!');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = finalDataUrl;
+      a.download = 'aaryvon-photo-name-date.jpg';
+      a.click();
+    });
+
+    $('dlSheet').addEventListener('click', () => {
+      if (!userImg) {
+        alert('Please upload your photo first!');
+        return;
+      }
+      // Generate 300 DPI A4 printable sheet (2480 x 3508 px) with 8 copies (2 rows x 4 cols)
+      const a4 = document.createElement('canvas');
+      a4.width = 2480;
+      a4.height = 3508;
+      const ctx = a4.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, a4.width, a4.height);
+
+      const src = $('previewCanvas');
+      const pW = 420;
+      const pH = Math.round(pW * (src.height / src.width));
+      const gapX = 110;
+      const gapY = 120;
+      const startX = Math.round((a4.width - (4 * pW + 3 * gapX)) / 2);
+      const startY = 180;
+
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 4; c++) {
+          const x = startX + c * (pW + gapX);
+          const y = startY + r * (pH + gapY);
+          ctx.drawImage(src, x, y, pW, pH);
+        }
+      }
+
+      const a = document.createElement('a');
+      a.href = a4.toDataURL('image/jpeg', 0.95);
+      a.download = 'aaryvon-a4-8-photos-sheet.jpg';
+      a.click();
+    });
+
+    // Initial sample render
+    renderPhoto();
+  </script>
+</body>
+</html>
