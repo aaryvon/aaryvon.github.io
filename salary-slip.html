@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salary Slip Maker - AARYVON</title>
+<meta name="description" content="Free salary slip (payslip) maker for employers and HR with earnings, deductions and net pay. Download PDF.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.warn{background:#2a1f10;border:1px solid #6b4a1a;color:#f2d9a8;border-radius:12px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.resume{width:794px;min-height:1123px;background:#fff;color:#1b1f2a;transform-origin:top left;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif;font-size:13.5px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:44px 48px}
+.p-top{text-align:center;border-bottom:2px solid var(--ac);padding-bottom:12px}
+.p-top h1{margin:0;font-size:24px;line-height:1.2}
+.p-top div{color:#4a5263;white-space:pre-wrap}
+.p-title{text-align:center;margin:16px 0 10px;font-size:17px;font-weight:800;letter-spacing:.08em;color:var(--ac)}
+.p-emp{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.p-emp div{display:grid;grid-template-columns:130px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid #e3e7ef}
+.p-emp .k{color:#5b6475;font-weight:600}
+table.p-t{width:100%;border-collapse:collapse;margin-top:18px}
+.p-t th{background:var(--ac);color:#fff;text-align:left;padding:8px 10px;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.p-t td{padding:7px 10px;border-bottom:1px solid #e3e7ef;vertical-align:top}
+.p-t .n{text-align:right;white-space:nowrap}
+.p-t .sep{border-left:2px solid #e3e7ef}
+.p-t tr.tot td{font-weight:800;background:#f3f5fa;border-top:2px solid var(--ac)}
+.p-net{margin-top:18px;display:flex;justify-content:space-between;align-items:center;border:2px solid var(--ac);border-radius:10px;padding:12px 18px}
+.p-net .l{font-weight:700}
+.p-net .a{font-size:24px;font-weight:800;color:var(--ac)}
+.p-words{margin-top:8px;color:#4a5263}
+.p-note{margin-top:16px;color:#4a5263;white-space:pre-wrap}
+.p-foot{margin-top:46px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#5b6475;font-size:12px}
+.p-foot span.s{display:inline-block;border-top:1px solid #8a93a6;padding-top:4px;min-width:170px;text-align:center}
+
+.t-modern.resume{padding:0}
+.t-modern .p-top{background:var(--ac);color:#fff;border:0;padding:30px 48px 20px}
+.t-modern .p-top div{color:#fff;opacity:.95}
+.t-modern .p-rest{padding:0 48px 44px}
+.t-classic .p-top h1{font-family:Georgia,serif}
+
+@media(min-width:900px){
+ .layout{grid-template-columns:430px minmax(0,1fr);align-items:start}
+ .tabs{display:none}
+ .pane-form,.pane-preview{display:block!important}
+ .pane-preview{position:sticky;top:12px}
+}
+@media(max-width:899px){
+ body.mode-form .pane-preview{display:none}
+ body.mode-prev .pane-form{display:none}
+ .pv-bar{display:none}
+}
+@page{size:A4;margin:8mm 0}
+@media print{
+ html,body{background:#fff!important}
+ .noprint{display:none!important}
+ .wrap{width:auto;margin:0;padding:0}
+ .layout{display:block}
+ .pane-preview{display:block!important;position:static}
+ #pv-outer{height:auto!important;overflow:visible!important;border:0;border-radius:0;background:#fff}
+ #resume{transform:none!important;width:210mm;min-height:0}
+ .p-t tr{break-inside:avoid}
+}
+</style></head>
+<body class="mode-form">
+<header class="noprint"><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro noprint"><h1>Salary Slip Maker</h1><p>Employer ya HR ke liye: earnings, deductions aur net pay ke saath payslip banayein aur PDF download karein.</p></div>
+ <div class="tabs noprint">
+  <button class="btn tab active" id="tab-form" type="button">Edit</button>
+  <button class="btn tab" id="tab-prev" type="button">Preview</button>
+  <button class="btn primary" id="dl2" type="button">Download PDF</button>
+ </div>
+ <div class="layout">
+  <section class="pane-form noprint">
+   <div class="warn">Ye tool employers aur HR ke liye hai, jo apne asli karmchariyon ki payslip banate hain. Galat ya jhooti salary slip banana ya use dena kanooni jurm hai.</div>
+   <div class="grid2">
+    <label class="field">Design<select id="tpl"><option value="classic">Classic</option><option value="modern">Modern</option></select></label>
+    <label class="field">Colour<input type="color" id="clr" value="#1f4e8c"></label>
+   </div>
+   <div id="fields"></div>
+   <h3 class="sec">Earnings</h3>
+   <div id="earn"></div>
+   <button class="btn small" id="addE" type="button">+ Add earning</button>
+   <h3 class="sec">Deductions</h3>
+   <div id="ded"></div>
+   <button class="btn small" id="addD" type="button">+ Add deduction</button>
+   <div id="fields2"></div>
+   <div class="row" style="margin-top:18px"><button class="btn small danger" id="reset" type="button">Clear everything</button></div>
+   <p class="note">Aapki jaankari sirf aapke browser mein rehti hai, kisi server par upload nahi hoti. PF, tax ya professional tax ke rate aapko khud daalne hain, ye tool unhe apne aap nahi lagata. Zaroorat ho to apne CA ya payroll expert se confirm karein.</p>
+  </section>
+  <section class="pane-preview">
+   <div class="pv-bar noprint"><button class="btn primary" id="dl" type="button">Download PDF</button><span class="hint">Print window mein "Save as PDF" chunein.</span></div>
+   <div id="pv-outer"><div id="resume" class="resume"></div></div>
+  </section>
+ </div>
+</main>
+<script>
+(function(){
+var KEY='aaryvon_salaryslip_v1';
+var ORIG=document.title;
+
+var SAMPLE={template:'classic',color:'#1f4e8c',company:'Aarav Digital Services Pvt Ltd',caddr:'12, MG Road, Pune, Maharashtra 411001',month:'November 2026',empname:'Rohan Mehta',empid:'EMP-014',desig:'Digital Marketing Executive',dept:'Marketing',doj:'01 July 2023',pan:'',bank:'',uan:'',days:'30',paid:'30',earn:[{n:'Basic Salary',a:'25000'},{n:'HRA',a:'10000'},{n:'Conveyance',a:'1600'},{n:'Special Allowance',a:'8400'}],ded:[{n:'Provident Fund',a:'3000'},{n:'Professional Tax',a:'200'}],notes:''};
+var BLANK={template:'classic',color:'#1f4e8c',company:'',caddr:'',month:'',empname:'',empid:'',desig:'',dept:'',doj:'',pan:'',bank:'',uan:'',days:'30',paid:'30',earn:[{n:'Basic Salary',a:''}],ded:[{n:'',a:''}],notes:''};
+var F1=[
+ ['company','Company name','input'],
+ ['caddr','Company address','textarea'],
+ ['month','Pay period (e.g. November 2026)','input'],
+ ['empname','Employee name','input'],
+ ['empid','Employee ID','input'],
+ ['desig','Designation','input'],
+ ['dept','Department','input'],
+ ['doj','Date of joining','input'],
+ ['pan','PAN (optional)','input'],
+ ['uan','UAN / PF number (optional)','input'],
+ ['bank','Bank account (last 4 digits, optional)','input'],
+ ['days','Total working days','number'],
+ ['paid','Days paid','number']
+];
+var F2=[['notes','Notes (optional)','textarea']];
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function $(s){return document.querySelector(s)}
+function el(tag,cls,text){
+ var e=document.createElement(tag);
+ if(cls){e.className=cls}
+ if(text!==undefined&&text!==''){e.textContent=text}
+ return e;
+}
+function load(){
+ try{
+  var t=localStorage.getItem(KEY);
+  if(t){var o=JSON.parse(t);if(o&&o.earn&&o.ded){return o}}
+ }catch(e){}
+ return clone(SAMPLE);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();
+
+function field(label,tag,value,type,fn){
+ var l=el('label','field',label);
+ var i=document.createElement(tag==='textarea'?'textarea':'input');
+ if(tag!=='textarea'){i.type=type==='number'?'number':'text';if(type==='number'){i.step='any';i.inputMode='decimal'}}
+ i.value=value;
+ i.addEventListener('input',function(){fn(i.value)});
+ l.appendChild(i);
+ return l;
+}
+function build(box,list){
+ box.textContent='';
+ list.forEach(function(f){
+  var k=f[0];
+  box.appendChild(field(f[1],f[2],S[k],f[2]==='number'?'number':'text',function(v){S[k]=v;update()}));
+ });
+}
+function buildList(box,arr,namePh){
+ box.textContent='';
+ arr.forEach(function(it,idx){
+  var card=el('div','card');
+  var g=el('div','grid2');
+  g.appendChild(field(namePh,'input',it.n,'text',function(v){it.n=v;update()}));
+  g.appendChild(field('Amount','input',it.a,'number',function(v){it.a=v;update()}));
+  card.appendChild(g);
+  var row=el('div','row');
+  var rm=el('button','btn small danger','Remove');
+  rm.type='button';
+  rm.addEventListener('click',function(){arr.splice(idx,1);buildAll2();update()});
+  row.appendChild(rm);
+  card.appendChild(row);
+  box.appendChild(card);
+ });
+}
+function buildAll2(){
+ buildList($('#earn'),S.earn,'Earning name');
+ buildList($('#ded'),S.ded,'Deduction name');
+}
+
+/* ---------- numbers ---------- */
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function money(n){return '₹ '+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+var ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+var TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function two(n){return n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?' '+ONES[n%10]:'')}
+function words(n){
+ if(n===0){return 'Zero'}
+ var parts=[];
+ var cr=Math.floor(n/10000000);n=n%10000000;
+ var lk=Math.floor(n/100000);n=n%100000;
+ var th=Math.floor(n/1000);n=n%1000;
+ var h=Math.floor(n/100);var r=n%100;
+ if(cr){parts.push((cr<100?two(cr):words(cr))+' Crore')}
+ if(lk){parts.push(two(lk)+' Lakh')}
+ if(th){parts.push(two(th)+' Thousand')}
+ if(h){parts.push(ONES[h]+' Hundred')}
+ if(r){parts.push(two(r))}
+ return parts.join(' ');
+}
+function inWords(total){
+ var r=Math.floor(total);
+ var p=Math.round((total-r)*100);
+ var s='Rupees '+words(r);
+ if(p>0){s+=' and '+two(p)+' Paise'}
+ return s+' Only';
+}
+
+/* ---------- preview ---------- */
+function render(){
+ var r=$('#resume');
+ r.className='resume t-'+S.template;
+ r.style.setProperty('--ac',S.color);
+ r.textContent='';
+ var ge=0;
+ var gd=0;
+ S.earn.forEach(function(x){ge+=num(x.a)});
+ S.ded.forEach(function(x){gd+=num(x.a)});
+ var net=ge-gd;
+
+ var top=el('div','p-top');
+ top.appendChild(el('h1','',S.company.trim()?S.company.trim():'Company Name'));
+ if(S.caddr.trim()){top.appendChild(el('div','',S.caddr.trim()))}
+ r.appendChild(top);
+ var rest=el('div','p-rest');
+ r.appendChild(rest);
+ rest.appendChild(el('div','p-title','PAYSLIP'+(S.month.trim()?' - '+S.month.trim().toUpperCase():'')));
+
+ var emp=el('div','p-emp');
+ function ei(k,v){
+  if(!v.trim()){return}
+  var d=el('div','');
+  d.appendChild(el('span','k',k));
+  d.appendChild(el('span','',v.trim()));
+  emp.appendChild(d);
+ }
+ ei('Employee name',S.empname);
+ ei('Employee ID',S.empid);
+ ei('Designation',S.desig);
+ ei('Department',S.dept);
+ ei('Date of joining',S.doj);
+ ei('PAN',S.pan);
+ ei('UAN / PF no.',S.uan);
+ ei('Bank A/C',S.bank.trim()?'XXXX'+S.bank.trim():'');
+ if(S.days.trim()){ei('Working days',String(num(S.days)))}
+ if(S.paid.trim()){ei('Days paid',String(num(S.paid)))}
+ rest.appendChild(emp);
+
+ var tb=document.createElement('table');
+ tb.className='p-t';
+ var th=document.createElement('thead');
+ var hr=document.createElement('tr');
+ [['Earnings',''],['Amount','n'],['Deductions','sep'],['Amount','n']].forEach(function(h){
+  var x=el('th','',h[0]);
+  if(h[1]){x.className=h[1]}
+  hr.appendChild(x);
+ });
+ th.appendChild(hr);
+ tb.appendChild(th);
+ var tbody=document.createElement('tbody');
+ var rows=Math.max(S.earn.length,S.ded.length);
+ for(var i=0;i<rows;i++){
+  var tr=document.createElement('tr');
+  var e=S.earn[i];
+  var d=S.ded[i];
+  tr.appendChild(el('td','',e?e.n.trim():''));
+  tr.appendChild(el('td','n',e&&e.a.trim()?money(num(e.a)):''));
+  var c3=el('td','sep',d?d.n.trim():'');
+  tr.appendChild(c3);
+  tr.appendChild(el('td','n',d&&d.a.trim()?money(num(d.a)):''));
+  tbody.appendChild(tr);
+ }
+ var tt=document.createElement('tr');
+ tt.className='tot';
+ tt.appendChild(el('td','','Gross earnings'));
+ tt.appendChild(el('td','n',money(ge)));
+ tt.appendChild(el('td','sep','Total deductions'));
+ tt.appendChild(el('td','n',money(gd)));
+ tbody.appendChild(tt);
+ tb.appendChild(tbody);
+ rest.appendChild(tb);
+
+ var nt=el('div','p-net');
+ nt.appendChild(el('span','l','NET PAY'));
+ nt.appendChild(el('span','a',money(net)));
+ rest.appendChild(nt);
+ if(net>0){rest.appendChild(el('div','p-words','Amount in words: '+inWords(net)))}
+ if(S.notes.trim()){rest.appendChild(el('div','p-note',S.notes.trim()))}
+
+ var ft=el('div','p-foot');
+ ft.appendChild(el('span','','This is a computer-generated payslip.'));
+ var sg=el('span','');
+ sg.appendChild(el('span','s','Employer signature'));
+ ft.appendChild(sg);
+ rest.appendChild(ft);
+}
+function fit(){
+ var out=$('#pv-outer');
+ var r=$('#resume');
+ var w=out.clientWidth;
+ if(w<50){return}
+ var sc=Math.min(1,w/794);
+ r.style.transform='scale('+sc+')';
+ out.style.height=Math.ceil(r.offsetHeight*sc)+'px';
+}
+function update(){
+ save();
+ render();
+ fit();
+}
+
+/* ---------- controls ---------- */
+function setMode(m){
+ document.body.className='mode-'+m;
+ $('#tab-form').classList.toggle('active',m==='form');
+ $('#tab-prev').classList.toggle('active',m==='prev');
+ if(m==='prev'){fit()}
+}
+function download(){
+ document.title='Payslip '+(S.empname.trim()?S.empname.trim():'')+' '+S.month.trim();
+ window.print();
+}
+function buildAll(){
+ build($('#fields'),F1);
+ buildAll2();
+ build($('#fields2'),F2);
+ $('#tpl').value=S.template;
+ $('#clr').value=S.color;
+}
+function setup(){
+ $('#tpl').addEventListener('change',function(){S.template=$('#tpl').value;update()});
+ $('#clr').addEventListener('input',function(){S.color=$('#clr').value;update()});
+ $('#addE').addEventListener('click',function(){S.earn.push({n:'',a:''});buildAll2();update()});
+ $('#addD').addEventListener('click',function(){S.ded.push({n:'',a:''});buildAll2();update()});
+ $('#reset').addEventListener('click',function(){
+  if(confirm('Saari jaankari saaf karein?')){S=clone(BLANK);buildAll();update()}
+ });
+ $('#tab-form').addEventListener('click',function(){setMode('form')});
+ $('#tab-prev').addEventListener('click',function(){setMode('prev')});
+ $('#dl').addEventListener('click',download);
+ $('#dl2').addEventListener('click',download);
+ window.addEventListener('resize',fit);
+ window.addEventListener('afterprint',function(){document.title=ORIG});
+}
+
+buildAll();
+setup();
+update();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+})();
+</script>
+</body></html>
