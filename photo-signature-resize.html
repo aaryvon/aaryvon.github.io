@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo and Signature Resize for Forms - AARYVON</title>
+<meta name="description" content="Free photo and signature resizer for exam and job forms: set pixel size and KB limit, then download JPG.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.stage{display:flex;justify-content:center;margin:14px 0;background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:14px}
+#cv{max-width:100%;border:2px dashed #6e8bc8;border-radius:6px;background:#fff;touch-action:none;cursor:grab}
+.hint2{color:var(--muted);font-size:.9rem;margin:4px 0}
+.result{background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.result img{max-width:100%;max-height:260px;border:1px solid var(--line);border-radius:6px;background:#fff;display:block;margin:10px 0}
+.ok{color:var(--mint);font-weight:700}
+.bad{color:#ff9d9d;font-weight:700}
+footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
+</style></head>
+<body>
+<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro"><h1>Photo &amp; Signature Resize for Forms</h1><p>Exam ya job form me photo aur signature ka size (pixel) aur file size (KB) tay hota hai. Yahan crop karein, size set karein aur KB limit me compress karke download karein. Sab kuch aapke browser me hota hai.</p></div>
+ <section class="pane-form">
+  <div class="grid2">
+   <label class="field">1. Kya resize karna hai?<select id="kind"><option value="photo">Photo</option><option value="sign">Signature</option></select></label>
+   <label class="field">2. Size chunein<select id="preset"></select></label>
+  </div>
+  <div class="grid2">
+   <label class="field">Width (px)<input type="number" id="w" inputmode="numeric" min="20" max="4000"></label>
+   <label class="field">Height (px)<input type="number" id="h" inputmode="numeric" min="20" max="4000"></label>
+   <label class="field">Min file size (KB, optional)<input type="number" id="minkb" inputmode="numeric" min="0"></label>
+   <label class="field">Max file size (KB)<input type="number" id="maxkb" inputmode="numeric" min="1"></label>
+  </div>
+  <label class="field">3. Photo / signature chunein<input type="file" id="file" accept="image/*"></label>
+  <div class="hint2">Image ko ungli ya mouse se kheench kar sahi jagah lao. Zoom se chhota-bada karo.</div>
+  <div class="stage"><canvas id="cv" width="360" height="400"></canvas></div>
+  <label class="field">Zoom<input type="range" id="zoom" min="30" max="300" value="100"></label>
+  <div class="row"><button class="btn small" id="rot" type="button">Rotate 90°</button><button class="btn small" id="resetpos" type="button">Reset position</button></div>
+  <div class="row" style="margin-top:14px"><button class="btn primary" id="go" type="button">4. Resize &amp; compress</button></div>
+  <div class="result" id="result" style="display:none">
+   <div id="rinfo"></div>
+   <img id="rimg" alt="">
+   <button class="btn primary" id="dl" type="button">Download JPG</button>
+  </div>
+  <p class="note">Ye sirf generic sizes hain. Har exam ya form ka photo aur signature ka size alag hota hai, aur kabhi-kabhi badalta bhi hai. Apne form ki instructions me likha size (pixel ya cm, aur KB) dekhkar upar ke boxes me wahi daalein. Photo aapke browser me hi rehti hai, kahin upload nahi hoti.</p>
+ </section>
+</main>
+<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
+<script>
+(function(){
+function $(s){return document.querySelector(s)}
+/* label, width, height, min KB, max KB */
+var PRESETS={
+ photo:[
+  ['200 x 230 px, 20-50 KB',200,230,20,50],
+  ['100 x 120 px, up to 20 KB',100,120,0,20],
+  ['3.5 x 4.5 cm (413 x 531 px), up to 100 KB',413,531,0,100],
+  ['300 x 400 px, up to 100 KB',300,400,0,100],
+  ['Custom',0,0,0,0]
+ ],
+ sign:[
+  ['140 x 60 px, up to 20 KB',140,60,0,20],
+  ['200 x 80 px, up to 30 KB',200,80,0,30],
+  ['300 x 100 px, up to 50 KB',300,100,0,50],
+  ['Custom',0,0,0,0]
+ ]
+};
+var src=null;
+var raw=null;
+var rotDeg=0;
+var zoom=1;
+var offX=0;
+var offY=0;
+var PW=360;
+var PH=400;
+var outBlob=null;
+var outName='image.jpg';
+
+function fillPresets(){
+ var s=$('#preset');
+ s.textContent='';
+ PRESETS[$('#kind').value].forEach(function(p,i){
+  var o=document.createElement('option');
+  o.value=String(i);
+  o.textContent=p[0];
+  s.appendChild(o);
+ });
+ applyPreset();
+}
+function applyPreset(){
+ var p=PRESETS[$('#kind').value][parseInt($('#preset').value,10)];
+ if(p[1]>0){
+  $('#w').value=p[1];
+  $('#h').value=p[2];
+  $('#minkb').value=p[3]>0?p[3]:'';
+  $('#maxkb').value=p[4]>0?p[4]:'';
+ }
+ offX=0;offY=0;
+ layout();
+ redraw();
+}
+function dims(){
+ var w=parseInt($('#w').value,10);
+ var h=parseInt($('#h').value,10);
+ if(!(w>=20&&h>=20&&w<=4000&&h<=4000)){return null}
+ return {w:w,h:h};
+}
+function layout(){
+ var d=dims();
+ if(!d){d={w:200,h:230}}
+ var maxW=Math.min(520,window.innerWidth-80);
+ var maxH=420;
+ var sc=Math.min(maxW/d.w,maxH/d.h);
+ PW=Math.max(60,Math.round(d.w*sc));
+ PH=Math.max(60,Math.round(d.h*sc));
+}
+function makeSource(){
+ if(!raw){src=null;return}
+ var c=document.createElement('canvas');
+ var swap=rotDeg%180!==0;
+ c.width=swap?raw.naturalHeight:raw.naturalWidth;
+ c.height=swap?raw.naturalWidth:raw.naturalHeight;
+ var x=c.getContext('2d');
+ x.translate(c.width/2,c.height/2);
+ x.rotate(rotDeg*Math.PI/180);
+ x.drawImage(raw,-raw.naturalWidth/2,-raw.naturalHeight/2);
+ src=c;
+}
+function drawTo(cv,w,h,k){
+ cv.width=w;
+ cv.height=h;
+ var x=cv.getContext('2d');
+ x.fillStyle='#ffffff';
+ x.fillRect(0,0,w,h);
+ if(!src){
+  x.fillStyle='#8a93a6';
+  x.font=Math.round(Math.min(w,h)/10)+'px sans-serif';
+  x.textAlign='center';
+  x.fillText('Image chunein',w/2,h/2);
+  return;
+ }
+ var cover=Math.max(w/src.width,h/src.height);
+ var s=cover*zoom;
+ var dw=src.width*s;
+ var dh=src.height*s;
+ x.drawImage(src,(w-dw)/2+offX*k,(h-dh)/2+offY*k,dw,dh);
+}
+function redraw(){drawTo($('#cv'),PW,PH,1)}
+
+var drag=null;
+function bindDrag(){
+ var cv=$('#cv');
+ cv.addEventListener('pointerdown',function(e){
+  if(!src){return}
+  cv.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,ox:offX,oy:offY};
+  cv.style.cursor='grabbing';
+ });
+ cv.addEventListener('pointermove',function(e){
+  if(!drag){return}
+  var k=PW/cv.getBoundingClientRect().width;
+  offX=drag.ox+(e.clientX-drag.x)*k;
+  offY=drag.oy+(e.clientY-drag.y)*k;
+  redraw();
+ });
+ function end(){drag=null;cv.style.cursor='grab'}
+ cv.addEventListener('pointerup',end);
+ cv.addEventListener('pointercancel',end);
+}
+
+/* ---------- compress ---------- */
+function blobAt(cv,q){
+ return new Promise(function(res){cv.toBlob(res,'image/jpeg',q)});
+}
+async function run(){
+ var d=dims();
+ if(!d){alert('Width aur height sahi daalein (20 se 4000 px).');return}
+ if(!src){alert('Pehle photo ya signature chunein.');return}
+ var maxKB=parseFloat($('#maxkb').value);
+ var minKB=parseFloat($('#minkb').value);
+ var btn=$('#go');
+ btn.disabled=true;
+ btn.textContent='Working...';
+ var cv=document.createElement('canvas');
+ drawTo(cv,d.w,d.h,d.w/PW);
+ var blob;
+ var status='';
+ if(isFinite(maxKB)&&maxKB>0){
+  var limit=maxKB*1024;
+  var lo=0.03;
+  var hi=1;
+  var best=null;
+  var first=await blobAt(cv,1);
+  if(first.size<=limit){best=first}
+  else{
+   for(var i=0;i<9;i++){
+    var mid=(lo+hi)/2;
+    var b=await blobAt(cv,mid);
+    if(b.size<=limit){best=b;lo=mid}else{hi=mid}
+   }
+  }
+  if(!best){
+   var lowest=await blobAt(cv,0.03);
+   if(lowest.size<=limit){best=lowest}
+  }
+  if(best){blob=best}
+  else{
+   blob=await blobAt(cv,0.03);
+   status='bad';
+  }
+ }else{
+  blob=await blobAt(cv,0.92);
+ }
+ outBlob=blob;
+ var kb=blob.size/1024;
+ var msg=[];
+ msg.push('Size: '+d.w+' x '+d.h+' px');
+ msg.push('File size: '+kb.toFixed(1)+' KB');
+ var info=$('#rinfo');
+ info.textContent='';
+ msg.forEach(function(m){var p=document.createElement('div');p.textContent=m;info.appendChild(p)});
+ var st=document.createElement('div');
+ if(status==='bad'){
+  st.className='bad';
+  st.textContent='Itni chhoti file nahi ban payi. Width aur height kam karein ya Max KB badhayein.';
+ }else if(isFinite(minKB)&&minKB>0&&kb<minKB){
+  st.className='bad';
+  st.textContent='File '+minKB+' KB se chhoti hai. Zyada detail wali photo chunein, ya Min KB ki zaroorat ho to bade size ki photo se shuru karein.';
+ }else{
+  st.className='ok';
+  st.textContent='Sahi limit ke andar hai.';
+ }
+ info.appendChild(st);
+ var url=URL.createObjectURL(blob);
+ $('#rimg').src=url;
+ outName=($('#kind').value==='sign'?'signature-':'photo-')+d.w+'x'+d.h+'.jpg';
+ $('#result').style.display='block';
+ btn.disabled=false;
+ btn.textContent='4. Resize & compress';
+}
+function download(){
+ if(!outBlob){return}
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(outBlob);
+ a.download=outName;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+}
+
+/* ---------- setup ---------- */
+function loadFile(){
+ var f=$('#file').files[0];
+ if(!f){return}
+ var rd=new FileReader();
+ rd.onload=function(){
+  var im=new Image();
+  im.onload=function(){
+   raw=im;
+   rotDeg=0;zoom=1;offX=0;offY=0;
+   $('#zoom').value=100;
+   makeSource();
+   redraw();
+  };
+  im.onerror=function(){alert('Ye image khul nahi paayi. JPG ya PNG try karein.')};
+  im.src=String(rd.result);
+ };
+ rd.readAsDataURL(f);
+}
+function sizeChanged(){layout();redraw()}
+$('#kind').addEventListener('change',fillPresets);
+$('#preset').addEventListener('change',applyPreset);
+$('#w').addEventListener('input',sizeChanged);
+$('#h').addEventListener('input',sizeChanged);
+$('#file').addEventListener('change',loadFile);
+$('#zoom').addEventListener('input',function(){zoom=parseInt($('#zoom').value,10)/100;redraw()});
+$('#rot').addEventListener('click',function(){rotDeg=(rotDeg+90)%360;offX=0;offY=0;makeSource();redraw()});
+$('#resetpos').addEventListener('click',function(){zoom=1;offX=0;offY=0;$('#zoom').value=100;redraw()});
+$('#go').addEventListener('click',run);
+$('#dl').addEventListener('click',download);
+window.addEventListener('resize',sizeChanged);
+bindDrag();
+fillPresets();
+})();
+</script>
+</body></html>
