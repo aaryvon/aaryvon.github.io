@@ -3,14 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="AARYVON — Free, fast, privacy-first online tools for AI, PDFs, text, calculators, and images.">
+  <meta name="description" content="AARYVON — Free, fast, privacy-first online tools for Study & Exams, Finance, PDFs, AI Studio, Creators, and Daily Utilities.">
   <meta name="theme-color" content="#060913">
-  <title>AARYVON — Smart Tools for Everyone</title>
+  <title>AARYVON — Smart Tools for Study, Finance, PDF & AI</title>
+
+  <!-- SEO & Social Sharing Tags -->
+  <link rel="canonical" href="https://aaryvon.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="AARYVON — Smart Tools for Study, Finance, PDF & AI">
+  <meta property="og:description" content="Free browser-based tools for Exam Forms, PDFs, Finance Calculators, AI Writing & Creators—zero sign-up required.">
+  <meta property="og:url" content="https://aaryvon.github.io/">
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AARYVON",
+    "url": "https://aaryvon.github.io/",
+    "description": "Free browser-based Study, Exam Form, Finance, PDF, AI & Image Utility Tools.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://aaryvon.github.io/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 
   <!-- Premium Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- PDF & ZIP Libraries -->
   <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
@@ -22,7 +46,7 @@
     :root {
       --bg: #060913;
       --surface: rgba(15, 23, 42, 0.65);
-      --surface-hover: rgba(24, 35, 62, 0.85);
+      --surface-hover: rgba(24, 35, 62, 0.88);
       --panel: #0c1222;
       --border: rgba(148, 163, 184, 0.14);
       --border-bright: rgba(129, 140, 248, 0.45);
@@ -41,8 +65,8 @@
       margin: 0;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% -10%, rgba(99, 102, 241, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 5%, rgba(45, 212, 191, 0.14), transparent 35%),
+        radial-gradient(circle at 15% -10%, rgba(99, 102, 241, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 5%, rgba(45, 212, 191, 0.15), transparent 36%),
         linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
         linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
@@ -63,7 +87,7 @@
       z-index: 50;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.78);
+      background: rgba(6, 9, 19, 0.8);
       border-bottom: 1px solid var(--border);
     }
 
@@ -96,7 +120,7 @@
       font-weight: 900;
       font-size: 1rem;
       letter-spacing: 0;
-      box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.45);
     }
 
     .logo span {
@@ -131,8 +155,8 @@
     }
 
     .btn:hover {
-      background: rgba(51, 65, 85, 0.8);
-      border-color: rgba(148, 163, 184, 0.35);
+      background: rgba(51, 65, 85, 0.85);
+      border-color: rgba(148, 163, 184, 0.38);
       transform: translateY(-1px);
     }
 
@@ -157,9 +181,9 @@
 
     /* Hero Section */
     .hero {
-      padding: 72px 0 42px;
+      padding: 64px 0 36px;
       text-align: center;
-      max-width: 820px;
+      max-width: 840px;
       margin: auto;
     }
 
@@ -170,7 +194,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(129, 140, 248, 0.3);
+      border: 1px solid rgba(129, 140, 248, 0.32);
       color: #a5b4fc;
       font-size: 0.78rem;
       font-weight: 700;
@@ -187,21 +211,21 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-size: clamp(2.3rem, 5.8vw, 4.2rem);
       font-weight: 800;
-      line-height: 1.07;
+      line-height: 1.08;
       letter-spacing: -0.04em;
-      margin: 20px 0 16px;
+      margin: 18px 0 14px;
       background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 30px;
+      max-width: 630px;
+      margin: 0 auto 28px;
     }
 
     /* Spotlight Search Bar */
@@ -209,19 +233,19 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      max-width: 620px;
-      margin: 0 auto 24px;
+      max-width: 640px;
+      margin: 0 auto 22px;
       padding: 7px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 16px;
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.03);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255,255,255,0.03);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .search-box:focus-within {
       border-color: var(--accent);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(99, 102, 241, 0.2);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75), 0 0 0 3px rgba(99, 102, 241, 0.22);
     }
 
     .search-icon {
@@ -237,13 +261,13 @@
       color: var(--text);
       padding: 10px 6px;
       outline: none;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     .stats {
       display: flex;
       justify-content: center;
-      gap: 26px;
+      gap: 24px;
       flex-wrap: wrap;
       color: var(--muted);
       font-size: 0.88rem;
@@ -260,6 +284,41 @@
       font-weight: 700;
     }
 
+    /* Quick Category Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 28px 0 36px;
+    }
+
+    .chip {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--muted);
+      padding: 9px 17px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(45, 212, 191, 0.22));
+      color: #ffffff;
+      border-color: #818cf8;
+      box-shadow: 0 0 22px rgba(99, 102, 241, 0.25);
+    }
+
     /* Active Workspace Panel */
     .panel {
       display: none;
@@ -268,7 +327,7 @@
       border-radius: 22px;
       padding: 28px;
       margin: 10px 0 42px;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px -10px var(--glow);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.82), 0 0 40px -10px var(--glow);
       animation: slideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -370,60 +429,92 @@
       background: rgba(30, 41, 59, 0.9);
     }
 
-    /* Section Header & Filter Pills */
-    .toolbar {
+    /* ULTRA-PREMIUM CATEGORY SHOWCASE SECTIONS */
+    .cat-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 90px;
+    }
+
+    .cat-banner {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 16px;
-      margin: 24px 0 20px;
+      flex-wrap: wrap;
+      padding: 18px 24px;
+      margin-bottom: 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(30, 41, 72, 0.72) 0%, rgba(13, 20, 38, 0.9) 100%);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      box-shadow: 0 14px 35px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
     }
 
-    .heading h2 {
-      margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
+    .cat-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
     }
 
-    .heading p {
-      color: var(--muted);
-      margin: 2px 0 0;
-      font-size: 0.92rem;
-    }
+    .cat-banner.finance::before { background: linear-gradient(180deg, #10b981, #2dd4bf); }
+    .cat-banner.pdf::before { background: linear-gradient(180deg, #f43f5e, #fb923c); }
+    .cat-banner.ai::before { background: linear-gradient(180deg, #8b5cf6, #ec4899); }
+    .cat-banner.image::before { background: linear-gradient(180deg, #06b6d4, #3b82f6); }
+    .cat-banner.utility::before { background: linear-gradient(180deg, #f59e0b, #eab308); }
 
-    .chips {
+    .cat-title-group {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-
-    .chip {
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.6);
-      color: var(--muted);
-      padding: 8px 16px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
+      align-items: center;
+      gap: 14px;
     }
 
-    .chip:hover {
-      color: var(--text);
-      border-color: rgba(148, 163, 184, 0.35);
+    .cat-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
     }
 
-    .chip.active {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(45, 212, 191, 0.2));
+    .cat-banner.finance .cat-emblem { background: rgba(16, 185, 129, 0.15); border-color: rgba(45, 212, 191, 0.32); }
+    .cat-banner.pdf .cat-emblem { background: rgba(244, 63, 94, 0.15); border-color: rgba(251, 113, 133, 0.32); }
+    .cat-banner.ai .cat-emblem { background: rgba(139, 92, 246, 0.16); border-color: rgba(192, 132, 252, 0.32); }
+    .cat-banner.image .cat-emblem { background: rgba(6, 182, 212, 0.15); border-color: rgba(56, 189, 248, 0.32); }
+    .cat-banner.utility .cat-emblem { background: rgba(245, 158, 11, 0.15); border-color: rgba(251, 191, 36, 0.32); }
+
+    .cat-banner h2 {
+      margin: 0 0 2px;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: #ffffff;
-      border-color: #818cf8;
-      box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+
+    .cat-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .cat-pill-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(6, 9, 19, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--accent-2);
+      letter-spacing: 0.04em;
     }
 
     /* Premium Bento Tool Grid */
@@ -431,13 +522,12 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 64px;
     }
 
     .tool {
       position: relative;
       border: 1px solid var(--border);
-      background: linear-gradient(165deg, rgba(20, 29, 51, 0.72), rgba(11, 16, 30, 0.85));
+      background: linear-gradient(165deg, rgba(20, 29, 51, 0.72), rgba(11, 16, 30, 0.86));
       border-radius: var(--radius);
       padding: 20px;
       min-height: 196px;
@@ -478,30 +568,40 @@
       letter-spacing: 0.08em;
       padding: 4px 9px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--muted);
     }
 
+    .cat-tag.study {
+      background: rgba(45, 212, 191, 0.14);
+      color: #5eead4;
+    }
+
+    .cat-tag.finance {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
     .cat-tag.ai {
-      background: rgba(99, 102, 241, 0.16);
+      background: rgba(99, 102, 241, 0.18);
       color: #a5b4fc;
     }
 
     .cat-tag.pdf {
-      background: rgba(244, 63, 94, 0.14);
+      background: rgba(244, 63, 94, 0.15);
       color: #fda4af;
     }
 
     .tool h3 {
       margin: 0 0 6px;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
 
     .tool p {
       color: var(--muted);
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       line-height: 1.5;
       margin: 0 0 16px;
       flex: 1;
@@ -516,20 +616,31 @@
     }
 
     .tool:hover .btn {
-      background: rgba(99, 102, 241, 0.2);
+      background: rgba(99, 102, 241, 0.22);
       border-color: rgba(129, 140, 248, 0.45);
       color: #fff;
     }
 
     .hide { display: none !important; }
 
+    /* Empty Search Message */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 34px 0 48px;
+      padding: 36px 0 50px;
       color: var(--muted);
       font-size: 0.88rem;
-      background: rgba(4, 7, 15, 0.6);
+      background: rgba(4, 7, 15, 0.65);
+      margin-top: 24px;
     }
 
     .foot {
@@ -550,10 +661,11 @@
     @media (max-width: 700px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .tool { padding: 16px; min-height: 185px; }
-      .hero { padding: 48px 0 28px; }
+      .hero { padding: 44px 0 24px; }
       .search-box { flex-wrap: wrap; padding: 8px; }
       .search-box .btn { width: 100%; }
       .panel { padding: 20px; }
+      .cat-banner { padding: 15px 18px; }
     }
 
     @media (max-width: 400px) {
@@ -570,7 +682,7 @@
         <div>AARY<span>VON</span></div>
       </a>
       <div class="nav-actions">
-        <a href="#tools" class="btn" style="padding:8px 14px" data-en="All Tools" data-hi="सभी टूल्स">All Tools</a>
+        <a href="#study-hub" class="btn" style="padding:8px 14px" data-en="Explore Hub" data-hi="सभी श्रेणियाँ">Explore Hub</a>
         <button class="btn primary" id="lang" style="padding:8px 14px">हिन्दी</button>
       </div>
     </div>
@@ -584,20 +696,31 @@
         <span data-en="Free Suite · Zero Sign-Up · Privacy First" data-hi="मुफ़्त सूट · बिना साइन-अप · 100% सुरक्षित">Free Suite · Zero Sign-Up · Privacy First</span>
       </div>
 
-      <h1 data-en="Make everyday tasks feel effortless." data-hi="रोज़मर्रा के काम अब बेहद आसान।">Make everyday tasks feel effortless.</h1>
+      <h1 data-en="Make everyday tasks feel effortless." data-hi="पढ़ाई, फाइनेंस और रोज़ के काम अब बेहद आसान।">Make everyday tasks feel effortless.</h1>
 
-      <p data-en="A curated workspace of smart AI, PDF, text, image, and finance utilities built for speed, clarity, and instant results." data-hi="काम, पढ़ाई और क्रिएटिव प्रोजेक्ट्स के लिए तेज़, स्मार्ट और मुफ़्त AI, PDF और डेली टूल्स का कलेक्शन।">A curated workspace of smart AI, PDF, text, image, and finance utilities built for speed, clarity, and instant results.</p>
+      <p data-en="Organized workspaces for Study & Exam Forms, Finance Calculators, PDF Studio, AI Assistants, and Image Utilities." data-hi="पढ़ाई और सरकारी फॉर्म, फाइनेंस कैलकुलेटर, PDF स्टूडियो और AI टूल्स का व्यवस्थित कलेक्शन।">Organized workspaces for Study & Exam Forms, Finance Calculators, PDF Studio, AI Assistants, and Image Utilities.</p>
 
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input id="search" placeholder="Search 37+ tools (e.g. PDF merge, AI writer, EMI, QR)..." aria-label="Search tools">
+        <input id="search" placeholder="Search tools (e.g. Exam Photo, PDF Merge, GST, OCR, Thumbnail)..." aria-label="Search tools">
         <button class="btn primary" id="find" data-en="Find Tool" data-hi="खोजें">Find Tool</button>
       </div>
 
       <div class="stats">
-        <span>⚡ <strong id="toolCount">37</strong> <span data-en="Smart Tools" data-hi="स्मार्ट टूल्स">Smart Tools</span></span>
+        <span>⚡ <strong id="toolCount">45</strong> <span data-en="Smart Tools" data-hi="स्मार्ट टूल्स">Smart Tools</span></span>
         <span>🔒 <strong data-en="Browser-Local" data-hi="ब्राउज़र में प्रोसेस">Browser-Local</strong> <span data-en="PDF & Image" data-hi="PDF और इमेज">PDF & Image</span></span>
         <span>✨ <strong data-en="100% Free" data-hi="पूरी तरह मुफ़्त">100% Free</strong> <span data-en="No Login Required" data-hi="बिना लॉगिन">No Login Required</span></span>
+      </div>
+
+      <!-- Quick Category Filter Pills -->
+      <div class="filter-bar">
+        <button class="chip active" data-cat="all">🌟 All Hubs</button>
+        <button class="chip" data-cat="study">🎓 Study & Exam</button>
+        <button class="chip" data-cat="finance">💰 Finance & Tax</button>
+        <button class="chip" data-cat="pdf">📄 PDF Studio</button>
+        <button class="chip" data-cat="ai">✨ AI & Creator</button>
+        <button class="chip" data-cat="image">🖼️ Image Lab</button>
+        <button class="chip" data-cat="utility">⚡ Text & Daily</button>
       </div>
     </section>
 
@@ -613,29 +736,280 @@
       <div id="toolbody"></div>
     </section>
 
-    <!-- Tools Directory -->
-    <section id="tools">
-      <div class="toolbar">
-        <div class="heading">
-          <h2 data-en="Explore All Tools" data-hi="सभी टूल्स एक्सप्लोर करें">Explore All Tools</h2>
-          <p data-en="Select any utility below to launch instantly." data-hi="तुरंत इस्तेमाल करने के लिए कोई भी टूल चुनें।">Select any utility below to launch instantly.</p>
-        </div>
+    <!-- Empty Search Fallback -->
+    <div class="empty-state hide" id="emptyState">
+      <h3 style="margin:0 0 6px;color:var(--text)">No matching tools found</h3>
+      <p style="margin:0">Try searching with a different keyword like "PDF", "Photo", "GST", or "AI".</p>
+    </div>
 
-        <div class="chips">
-          <button class="chip active" data-cat="all">All</button>
-          <button class="chip" data-cat="ai">✨ AI Studio</button>
-          <button class="chip" data-cat="pdf">📄 PDF Tools</button>
-          <button class="chip" data-cat="text">📝 Text</button>
-          <button class="chip" data-cat="calculator">🧮 Calculators</button>
-          <button class="chip" data-cat="image">🖼️ Image</button>
-          <button class="chip" data-cat="generator">⚡ Generators</button>
+    <!-- ==========================================
+         1. STUDY, EXAM & CAREER HUB
+         ========================================== -->
+    <section class="cat-section" id="study-hub" data-section="study">
+      <div class="cat-banner study">
+        <div class="cat-title-group">
+          <div class="cat-emblem">🎓</div>
+          <div>
+            <h2 data-en="Study, Exam & Career Studio" data-hi="पढ़ाई, सरकारी फॉर्म और करियर स्टूडियो">Study, Exam & Career Studio</h2>
+            <p data-en="Photo/signature resizers, OCR scanner, typing test, resume & exam form essentials." data-hi="सरकारी फॉर्म फोटो रिसाइज़र, OCR, टाइपिंग टेस्ट, रिज्यूमे और पढ़ाई के ज़रूरी टूल्स।">Photo/signature resizers, OCR scanner, typing test, resume & exam form essentials.</p>
+          </div>
         </div>
+        <span class="cat-pill-count">13 TOOLS</span>
       </div>
 
       <div class="grid">
-        <!-- AI TOOLS -->
+        <article class="tool" data-name="exam photo signature resizer kb ssc upsc bpsc railway date name" data-cat="study">
+          <div class="tool-top"><div class="icon-box">📸</div><span class="cat-tag study">Exam Form</span></div>
+          <h3>Exam Photo & Sign Resizer</h3>
+          <p>Resize & compress photo/signature to exact KB with Name & Date for SSC, UPSC & BPSC.</p>
+          <a class="btn" href="exam-photo.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="photo name date adder dop ssc upsc bpsc passport form" data-cat="study">
+          <div class="tool-top"><div class="icon-box">🪪</div><span class="cat-tag study">Exam Form</span></div>
+          <h3>Photo Name & Date Adder</h3>
+          <p>Print Candidate Name & Date of Photo (DOP) cleanly on passport photos with A4 sheet.</p>
+          <a class="btn" href="photo-date-name.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="passport photo maker size print sheet" data-cat="study">
+          <div class="tool-top"><div class="icon-box">🖼️</div><span class="cat-tag study">Study</span></div>
+          <h3>Passport Photo Maker</h3>
+          <p>Create standard passport-size photos and printable A4 photo sheets.</p>
+          <a class="btn" href="passport-photo.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="image to text ocr hindi english scan photo notes pdf" data-cat="study">
+          <div class="tool-top"><div class="icon-box">🔍</div><span class="cat-tag study">OCR · Study</span></div>
+          <h3>Image to Text (OCR)</h3>
+          <p>Extract editable Hindi & English text from book pages, notes, and screenshots.</p>
+          <a class="btn" href="ocr-text.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="typing test speed wpm accuracy practice exam" data-cat="study">
+          <div class="tool-top"><div class="icon-box">⌨️</div><span class="cat-tag study">Exam Practice</span></div>
+          <h3>Typing Speed Test</h3>
+          <p>Test and improve your typing speed (WPM) and accuracy for skill exams.</p>
+          <a class="btn" href="typing-test.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="cgpa calculator percentage grade marks" data-cat="study">
+          <div class="tool-top"><div class="icon-box">📊</div><span class="cat-tag study">Academic</span></div>
+          <h3>CGPA Calculator</h3>
+          <p>Convert CGPA to percentage and calculate semester grades accurately.</p>
+          <a class="btn" href="cgpa-calculator.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="pdf ai summarize ask questions document study notes" data-cat="study">
+          <div class="tool-top"><div class="icon-box">📑</div><span class="cat-tag ai">AI Study</span></div>
+          <h3>PDF AI Assistant</h3>
+          <p>Summarize lengthy study PDFs or ask specific questions about your notes.</p>
+          <a class="btn" href="pdf-ai.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="resume builder cv maker pdf template" data-cat="study">
+          <div class="tool-top"><div class="icon-box">📝</div><span class="cat-tag study">Career</span></div>
+          <h3>Resume Builder Pro</h3>
+          <p>Build a formatted job resume with templates and export as PDF.</p>
+          <a class="btn" href="resume.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="ai resume maker quick cv" data-cat="study">
+          <div class="tool-top"><div class="icon-box">📄</div><span class="cat-tag ai">AI Career</span></div>
+          <h3>AI Resume Maker</h3>
+          <p>Generate a structured, job-ready resume draft from your bio instantly.</p>
+          <button class="btn" data-tool="airesume"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="cover letter maker pdf application" data-cat="study">
+          <div class="tool-top"><div class="icon-box">✉️</div><span class="cat-tag study">Career</span></div>
+          <h3>Cover Letter Maker</h3>
+          <p>Create tailored job cover letters with instant PDF download.</p>
+          <a class="btn" href="cover.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="biodata maker marriage job biodata pdf" data-cat="study">
+          <div class="tool-top"><div class="icon-box">📋</div><span class="cat-tag study">Document</span></div>
+          <h3>Biodata Maker</h3>
+          <p>Create clean job and marriage biodata formats ready for PDF export.</p>
+          <a class="btn" href="biodata.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="letter maker application formal informal pdf" data-cat="study">
+          <div class="tool-top"><div class="icon-box">📨</div><span class="cat-tag study">Application</span></div>
+          <h3>Letter Maker</h3>
+          <p>Draft formal, school, office, and personal applications in PDF.</p>
+          <a class="btn" href="letter-maker.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="certificate maker award appreciation completion pdf" data-cat="study">
+          <div class="tool-top"><div class="icon-box">🏆</div><span class="cat-tag study">Design</span></div>
+          <h3>Certificate Maker</h3>
+          <p>Create professional award, course, and appreciation certificates in PDF.</p>
+          <a class="btn" href="certificate.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. FINANCE, TAX & BUSINESS HUB
+         ========================================== -->
+    <section class="cat-section" id="finance-hub" data-section="finance">
+      <div class="cat-banner finance">
+        <div class="cat-title-group">
+          <div class="cat-emblem">💰</div>
+          <div>
+            <h2 data-en="Finance, Tax & Business Hub" data-hi="फाइनेंस, टैक्स और बिज़नेस हब">Finance, Tax & Business Hub</h2>
+            <p data-en="GST, SIP investment, EMI calculators, salary slips, invoices & UPI payment QR tools." data-hi="GST, SIP निवेश, EMI कैलकुलेटर, सैलरी स्लिप, इनवॉइस और UPI QR टूल्स।">GST, SIP investment, EMI calculators, salary slips, invoices & UPI payment QR tools.</p>
+          </div>
+        </div>
+        <span class="cat-pill-count">9 TOOLS</span>
+      </div>
+
+      <div class="grid">
+        <article class="tool" data-name="gst calculator tax cgst sgst igst" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">🧾</div><span class="cat-tag finance">Tax</span></div>
+          <h3>GST Calculator</h3>
+          <p>Calculate GST inclusive and exclusive amounts with CGST/SGST split.</p>
+          <a class="btn" href="gst-calculator.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="investment calculator sip mutual fund return" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">📊</div><span class="cat-tag finance">Wealth</span></div>
+          <h3>Investment Calculator</h3>
+          <p>Estimate SIP and lump-sum mutual fund returns over time.</p>
+          <a class="btn" href="investment-calculator.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="emi calculator loan monthly" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">💳</div><span class="cat-tag finance">Loan</span></div>
+          <h3>EMI Calculator</h3>
+          <p>Calculate monthly loan EMIs and total payable interest accurately.</p>
+          <button class="btn" data-tool="emi"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="salary slip generator payslip pdf" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">💵</div><span class="cat-tag finance">Payroll</span></div>
+          <h3>Salary Slip Maker</h3>
+          <p>Create employee monthly salary slips and download formatted PDF.</p>
+          <a class="btn" href="salary-slip.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="invoice maker gst bill pdf" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">🧮</div><span class="cat-tag finance">Billing</span></div>
+          <h3>Invoice Maker</h3>
+          <p>Generate professional GST business invoices and download as PDF.</p>
+          <a class="btn" href="invoice.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="receipt maker rent receipt payment receipt pdf" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">📑</div><span class="cat-tag finance">Billing</span></div>
+          <h3>Receipt Maker</h3>
+          <p>Create rent and payment receipts ready for instant PDF export.</p>
+          <a class="btn" href="receipt.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="upi qr code generator payment gpay phonepe paytm amount" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">📲</div><span class="cat-tag finance">Payment</span></div>
+          <h3>UPI QR Code Generator</h3>
+          <p>Generate instant UPI payment QR codes with custom amount and note.</p>
+          <a class="btn" href="upi-qr.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="discount calculator sale price" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">🏷️</div><span class="cat-tag finance">Shopping</span></div>
+          <h3>Discount Calculator</h3>
+          <p>Find final sale price and total savings after discount percentage.</p>
+          <button class="btn" data-tool="discount"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="simple interest calculator" data-cat="finance">
+          <div class="tool-top"><div class="icon-box">📈</div><span class="cat-tag finance">Interest</span></div>
+          <h3>Simple Interest</h3>
+          <p>Compute simple interest and total maturity value in seconds.</p>
+          <button class="btn" data-tool="interest"><span>Launch Tool</span><span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. ALL-IN-ONE PDF STUDIO
+         ========================================== -->
+    <section class="cat-section" id="pdf-hub" data-section="pdf">
+      <div class="cat-banner pdf">
+        <div class="cat-title-group">
+          <div class="cat-emblem">📄</div>
+          <div>
+            <h2 data-en="All-in-One PDF Studio" data-hi="ऑल-इन-वन PDF स्टूडियो">All-in-One PDF Studio</h2>
+            <p data-en="Merge, split, compress, and convert PDFs 100% locally inside your browser." data-hi="PDF जोड़ें, पेज निकालें, साइज कम करें और फॉर्मेट बदलें—100% ब्राउज़र में सुरक्षित।">Merge, split, compress, and convert PDFs 100% locally inside your browser.</p>
+          </div>
+        </div>
+        <span class="cat-pill-count">6 TOOLS</span>
+      </div>
+
+      <div class="grid">
+        <article class="tool" data-name="all pdf tools studio merge split compress convert" data-cat="pdf">
+          <div class="tool-top"><div class="icon-box">🧰</div><span class="cat-tag pdf">Full Suite</span></div>
+          <h3>All-in-One PDF Tools</h3>
+          <p>Access the complete PDF studio for merging, splitting, compressing, and converting.</p>
+          <a class="btn" href="pdf-tools.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="pdf merge combine join files" data-cat="pdf">
+          <div class="tool-top"><div class="icon-box">📑</div><span class="cat-tag pdf">PDF</span></div>
+          <h3>PDF Merge</h3>
+          <p>Combine multiple PDF documents into one single file locally.</p>
+          <button class="btn" data-tool="pdfmerge"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="pdf split extract pages" data-cat="pdf">
+          <div class="tool-top"><div class="icon-box">✂️</div><span class="cat-tag pdf">PDF</span></div>
+          <h3>PDF Split</h3>
+          <p>Extract specific pages or page ranges (e.g., 1, 3-5) from a PDF.</p>
+          <button class="btn" data-tool="pdfsplit"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="pdf compress reduce size mb kb" data-cat="pdf">
+          <div class="tool-top"><div class="icon-box">🗜️</div><span class="cat-tag pdf">PDF</span></div>
+          <h3>PDF Compress</h3>
+          <p>Shrink large PDF file sizes for exam forms directly inside your browser.</p>
+          <button class="btn" data-tool="pdfcompress"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="jpg png image to pdf converter" data-cat="pdf">
+          <div class="tool-top"><div class="icon-box">🖼️</div><span class="cat-tag pdf">PDF</span></div>
+          <h3>JPG to PDF</h3>
+          <p>Convert single or multiple JPG/PNG images into a neat PDF.</p>
+          <button class="btn" data-tool="jpgtopdf"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="pdf to jpg image zip converter" data-cat="pdf">
+          <div class="tool-top"><div class="icon-box">📸</div><span class="cat-tag pdf">PDF</span></div>
+          <h3>PDF to JPG</h3>
+          <p>Render all PDF pages as high-quality JPG images in a ZIP archive.</p>
+          <button class="btn" data-tool="pdftojpg"><span>Launch Tool</span><span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. AI & CREATOR STUDIO
+         ========================================== -->
+    <section class="cat-section" id="ai-hub" data-section="ai">
+      <div class="cat-banner ai">
+        <div class="cat-title-group">
+          <div class="cat-emblem">✨</div>
+          <div>
+            <h2 data-en="AI & Creator Studio" data-hi="AI और क्रिएटर स्टूडियो">AI & Creator Studio</h2>
+            <p data-en="Smart AI chat, writing, translation, coding, video scripts, SEO & YouTube thumbnail tools." data-hi="AI चैट, लेखन, अनुवाद, कोडिंग, वीडियो स्क्रिप्ट, SEO और YouTube थंबनेल टूल्स।">Smart AI chat, writing, translation, coding, video scripts, SEO & YouTube thumbnail tools.</p>
+          </div>
+        </div>
+        <span class="cat-pill-count">8 TOOLS</span>
+      </div>
+
+      <div class="grid">
         <article class="tool" data-name="aaryvon ai chatbot assistant hindi english" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">🤖</div><span class="cat-tag ai">AI</span></div>
+          <div class="tool-top"><div class="icon-box">🤖</div><span class="cat-tag ai">AI Chat</span></div>
           <h3>AARYVON AI Chatbot</h3>
           <p>Chat with AI in Hindi, Hinglish, or English for instant answers.</p>
           <button class="btn" data-tool="aichat"><span>Launch Tool</span><span>→</span></button>
@@ -656,354 +1030,189 @@
         </article>
 
         <article class="tool" data-name="ai code assistant programming bug" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">💻</div><span class="cat-tag ai">AI</span></div>
+          <div class="tool-top"><div class="icon-box">💻</div><span class="cat-tag ai">AI Dev</span></div>
           <h3>AI Code Assistant</h3>
           <p>Generate clean code snippets and fix bugs in seconds.</p>
           <button class="btn" data-tool="aicode"><span>Launch Tool</span><span>→</span></button>
         </article>
 
-        <article class="tool" data-name="ai resume maker quick cv" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">📄</div><span class="cat-tag ai">AI</span></div>
-          <h3>AI Resume Maker</h3>
-          <p>Generate a structured, job-ready resume draft from your bio.</p>
-          <button class="btn" data-tool="airesume"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="resume builder cv maker pdf template" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">📝</div><span class="cat-tag ai">AI + PDF</span></div>
-          <h3>Resume Builder Pro</h3>
-          <p>Build a formatted resume with templates and export as PDF.</p>
-          <a class="btn" href="resume.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
         <article class="tool" data-name="ai script writer youtube reel video script" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">🎬</div><span class="cat-tag ai">AI</span></div>
+          <div class="tool-top"><div class="icon-box">🎬</div><span class="cat-tag ai">Creator</span></div>
           <h3>AI Script Writer</h3>
-          <p>Write engaging scripts for YouTube videos, Reels, and ads.</p>
+          <p>Write engaging scripts for YouTube videos, Reels, and Shorts.</p>
           <a class="btn" href="script.html"><span>Open Studio</span><span>↗</span></a>
         </article>
 
-        <article class="tool" data-name="cover letter maker pdf application" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">✉️</div><span class="cat-tag ai">AI + PDF</span></div>
-          <h3>Cover Letter Maker</h3>
-          <p>Create tailored job cover letters with instant PDF download.</p>
-          <a class="btn" href="cover.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-        <article class="tool" data-name="biodata maker marriage job biodata pdf" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">📋</div><span class="cat-tag ai">AI + PDF</span></div>
-          <h3>Biodata Maker</h3>
-          <p>Create clean marriage and job biodata formats in PDF.</p>
-          <a class="btn" href="biodata.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-                <article class="tool" data-name="certificate maker award appreciation completion pdf" data-cat="generator">
-          <div class="tool-top"><div class="icon-box">🏆</div><span class="cat-tag">Design</span></div>
-          <h3>Certificate Maker</h3>
-          <p>Create professional award, course, and appreciation certificates in PDF.</p>
-          <a class="btn" href="certificate.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-        <article class="tool" data-name="Wedding card maker invitation shaadi marriage pdf png" data-cat="generator">
-          <div class="tool-top"><div class="icon-box">💍</div><span class="cat-tag">Design</span></div>
-          <h3>Wedding Card Maker</h3>
-          <p>Design royal Indian & modern wedding invitations in PNG or PDF.</p>
-          <a class="btn" href="Wedding-card.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-                <article class="tool" data-name="cgpa calculator percentage grade marks" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">🎓</div><span class="cat-tag">Calc</span></div>
-          <h3>CGPA Calculator</h3>
-          <p>Convert CGPA to percentage and calculate semester grades.</p>
-          <a class="btn" href="cgpa-calculator.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-        <article class="tool" data-name="gst calculator tax cgst sgst igst" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">🧾</div><span class="cat-tag">Finance</span></div>
-          <h3>GST Calculator</h3>
-          <p>Calculate GST inclusive and exclusive amounts instantly.</p>
-          <a class="btn" href="gst-calculator.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-        <article class="tool" data-name="investment calculator sip mutual fund return" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">📊</div><span class="cat-tag">Finance</span></div>
-          <h3>Investment Calculator</h3>
-          <p>Estimate SIP and lump-sum investment returns over time.</p>
-          <a class="btn" href="investment-calculator.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-        <article class="tool" data-name="salary slip generator payslip pdf" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">💵</div><span class="cat-tag">Finance</span></div>
-          <h3>Salary Slip Maker</h3>
-          <p>Create employee monthly salary slips and download PDF.</p>
-          <a class="btn" href="salary-slip.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-        <article class="tool" data-name="letter maker application formal informal pdf" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">✉️</div><span class="cat-tag">Document</span></div>
-          <h3>Letter Maker</h3>
-          <p>Draft formal, official, and personal letters ready for PDF.</p>
-          <a class="btn" href="letter-maker.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-        <article class="tool" data-name="passport photo maker size print sheet" data-cat="image">
-          <div class="tool-top"><div class="icon-box">🪪</div><span class="cat-tag">Image</span></div>
-          <h3>Passport Photo Maker</h3>
-          <p>Create passport-size photos and printable A4 photo sheets.</p>
-          <a class="btn" href="passport-photo.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-                <article class="tool" data-name="exam photo signature resizer kb ssc upsc bpsc railway date name" data-cat="image">
-          <div class="tool-top"><div class="icon-box">📸</div><span class="cat-tag">Exam Form</span></div>
-          <h3>Exam Photo & Sign Resizer</h3>
-          <p>Resize & compress photo/signature to exact KB with Name & Date for SSC, UPSC & BPSC.</p>
-          <a class="btn" href="exam-photo.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-                <article class="tool" data-name="photo name date adder dop ssc upsc bpsc passport form" data-cat="image">
-          <div class="tool-top"><div class="icon-box">🪪</div><span class="cat-tag">Exam Form</span></div>
-          <h3>Photo Name & Date Adder</h3>
-          <p>Print Candidate Name & Date of Photo (DOP) cleanly on passport photos with A4 sheet export.</p>
-          <a class="btn" href="photo-date-name.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-
-        <article class="tool" data-name="image to text ocr hindi english scan photo notes pdf" data-cat="text">
-          <div class="tool-top"><div class="icon-box">🔍</div><span class="cat-tag">OCR · AI</span></div>
-          <h3>Image to Text (OCR)</h3>
-          <p>Extract editable Hindi & English text from photos, notes, and screenshots.</p>
-          <a class="btn" href="ocr-text.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-                <article class="tool" data-name="youtube thumbnail downloader hd 4k shorts image" data-cat="image">
-          <div class="tool-top"><div class="icon-box">▶️</div><span class="cat-tag">Creator</span></div>
-          <h3>YouTube Thumbnail Downloader</h3>
-          <p>Download HD & 4K thumbnails from any YouTube video or Shorts link instantly.</p>
-          <a class="btn" href="yt-thumbnail.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-        
-        <article class="tool" data-name="image format converter webp to jpg png batch convert" data-cat="image">
-          <div class="tool-top"><div class="icon-box">🔄</div><span class="cat-tag">Image</span></div>
-          <h3>Image Format Converter</h3>
-          <p>Batch convert WEBP, PNG, and JPG images locally with custom quality and background fill.</p>
-          <a class="btn" href="image-converter.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-
-
-
-
         <article class="tool" data-name="social media seo caption hashtag bio meta keywords blog" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">📣</div><span class="cat-tag ai">AI</span></div>
+          <div class="tool-top"><div class="icon-box">📣</div><span class="cat-tag ai">SEO · AI</span></div>
           <h3>Social Media & SEO</h3>
           <p>Generate viral captions, hashtags, bios, and SEO meta tags.</p>
           <a class="btn" href="social-seo.html"><span>Open Studio</span><span>↗</span></a>
         </article>
 
-        <article class="tool" data-name="pdf ai summarize ask questions document" data-cat="ai">
-          <div class="tool-top"><div class="icon-box">📑</div><span class="cat-tag ai">AI + PDF</span></div>
-          <h3>PDF AI Assistant</h3>
-          <p>Summarize lengthy PDFs or ask specific questions about them.</p>
-          <a class="btn" href="pdf-ai.html"><span>Open Studio</span><span>↗</span></a>
+        <article class="tool" data-name="youtube thumbnail downloader hd 4k shorts image" data-cat="ai">
+          <div class="tool-top"><div class="icon-box">▶️</div><span class="cat-tag ai">YouTube</span></div>
+          <h3>YouTube Thumbnail Downloader</h3>
+          <p>Download HD & 4K thumbnails from any YouTube video or Shorts link.</p>
+          <a class="btn" href="yt-thumbnail.html"><span>Open Studio</span><span>↗</span></a>
         </article>
 
-        <!-- PDF TOOLS (Integrated cleanly into main grid) -->
-        <article class="tool" data-name="pdf merge combine join files" data-cat="pdf">
-          <div class="tool-top"><div class="icon-box">📑</div><span class="cat-tag pdf">PDF</span></div>
-          <h3>PDF Merge</h3>
-          <p>Combine multiple PDF documents into one single file locally.</p>
-          <button class="btn" data-tool="pdfmerge"><span>Launch Tool</span><span>→</span></button>
-        </article>
-                <article class="tool" data-name="all pdf tools studio merge split compress convert" data-cat="pdf">
-          <div class="tool-top"><div class="icon-box">🧰</div><span class="cat-tag pdf">PDF Suite</span></div>
-          <h3>All-in-One PDF Tools</h3>
-          <p>Access the complete PDF studio for merging, splitting, compressing, and converting files.</p>
-          <a class="btn" href="pdf-tools.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-
-        <article class="tool" data-name="pdf split extract pages" data-cat="pdf">
-          <div class="tool-top"><div class="icon-box">✂️</div><span class="cat-tag pdf">PDF</span></div>
-          <h3>PDF Split</h3>
-          <p>Extract specific pages or page ranges (e.g., 1, 3-5) from a PDF.</p>
-          <button class="btn" data-tool="pdfsplit"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="pdf compress reduce size mb kb" data-cat="pdf">
-          <div class="tool-top"><div class="icon-box">🗜️</div><span class="cat-tag pdf">PDF</span></div>
-          <h3>PDF Compress</h3>
-          <p>Shrink large PDF file sizes directly inside your browser.</p>
-          <button class="btn" data-tool="pdfcompress"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="jpg png image to pdf converter" data-cat="pdf">
-          <div class="tool-top"><div class="icon-box">🖼️</div><span class="cat-tag pdf">PDF</span></div>
-          <h3>JPG to PDF</h3>
-          <p>Convert single or multiple JPG/PNG images into a neat PDF.</p>
-          <button class="btn" data-tool="jpgtopdf"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="pdf to jpg image zip converter" data-cat="pdf">
-          <div class="tool-top"><div class="icon-box">📸</div><span class="cat-tag pdf">PDF</span></div>
-          <h3>PDF to JPG</h3>
-          <p>Render all PDF pages as high-quality JPG images in a ZIP.</p>
-          <button class="btn" data-tool="pdftojpg"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <!-- TEXT TOOLS -->
-        <article class="tool" data-name="word counter sentences" data-cat="text">
-          <div class="tool-top"><div class="icon-box">📝</div><span class="cat-tag">Text</span></div>
-          <h3>Word Counter</h3>
-          <p>Count words, characters, and sentences in real time.</p>
-          <button class="btn" data-tool="words"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="character counter length" data-cat="text">
-          <div class="tool-top"><div class="icon-box">🔡</div><span class="cat-tag">Text</span></div>
-          <h3>Character Counter</h3>
-          <p>Check exact character counts with and without spaces.</p>
-          <button class="btn" data-tool="chars"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="case converter uppercase lowercase title" data-cat="text">
-          <div class="tool-top"><div class="icon-box">🔠</div><span class="cat-tag">Text</span></div>
-          <h3>Case Converter</h3>
-          <p>Switch text between UPPERCASE, lowercase, and Title Case.</p>
-          <button class="btn" data-tool="case"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="remove extra spaces clean text" data-cat="text">
-          <div class="tool-top"><div class="icon-box">↔️</div><span class="cat-tag">Text</span></div>
-          <h3>Remove Extra Spaces</h3>
-          <p>Clean messy formatting and extra blank lines in one click.</p>
-          <button class="btn" data-tool="spaces"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="text to speech voice reader" data-cat="text">
-          <div class="tool-top"><div class="icon-box">🔊</div><span class="cat-tag">Text</span></div>
-          <h3>Text to Speech</h3>
-          <p>Listen to any pasted text using natural browser voices.</p>
-          <button class="btn" data-tool="speech"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="speech to text voice typing hindi english" data-cat="text">
-          <div class="tool-top"><div class="icon-box">🎤</div><span class="cat-tag">Text</span></div>
-          <h3>Speech to Text</h3>
-          <p>Dictate in Hindi or English and convert your voice to text.</p>
-          <button class="btn" data-tool="stt"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="caption helper social template" data-cat="text">
-          <div class="tool-top"><div class="icon-box">💬</div><span class="cat-tag">Text</span></div>
+        <article class="tool" data-name="caption helper social template" data-cat="ai">
+          <div class="tool-top"><div class="icon-box">💬</div><span class="cat-tag ai">Social</span></div>
           <h3>Caption Helper</h3>
           <p>Build quick formatted caption templates with hashtags.</p>
           <button class="btn" data-tool="caption"><span>Launch Tool</span><span>→</span></button>
         </article>
+      </div>
+    </section>
 
-        <!-- CALCULATORS & FINANCE -->
-        <article class="tool" data-name="invoice maker gst bill pdf" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">🧾</div><span class="cat-tag">Finance</span></div>
-          <h3>Invoice Maker</h3>
-          <p>Generate professional GST invoices and download as PDF.</p>
-          <a class="btn" href="invoice.html"><span>Open Studio</span><span>↗</span></a>
+    <!-- ==========================================
+         5. IMAGE & MEDIA LAB
+         ========================================== -->
+    <section class="cat-section" id="image-hub" data-section="image">
+      <div class="cat-banner image">
+        <div class="cat-title-group">
+          <div class="cat-emblem">🖼️</div>
+          <div>
+            <h2 data-en="Image & Media Lab" data-hi="इमेज और मीडिया लैब">Image & Media Lab</h2>
+            <p data-en="Batch format converter, lossless image compressor, and custom pixel resizer." data-hi="इमेज फॉर्मेट कन्वर्टर (WEBP/JPG/PNG), कंप्रेसर और कस्टम रिसाइज़र।">Batch format converter, lossless image compressor, and custom pixel resizer.</p>
+          </div>
+        </div>
+        <span class="cat-pill-count">3 TOOLS</span>
+      </div>
+
+      <div class="grid">
+        <article class="tool" data-name="image format converter webp to jpg png batch convert" data-cat="image">
+          <div class="tool-top"><div class="icon-box">🔄</div><span class="cat-tag">Batch</span></div>
+          <h3>Image Format Converter</h3>
+          <p>Batch convert WEBP, PNG, and JPG images locally with custom quality.</p>
+          <a class="btn" href="image-converter.html"><span>Open Studio</span><span>↗</span></a>
         </article>
 
-        <article class="tool" data-name="receipt maker rent receipt payment receipt pdf" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">📑</div><span class="cat-tag">Finance</span></div>
-          <h3>Receipt Maker</h3>
-          <p>Create rent and payment receipts ready for PDF export.</p>
-          <a class="btn" href="receipt.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-        <article class="tool" data-name="emi calculator loan monthly" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">💳</div><span class="cat-tag">Calc</span></div>
-          <h3>EMI Calculator</h3>
-          <p>Calculate monthly loan EMIs and total payable interest.</p>
-          <button class="btn" data-tool="emi"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="age calculator dob birthday" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">🎂</div><span class="cat-tag">Calc</span></div>
-          <h3>Age Calculator</h3>
-          <p>Find your exact age in years, months, and days.</p>
-          <button class="btn" data-tool="age"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="date difference calculator days between" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">📅</div><span class="cat-tag">Calc</span></div>
-          <h3>Date Difference</h3>
-          <p>Count exact days between any two calendar dates.</p>
-          <button class="btn" data-tool="datediff"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="percentage calculator math" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">％</div><span class="cat-tag">Calc</span></div>
-          <h3>Percentage Calculator</h3>
-          <p>Quickly compute exact percentages of any number.</p>
-          <button class="btn" data-tool="percent"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="discount calculator sale price" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">🏷️</div><span class="cat-tag">Calc</span></div>
-          <h3>Discount Calculator</h3>
-          <p>Find final sale price and total savings after discount.</p>
-          <button class="btn" data-tool="discount"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="simple interest calculator" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">📈</div><span class="cat-tag">Calc</span></div>
-          <h3>Simple Interest</h3>
-          <p>Compute simple interest and maturity value accurately.</p>
-          <button class="btn" data-tool="interest"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <article class="tool" data-name="bmi calculator health weight" data-cat="calculator">
-          <div class="tool-top"><div class="icon-box">⚖️</div><span class="cat-tag">Calc</span></div>
-          <h3>BMI Calculator</h3>
-          <p>Check your Body Mass Index from height and weight.</p>
-          <button class="btn" data-tool="bmi"><span>Launch Tool</span><span>→</span></button>
-        </article>
-
-        <!-- IMAGE TOOLS -->
         <article class="tool" data-name="image compressor reduce kb" data-cat="image">
-          <div class="tool-top"><div class="icon-box">🖼️</div><span class="cat-tag">Image</span></div>
+          <div class="tool-top"><div class="icon-box">🗜️</div><span class="cat-tag">Image</span></div>
           <h3>Image Compressor</h3>
-          <p>Reduce image file size locally without losing clarity.</p>
+          <p>Reduce image file size locally without losing visual clarity.</p>
           <button class="btn" data-tool="compress"><span>Launch Tool</span><span>→</span></button>
         </article>
 
         <article class="tool" data-name="image resizer width height pixels" data-cat="image">
           <div class="tool-top"><div class="icon-box">📐</div><span class="cat-tag">Image</span></div>
           <h3>Image Resizer</h3>
-          <p>Resize photos to exact custom pixel dimensions.</p>
+          <p>Resize photos to exact custom pixel dimensions in one click.</p>
           <button class="btn" data-tool="resize"><span>Launch Tool</span><span>→</span></button>
         </article>
+      </div>
+    </section>
 
-        <!-- GENERATORS -->
-        <article class="tool" data-name="qr code generator link url" data-cat="generator">
+    <!-- ==========================================
+         6. TEXT, DESIGN & DAILY UTILITIES
+         ========================================== -->
+    <section class="cat-section" id="utility-hub" data-section="utility">
+      <div class="cat-banner utility">
+        <div class="cat-title-group">
+          <div class="cat-emblem">⚡</div>
+          <div>
+            <h2 data-en="Text, Design & Daily Utilities" data-hi="टेक्स्ट, डिज़ाइन और डेली यूटिलिटी टूल्स">Text, Design & Daily Utilities</h2>
+            <p data-en="Word counters, voice typing, QR codes, passwords, wedding cards, age & health tools." data-hi="वर्ड काउंटर, वॉइस टाइपिंग, QR कोड, पासवर्ड, वेडिंग कार्ड, उम्र और BMI कैलकुलेटर।">Word counters, voice typing, QR codes, passwords, wedding cards, age & health tools.</p>
+          </div>
+        </div>
+        <span class="cat-pill-count">13 TOOLS</span>
+      </div>
+
+      <div class="grid">
+        <article class="tool" data-name="word counter sentences" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">📝</div><span class="cat-tag">Text</span></div>
+          <h3>Word Counter</h3>
+          <p>Count words, characters, and sentences in real time.</p>
+          <button class="btn" data-tool="words"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="character counter length" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">🔡</div><span class="cat-tag">Text</span></div>
+          <h3>Character Counter</h3>
+          <p>Check exact character counts with and without spaces.</p>
+          <button class="btn" data-tool="chars"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="case converter uppercase lowercase title" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">🔠</div><span class="cat-tag">Text</span></div>
+          <h3>Case Converter</h3>
+          <p>Switch text between UPPERCASE, lowercase, and Title Case.</p>
+          <button class="btn" data-tool="case"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="remove extra spaces clean text" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">↔️</div><span class="cat-tag">Text</span></div>
+          <h3>Remove Extra Spaces</h3>
+          <p>Clean messy formatting and extra blank lines in one click.</p>
+          <button class="btn" data-tool="spaces"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="text to speech voice reader" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">🔊</div><span class="cat-tag">Voice</span></div>
+          <h3>Text to Speech</h3>
+          <p>Listen to any pasted text using natural browser voices.</p>
+          <button class="btn" data-tool="speech"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="speech to text voice typing hindi english" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">🎤</div><span class="cat-tag">Voice</span></div>
+          <h3>Speech to Text</h3>
+          <p>Dictate in Hindi or English and convert your voice to text.</p>
+          <button class="btn" data-tool="stt"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="Wedding card maker invitation shaadi marriage pdf png" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">💍</div><span class="cat-tag">Design</span></div>
+          <h3>Wedding Card Maker</h3>
+          <p>Design royal Indian & modern wedding invitations in PNG or PDF.</p>
+          <a class="btn" href="Wedding-card.html"><span>Open Studio</span><span>↗</span></a>
+        </article>
+
+        <article class="tool" data-name="qr code generator link url" data-cat="utility">
           <div class="tool-top"><div class="icon-box">▦</div><span class="cat-tag">Gen</span></div>
           <h3>QR Code Generator</h3>
           <p>Generate instant downloadable QR codes for links or text.</p>
           <button class="btn" data-tool="qr"><span>Launch Tool</span><span>→</span></button>
         </article>
-                <article class="tool" data-name="upi qr code generator payment gpay phonepe paytm amount" data-cat="generator">
-          <div class="tool-top"><div class="icon-box">📲</div><span class="cat-tag">Finance</span></div>
-          <h3>UPI QR Code Generator</h3>
-          <p>Generate instant UPI payment QR codes with custom amount and note.</p>
-          <a class="btn" href="upi-qr.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
 
-        <article class="tool" data-name="typing test speed wpm accuracy practice exam" data-cat="text">
-          <div class="tool-top"><div class="icon-box">⌨️</div><span class="cat-tag">Text</span></div>
-          <h3>Typing Speed Test</h3>
-          <p>Test and improve your typing speed (WPM) and accuracy in real time.</p>
-          <a class="btn" href="typing-test.html"><span>Open Studio</span><span>↗</span></a>
-        </article>
-
-
-        <article class="tool" data-name="password generator secure random" data-cat="generator">
-          <div class="tool-top"><div class="icon-box">🔐</div><span class="cat-tag">Gen</span></div>
+        <article class="tool" data-name="password generator secure random" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">🔐</div><span class="cat-tag">Security</span></div>
           <h3>Password Generator</h3>
           <p>Create strong cryptographic passwords right in your browser.</p>
           <button class="btn" data-tool="password"><span>Launch Tool</span><span>→</span></button>
         </article>
 
-        <article class="tool" data-name="random number generator" data-cat="generator">
+        <article class="tool" data-name="age calculator dob birthday" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">🎂</div><span class="cat-tag">Calc</span></div>
+          <h3>Age Calculator</h3>
+          <p>Find your exact age in years, months, and days for exam eligibility.</p>
+          <button class="btn" data-tool="age"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="date difference calculator days between" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">📅</div><span class="cat-tag">Calc</span></div>
+          <h3>Date Difference</h3>
+          <p>Count exact days between any two calendar dates.</p>
+          <button class="btn" data-tool="datediff"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="percentage calculator math" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">％</div><span class="cat-tag">Calc</span></div>
+          <h3>Percentage Calculator</h3>
+          <p>Quickly compute exact percentages of any number.</p>
+          <button class="btn" data-tool="percent"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="bmi calculator health weight" data-cat="utility">
+          <div class="tool-top"><div class="icon-box">⚖️</div><span class="cat-tag">Health</span></div>
+          <h3>BMI Calculator</h3>
+          <p>Check your Body Mass Index from height and weight.</p>
+          <button class="btn" data-tool="bmi"><span>Launch Tool</span><span>→</span></button>
+        </article>
+
+        <article class="tool" data-name="random number generator" data-cat="utility">
           <div class="tool-top"><div class="icon-box">🎲</div><span class="cat-tag">Gen</span></div>
           <h3>Random Number</h3>
           <p>Pick an unbiased random number within any custom range.</p>
@@ -1013,7 +1222,7 @@
     </section>
   </main>
 
-    <footer>
+  <footer>
     <div class="wrap">
       <div class="foot">
         <span>© <span id="year"></span> <strong>AARYVON</strong> · Smart tools for everyone</span>
@@ -1027,13 +1236,19 @@
     </div>
   </footer>
 
-
   <script>
     const $ = s => document.querySelector(s);
     const $$ = s => document.querySelectorAll(s);
 
     $('#year').textContent = new Date().getFullYear();
     $('#toolCount').textContent = $$('.tool').length;
+
+    // Auto-update each section pill count accurately
+    $$('.cat-section').forEach(sec => {
+      const count = sec.querySelectorAll('.tool').length;
+      const pill = sec.querySelector('.cat-pill-count');
+      if (pill) pill.textContent = `${count} TOOLS`;
+    });
 
     let cat = 'all', hindi = false;
 
@@ -1045,12 +1260,29 @@
 
     function filter() {
       const q = $('#search').value.toLowerCase().trim();
-      $$('.tool').forEach(e => {
-        const text = (e.dataset.name + ' ' + e.querySelector('h3').textContent).toLowerCase();
-        const matchSearch = text.includes(q);
-        const matchCat = (cat === 'all' || e.dataset.cat === cat);
-        e.classList.toggle('hide', !(matchSearch && matchCat));
+      let totalVisible = 0;
+
+      $$('.cat-section').forEach(sec => {
+        const secCat = sec.dataset.section;
+        let visibleInSection = 0;
+
+        sec.querySelectorAll('.tool').forEach(e => {
+          const text = (e.dataset.name + ' ' + e.querySelector('h3').textContent + ' ' + e.querySelector('p').textContent).toLowerCase();
+          const matchSearch = text.includes(q);
+          const matchCat = (cat === 'all' || secCat === cat);
+          const showCard = matchSearch && matchCat;
+          e.classList.toggle('hide', !showCard);
+          if (showCard) {
+            visibleInSection++;
+            totalVisible++;
+          }
+        });
+
+        // Hide entire category box if zero tools match inside it
+        sec.classList.toggle('hide', visibleInSection === 0);
       });
+
+      $('#emptyState').classList.toggle('hide', totalVisible > 0);
     }
 
     $('#search').oninput = filter;
@@ -1232,7 +1464,7 @@
 
       if (t === 'qr') {
         show('QR Code Generator', 'Create an instant QR code from any URL or text.',
-          inp('Text or URL', 'v', 'text', 'https://aaryvon.com') + `<div class="actions"><button class="btn primary" id="go">Create QR</button></div>` + outBox(false),
+          inp('Text or URL', 'v', 'text', 'https://aaryvon.github.io') + `<div class="actions"><button class="btn primary" id="go">Create QR</button></div>` + outBox(false),
           () => $('#go').onclick = () => {
             const v = $('#v').value.trim();
             if (!v) return $('#out').textContent = 'Enter text or URL first.';
