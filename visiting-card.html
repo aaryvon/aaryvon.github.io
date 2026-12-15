@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visiting Card Maker - AARYVON</title>
+<meta name="description" content="Free visiting card maker with 4 designs. Download PNG or print 10 cards on an A4 sheet.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.stage{display:flex;justify-content:center;margin:14px 0;background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:14px}
+#cv{width:100%;max-width:560px;height:auto;border-radius:8px;box-shadow:0 6px 24px #0008;background:#fff}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff66;cursor:pointer;padding:0}
+#pimg{display:none}
+footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
+@page{size:A4;margin:0}
+@media print{
+ html,body{background:#fff!important;margin:0}
+ .noprint{display:none!important}
+ #pimg{display:block;width:210mm;height:297mm}
+}
+</style></head>
+<body>
+<header class="noprint"><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap noprint">
+ <div class="intro"><h1>Visiting Card Maker</h1><p>Apna business card banayein, design chunein aur PNG ya A4 print sheet download karein. Sab kuch aapke browser me hota hai.</p></div>
+ <section class="pane-form">
+  <div class="stage"><canvas id="cv" width="1050" height="600"></canvas></div>
+  <div class="grid2">
+   <label class="field">Design<select id="tpl"><option value="classic">Classic</option><option value="modern">Modern (side panel)</option><option value="dark">Dark</option><option value="minimal">Minimal (centre)</option></select></label>
+   <label class="field">Colour<input type="color" id="clr" value="#1f4e8c"></label>
+  </div>
+  <div class="row" id="presets" style="margin:-2px 0 6px"></div>
+  <div class="field">Logo (optional)
+   <input type="file" id="logo" accept="image/*">
+   <div class="row"><button class="btn small danger" id="rmlogo" type="button">Remove logo</button></div>
+  </div>
+  <div id="fields"></div>
+  <h3 class="sec">Download</h3>
+  <div class="row">
+   <button class="btn primary" id="dlpng" type="button">Download card (PNG)</button>
+   <button class="btn" id="dlsheet" type="button">Download A4 sheet, 10 cards (JPG)</button>
+   <button class="btn" id="print" type="button">Print / Save as PDF</button>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="btn small danger" id="reset" type="button">Clear everything</button></div>
+  <p class="note">Card ka size 3.5 x 2 inch (89 x 51 mm) hai, 300 DPI par. A4 sheet par 2 x 5 = 10 cards aate hain, patli border ke saath katne ke liye. Print karte waqt scale 100% rakhein (Fit to page nahi). Aapki jaankari sirf aapke browser me rehti hai. Logo save nahi hota, page dobara kholne par phir se lagana padega.</p>
+ </section>
+</main>
+<footer class="pf noprint"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
+<img id="pimg" alt="">
+<script>
+(function(){
+function $(s){return document.querySelector(s)}
+var KEY='aaryvon_vcard_v1';
+var W=1050;
+var H=600;
+var SANS='Inter,system-ui,"Noto Sans Devanagari",Arial,sans-serif';
+var SERIF='Georgia,"Noto Serif Devanagari",serif';
+var logoImg=null;
+
+var SAMPLE={tpl:'classic',color:'#1f4e8c',name:'Aarav Sharma',title:'Digital Marketing Expert',company:'AARYVON Digital',phone:'+91 98765 43210',email:'aarav@example.com',web:'www.example.com',addr:'MG Road, Pune',tag:'Grow your brand online'};
+var BLANK={tpl:'classic',color:'#1f4e8c',name:'',title:'',company:'',phone:'',email:'',web:'',addr:'',tag:''};
+var FIELDS=[
+ ['name','Name'],['title','Job title'],['company','Company'],['phone','Phone'],['email','Email'],['web','Website'],['addr','Address (short)'],['tag','Tagline (optional)']
+];
+var COLORS=['#1f4e8c','#0f766e','#9b1c3a','#6d28d9','#c2410c','#1b1f2a'];
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){
+ try{
+  var t=localStorage.getItem(KEY);
+  if(t){var o=JSON.parse(t);if(o&&typeof o.name==='string'&&o.tpl){return o}}
+ }catch(e){}
+ return clone(SAMPLE);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();
+
+/* ---------- drawing helpers ---------- */
+function font(ctx,weight,size,fam){ctx.font=weight+' '+size+'px '+fam}
+function fitSize(ctx,t,weight,fam,maxW,start,min){
+ var s=start;
+ font(ctx,weight,s,fam);
+ while(s>min&&ctx.measureText(t).width>maxW){s-=2;font(ctx,weight,s,fam)}
+ return s;
+}
+function txt(ctx,t,x,y,weight,size,color,align,fam,maxW){
+ var f=fam?fam:SANS;
+ var sz=maxW?fitSize(ctx,t,weight,f,maxW,size,Math.round(size*0.55)):size;
+ font(ctx,weight,sz,f);
+ ctx.fillStyle=color;
+ ctx.textAlign=align;
+ ctx.textBaseline='alphabetic';
+ ctx.fillText(t,x,y);
+}
+function contacts(){
+ var a=[];
+ if(S.phone.trim()){a.push(['P',S.phone.trim()])}
+ if(S.email.trim()){a.push(['E',S.email.trim()])}
+ if(S.web.trim()){a.push(['W',S.web.trim()])}
+ if(S.addr.trim()){a.push(['A',S.addr.trim()])}
+ return a;
+}
+function badge(ctx,x,y,letter,bgc,fg){
+ ctx.fillStyle=bgc;
+ ctx.beginPath();
+ ctx.arc(x,y,17,0,Math.PI*2);
+ ctx.fill();
+ font(ctx,'700',19,SANS);
+ ctx.fillStyle=fg;
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.fillText(letter,x,y+1);
+ ctx.textBaseline='alphabetic';
+}
+function contactList(ctx,x,y0,step,maxW,textColor,badgeBg,badgeFg){
+ var c=contacts();
+ c.forEach(function(it,i){
+  var y=y0+i*step;
+  badge(ctx,x+17,y-9,it[0],badgeBg,badgeFg);
+  txt(ctx,it[1],x+50,y,'500',28,textColor,'left',SANS,maxW-50);
+ });
+}
+function logoFit(ctx,maxw,maxh,x,y,align){
+ if(!logoImg){return 0}
+ var r=Math.min(maxw/logoImg.naturalWidth,maxh/logoImg.naturalHeight);
+ var w=logoImg.naturalWidth*r;
+ var h=logoImg.naturalHeight*r;
+ var dx=x;
+ if(align==='right'){dx=x-w}
+ if(align==='center'){dx=x-w/2}
+ ctx.drawImage(logoImg,dx,y,w,h);
+ return h;
+}
+function lighten(hex,amt){
+ var n=parseInt(hex.replace('#',''),16);
+ var r=(n>>16)&255;
+ var g=(n>>8)&255;
+ var b=n&255;
+ r=Math.round(r+(255-r)*amt);
+ g=Math.round(g+(255-g)*amt);
+ b=Math.round(b+(255-b)*amt);
+ return 'rgb('+r+','+g+','+b+')';
+}
+function nm(){return S.name.trim()?S.name.trim():'Your Name'}
+
+/* ---------- designs ---------- */
+function dClassic(ctx){
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=S.color;ctx.fillRect(0,0,24,H);
+ var maxW=logoImg?640:880;
+ txt(ctx,nm(),72,130,'800',64,'#1b1f2a','left',SANS,maxW);
+ if(S.title.trim()){txt(ctx,S.title.trim(),72,180,'600',30,S.color,'left',SANS,maxW)}
+ if(S.company.trim()){txt(ctx,S.company.trim(),72,224,'500',26,'#5b6475','left',SANS,maxW)}
+ ctx.fillStyle=S.color;ctx.fillRect(72,254,120,5);
+ contactList(ctx,72,328,56,880,'#1b1f2a',S.color,'#ffffff');
+ logoFit(ctx,200,120,W-60,50,'right');
+ if(S.tag.trim()){txt(ctx,S.tag.trim(),W-60,H-36,'italic 500',22,'#7a8396','right',SANS,420)}
+}
+function dModern(ctx){
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=S.color;ctx.fillRect(0,0,380,H);
+ var y=150;
+ if(logoImg){var h=logoFit(ctx,240,150,190,100,'center');y=100+h+70}
+ if(S.company.trim()){txt(ctx,S.company.trim(),190,y,'800',36,'#ffffff','center',SANS,320);y+=50}
+ if(S.tag.trim()){txt(ctx,S.tag.trim(),190,y,'italic 500',22,'#ffffffcc','center',SANS,320)}
+ txt(ctx,nm(),430,170,'800',54,'#1b1f2a','left',SANS,570);
+ if(S.title.trim()){txt(ctx,S.title.trim(),430,220,'600',28,S.color,'left',SANS,570)}
+ ctx.fillStyle=S.color;ctx.fillRect(430,250,100,5);
+ contactList(ctx,430,328,58,570,'#1b1f2a',S.color,'#ffffff');
+}
+function dDark(ctx){
+ ctx.fillStyle='#14171f';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=S.color;ctx.fillRect(0,0,W,16);
+ var maxW=logoImg?640:880;
+ txt(ctx,nm(),72,150,'800',64,'#ffffff','left',SANS,maxW);
+ if(S.title.trim()){txt(ctx,S.title.trim(),72,200,'600',30,lighten(S.color,0.5),'left',SANS,maxW)}
+ if(S.company.trim()){txt(ctx,S.company.trim(),72,244,'500',26,'#aab7d0','left',SANS,maxW)}
+ contactList(ctx,72,334,56,880,'#e6ebf5',lighten(S.color,0.5),'#14171f');
+ if(logoImg){
+  ctx.fillStyle='#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(W-250,50);ctx.lineTo(W-50,50);ctx.lineTo(W-50,170);ctx.lineTo(W-250,170);ctx.closePath();
+  ctx.fill();
+  logoFit(ctx,170,90,W-150,65,'center');
+ }
+ if(S.tag.trim()){txt(ctx,S.tag.trim(),W-60,H-36,'italic 500',22,'#8c97ad','right',SANS,420)}
+}
+function dMinimal(ctx){
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=S.color;ctx.fillRect(0,0,W,10);
+ ctx.fillRect(0,H-10,W,10);
+ var y=170;
+ if(logoImg){var h=logoFit(ctx,220,90,W/2,40,'center');y=40+h+70}
+ txt(ctx,nm(),W/2,y,'800',58,'#1b1f2a','center',SANS,900);
+ if(S.title.trim()){txt(ctx,S.title.trim().toUpperCase(),W/2,y+48,'600',26,S.color,'center',SANS,860)}
+ if(S.company.trim()){txt(ctx,S.company.trim(),W/2,y+88,'500',24,'#5b6475','center',SANS,860)}
+ ctx.fillStyle=S.color;ctx.fillRect(W/2-45,y+112,90,4);
+ var l1=[S.phone.trim(),S.email.trim()].filter(function(x){return x}).join('   •   ');
+ var l2=[S.web.trim(),S.addr.trim()].filter(function(x){return x}).join('   •   ');
+ var yy=y+170;
+ if(l1){txt(ctx,l1,W/2,yy,'500',27,'#3a4254','center',SANS,940);yy+=44}
+ if(l2){txt(ctx,l2,W/2,yy,'500',27,'#3a4254','center',SANS,940)}
+}
+function draw(cv){
+ cv.width=W;
+ cv.height=H;
+ var ctx=cv.getContext('2d');
+ if(S.tpl==='modern'){dModern(ctx)}
+ else if(S.tpl==='dark'){dDark(ctx)}
+ else if(S.tpl==='minimal'){dMinimal(ctx)}
+ else{dClassic(ctx)}
+}
+function redraw(){save();draw($('#cv'))}
+
+/* ---------- sheet ---------- */
+function buildSheet(){
+ var card=document.createElement('canvas');
+ draw(card);
+ var A4W=2480;
+ var A4H=3508;
+ var sheet=document.createElement('canvas');
+ sheet.width=A4W;
+ sheet.height=A4H;
+ var x=sheet.getContext('2d');
+ x.fillStyle='#ffffff';
+ x.fillRect(0,0,A4W,A4H);
+ var x0=Math.round((A4W-2*W)/2);
+ var y0=Math.round((A4H-5*H)/2);
+ for(var r=0;r<5;r++){
+  for(var c=0;c<2;c++){
+   var cx=x0+c*W;
+   var cy=y0+r*H;
+   x.drawImage(card,cx,cy);
+   x.strokeStyle='#b4bccb';
+   x.lineWidth=2;
+   x.strokeRect(cx,cy,W,H);
+  }
+ }
+ return sheet;
+}
+function saveAs(href,name){
+ var a=document.createElement('a');
+ a.href=href;
+ a.download=name;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+}
+
+/* ---------- form ---------- */
+function buildFields(){
+ var box=$('#fields');
+ box.textContent='';
+ FIELDS.forEach(function(f){
+  var k=f[0];
+  var l=document.createElement('label');
+  l.className='field';
+  l.textContent=f[1];
+  var i=document.createElement('input');
+  i.type='text';
+  i.value=S[k];
+  i.addEventListener('input',function(){S[k]=i.value;redraw()});
+  l.appendChild(i);
+  box.appendChild(l);
+ });
+ $('#tpl').value=S.tpl;
+ $('#clr').value=S.color;
+}
+function setup(){
+ var pr=$('#presets');
+ COLORS.forEach(function(c){
+  var b=document.createElement('button');
+  b.type='button';
+  b.className='sw';
+  b.style.background=c;
+  b.setAttribute('aria-label','Colour '+c);
+  b.addEventListener('click',function(){S.color=c;$('#clr').value=c;redraw()});
+  pr.appendChild(b);
+ });
+ $('#tpl').addEventListener('change',function(){S.tpl=$('#tpl').value;redraw()});
+ $('#clr').addEventListener('input',function(){S.color=$('#clr').value;redraw()});
+ $('#logo').addEventListener('change',function(){
+  var f=$('#logo').files[0];
+  if(!f){return}
+  var rd=new FileReader();
+  rd.onload=function(){
+   var im=new Image();
+   im.onload=function(){logoImg=im;redraw()};
+   im.src=String(rd.result);
+  };
+  rd.readAsDataURL(f);
+ });
+ $('#rmlogo').addEventListener('click',function(){logoImg=null;$('#logo').value='';redraw()});
+ $('#reset').addEventListener('click',function(){
+  if(confirm('Saari jaankari saaf karein?')){S=clone(BLANK);buildFields();redraw()}
+ });
+ $('#dlpng').addEventListener('click',function(){
+  var c=document.createElement('canvas');
+  draw(c);
+  saveAs(c.toDataURL('image/png'),'visiting-card.png');
+ });
+ $('#dlsheet').addEventListener('click',function(){
+  saveAs(buildSheet().toDataURL('image/jpeg',0.95),'visiting-cards-a4.jpg');
+ });
+ $('#print').addEventListener('click',function(){
+  var im=$('#pimg');
+  im.onload=function(){window.print()};
+  im.src=buildSheet().toDataURL('image/jpeg',0.92);
+ });
+}
+buildFields();
+setup();
+redraw();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(redraw)}
+})();
+</script>
+</body></html>
