@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo and Signature Joiner - AARYVON</title>
+<meta name="description" content="Free photo and signature joiner: combine photo and signature into one image within a KB limit.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
+.logo span{color:var(--mint)}
+.back{color:var(--muted);font-size:.9rem}
+.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
+.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.intro p{margin:0 0 14px;color:var(--muted)}
+button,input,textarea,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
+.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
+.btn.danger{color:#ff9aa8}
+.btn:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1}
+.tab.active{background:#2b3e67;border-color:#6e8bc8}
+.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pane-preview{min-width:0}
+.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h3.sec{margin:20px 0 2px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.82rem}
+#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid2 .field{margin:6px 0}
+.stage{display:flex;justify-content:center;margin:14px 0;background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:14px}
+#cv{max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.result{background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.ok{color:var(--mint);font-weight:700}
+.bad{color:#ff9d9d;font-weight:700}
+footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
+</style></head>
+<body>
+<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
+<main class="wrap">
+ <div class="intro"><h1>Photo &amp; Signature Joiner</h1><p>Kai forms me photo aur signature ek hi image me maangte hain. Yahan dono chuno, size set karo, aur ek image banao jo KB limit ke andar ho. Sab kuch aapke browser me hota hai.</p></div>
+ <section class="pane-form">
+  <div class="grid2">
+   <label class="field">1. Photo<input type="file" id="fp" accept="image/*"></label>
+   <label class="field">2. Signature<input type="file" id="fs" accept="image/*"></label>
+  </div>
+  <h3 class="sec">Size</h3>
+  <div class="grid2">
+   <label class="field">Photo width (px)<input type="number" id="pw" inputmode="numeric" value="200"></label>
+   <label class="field">Photo height (px)<input type="number" id="ph" inputmode="numeric" value="230"></label>
+   <label class="field">Signature width (px)<input type="number" id="sw" inputmode="numeric" value="140"></label>
+   <label class="field">Signature height (px)<input type="number" id="sh" inputmode="numeric" value="60"></label>
+  </div>
+  <div class="grid2">
+   <label class="field">Layout<select id="lay"><option value="v">Upar photo, neeche signature</option><option value="h">Photo baayein, signature daayein</option></select></label>
+   <label class="field">Fit<select id="fit"><option value="cover">Crop to fill</option><option value="contain">Poori image dikhao (white jagah)</option></select></label>
+   <label class="field">Gap (px)<input type="number" id="gap" inputmode="numeric" value="10"></label>
+   <label class="field">Max file size (KB, optional)<input type="number" id="maxkb" inputmode="numeric" value="50"></label>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="go" type="button">3. Join &amp; compress</button></div>
+  <div class="stage"><canvas id="cv" width="200" height="300"></canvas></div>
+  <div class="result" id="result" style="display:none">
+   <div id="rinfo"></div>
+   <div class="row" style="margin-top:10px"><button class="btn primary" id="dl" type="button">Download JPG</button></div>
+  </div>
+  <p class="note">Har form ka size aur KB alag hota hai. Apne form ki instructions dekhkar upar ke boxes me wahi daalein. Jab dono chahiye alag-alag file me, to hamara Photo &amp; Signature Resize tool use karein. Aapki images aapke browser me hi rehti hain, kahin upload nahi hoti.</p>
+ </section>
+</main>
+<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
+<script>
+(function(){
+function $(s){return document.querySelector(s)}
+var imgP=null;
+var imgS=null;
+var outBlob=null;
+
+function readImg(inputId,setter){
+ var f=$(inputId).files[0];
+ if(!f){setter(null);return}
+ var rd=new FileReader();
+ rd.onload=function(){
+  var im=new Image();
+  im.onload=function(){setter(im);draw()};
+  im.onerror=function(){alert('Ye image khul nahi paayi. JPG ya PNG try karein.')};
+  im.src=String(rd.result);
+ };
+ rd.readAsDataURL(f);
+}
+function n(id){var v=parseInt($(id).value,10);return isFinite(v)?v:0}
+function ok(v){return v>=10&&v<=3000}
+
+function place(ctx,im,x,y,w,h,mode){
+ ctx.fillStyle='#ffffff';
+ ctx.fillRect(x,y,w,h);
+ if(!im){
+  ctx.strokeStyle='#c4cad6';
+  ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
+  return;
+ }
+ var iw=im.naturalWidth;
+ var ih=im.naturalHeight;
+ var s=mode==='contain'?Math.min(w/iw,h/ih):Math.max(w/iw,h/ih);
+ var dw=iw*s;
+ var dh=ih*s;
+ ctx.save();
+ ctx.beginPath();
+ ctx.rect(x,y,w,h);
+ ctx.clip();
+ ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+ ctx.restore();
+}
+function draw(){
+ var pw=n('#pw'),ph=n('#ph'),sw=n('#sw'),sh=n('#sh'),gap=Math.max(0,n('#gap'));
+ if(!(ok(pw)&&ok(ph)&&ok(sw)&&ok(sh))){return false}
+ var vert=$('#lay').value==='v';
+ var W=vert?Math.max(pw,sw):pw+gap+sw;
+ var H=vert?ph+gap+sh:Math.max(ph,sh);
+ var cv=$('#cv');
+ cv.width=W;
+ cv.height=H;
+ var ctx=cv.getContext('2d');
+ ctx.fillStyle='#ffffff';
+ ctx.fillRect(0,0,W,H);
+ var mode=$('#fit').value;
+ if(vert){
+  place(ctx,imgP,Math.round((W-pw)/2),0,pw,ph,mode);
+  place(ctx,imgS,Math.round((W-sw)/2),ph+gap,sw,sh,mode);
+ }else{
+  place(ctx,imgP,0,Math.round((H-ph)/2),pw,ph,mode);
+  place(ctx,imgS,pw+gap,Math.round((H-sh)/2),sw,sh,mode);
+ }
+ return true;
+}
+function blobAt(cv,q){return new Promise(function(res){cv.toBlob(res,'image/jpeg',q)})}
+async function run(){
+ if(!imgP){alert('Pehle photo chuno.');return}
+ if(!imgS){alert('Pehle signature chuno.');return}
+ if(!draw()){alert('Width aur height 10 se 3000 px ke beech daalein.');return}
+ var cv=$('#cv');
+ var maxKB=parseFloat($('#maxkb').value);
+ var btn=$('#go');
+ btn.disabled=true;
+ btn.textContent='Working...';
+ var blob;
+ var bad=false;
+ if(isFinite(maxKB)&&maxKB>0){
+  var limit=maxKB*1024;
+  var best=await blobAt(cv,1);
+  if(best.size>limit){
+   best=null;
+   var lo=0.03;
+   var hi=1;
+   for(var i=0;i<9;i++){
+    var mid=(lo+hi)/2;
+    var b=await blobAt(cv,mid);
+    if(b.size<=limit){best=b;lo=mid}else{hi=mid}
+   }
+   if(!best){
+    var low=await blobAt(cv,0.03);
+    if(low.size<=limit){best=low}
+   }
+  }
+  if(best){blob=best}else{blob=await blobAt(cv,0.03);bad=true}
+ }else{
+  blob=await blobAt(cv,0.92);
+ }
+ outBlob=blob;
+ var info=$('#rinfo');
+ info.textContent='';
+ var a=document.createElement('div');
+ a.textContent='Size: '+cv.width+' x '+cv.height+' px';
+ var b2=document.createElement('div');
+ b2.textContent='File size: '+(blob.size/1024).toFixed(1)+' KB';
+ var c=document.createElement('div');
+ if(bad){c.className='bad';c.textContent='Itni chhoti file nahi ban payi. Size kam karein ya Max KB badhayein.'}
+ else{c.className='ok';c.textContent='Sahi limit ke andar hai.'}
+ info.appendChild(a);
+ info.appendChild(b2);
+ info.appendChild(c);
+ $('#result').style.display='block';
+ btn.disabled=false;
+ btn.textContent='3. Join & compress';
+}
+function download(){
+ if(!outBlob){return}
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(outBlob);
+ a.download='photo-signature.jpg';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+}
+$('#fp').addEventListener('change',function(){readImg('#fp',function(im){imgP=im})});
+$('#fs').addEventListener('change',function(){readImg('#fs',function(im){imgS=im})});
+['#pw','#ph','#sw','#sh','#gap'].forEach(function(id){$(id).addEventListener('input',draw)});
+$('#lay').addEventListener('change',draw);
+$('#fit').addEventListener('change',draw);
+$('#go').addEventListener('click',run);
+$('#dl').addEventListener('click',download);
+draw();
+})();
+</script>
+</body></html>
