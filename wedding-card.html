@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -56,7 +56,7 @@
             "name": "Can I write the bride, groom, and family details in Hindi (Devanagari)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Noto Sans Devanagari font support is built in so you can type names, blessings, and venue details in either Hindi or English without watermarks."
+              "text": "Yes. Noto Sans Devanagari and Noto Serif Devanagari font support are built in so you can type names, blessings, and venue details in either Hindi or English without watermarks."
             }
           },
           {
@@ -307,6 +307,13 @@
       margin-top: 16px;
     }
 
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: #5eead4;
+      min-height: 1.2em;
+    }
+
     /* Live Card Preview Container */
     .preview-box {
       position: sticky;
@@ -321,51 +328,56 @@
       width: 100%;
       max-width: 460px;
       min-height: 620px;
-      padding: 38px 30px;
+      padding: 34px 28px;
       border-radius: 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      overflow: hidden;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
       transition: all 0.3s ease;
     }
 
     .card-inner {
       border: 2px solid currentColor;
-      padding: 30px 20px;
+      padding: 28px 20px;
       height: 100%;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       border-radius: 10px;
+      position: relative;
     }
 
     /* Theme 1: Royal Maroon & Gold */
     .theme-royal {
-      background: radial-gradient(circle at top, #5b1122, #2b0610 85%);
+      background-color: #3a0814;
+      background-image: radial-gradient(circle at top, #611224, #29050e 88%);
       color: #f3d078;
     }
     /* Theme 2: Ivory & Gold Classic */
     .theme-ivory {
-      background: radial-gradient(circle at top, #fffdf7, #f5ebd6 90%);
+      background-color: #fbf4e4;
+      background-image: radial-gradient(circle at top, #fffdf7, #f3e6cc 90%);
       color: #7c5815;
     }
     /* Theme 3: Midnight Emerald & Gold */
     .theme-emerald {
-      background: radial-gradient(circle at top, #0c3b2e, #041c15 85%);
+      background-color: #06261d;
+      background-image: radial-gradient(circle at top, #0e4234, #041a13 88%);
       color: #e8c776;
     }
 
     .blessing {
-      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
-      font-size: 0.86rem;
+      font-family: 'Cinzel', 'Noto Serif Devanagari', serif;
+      font-size: 0.88rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      opacity: 0.94;
+      opacity: 0.95;
     }
 
     .invite-line {
@@ -373,20 +385,29 @@
       margin: 12px 0;
       opacity: 0.92;
       line-height: 1.55;
+      white-space: pre-wrap;
     }
 
     .couple {
-      font-family: 'Great Vibes', 'Noto Sans Devanagari', cursive;
+      font-family: 'Great Vibes', cursive;
       font-size: 3rem;
-      line-height: 1.18;
+      line-height: 1.2;
       margin: 10px 0;
+      word-break: break-word;
+    }
+
+    .couple.hindi-mode {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.35;
     }
 
     .amp {
-      font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
+      font-family: 'Cinzel', 'Noto Serif Devanagari', serif;
+      font-size: 1.1rem;
       display: block;
-      margin: 2px 0;
+      margin: 4px 0;
       opacity: 0.85;
     }
 
@@ -399,10 +420,10 @@
     }
 
     .event-details {
-      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-family: 'Cinzel', 'Noto Serif Devanagari', serif;
       font-size: 0.96rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       line-height: 1.7;
     }
 
@@ -686,6 +707,7 @@
           <button class="btn" id="dlPdf" type="button">📄 Download PDF</button>
           <button class="btn small danger" id="resetBtn" type="button">Reset</button>
         </div>
+        <div class="status-msg" id="statusMsg"></div>
       </section>
 
       <!-- Right: Live Preview -->
@@ -697,9 +719,9 @@
               <p class="invite-line" id="pMsg">Together with their families, joyfully invite you to bless the couple on their wedding celebration</p>
             </div>
 
-            <div class="couple">
+            <div class="couple" id="coupleBox">
               <span id="pGroom">Aarav Sharma</span>
-              <span class="amp">&amp;</span>
+              <span class="amp" id="pAmp">&amp;</span>
               <span id="pBride">Ananya Verma</span>
             </div>
 
@@ -876,6 +898,13 @@
       ['rsvp', 'pRsvp']
     ];
 
+    function updateCoupleFont() {
+      const txt = ($('groom').value + ' ' + $('bride').value);
+      const hasHindi = /[\u0900-\u097F]/.test(txt);
+      $('coupleBox').classList.toggle('hindi-mode', hasHindi);
+      $('pAmp').textContent = hasHindi ? 'संग' : '&';
+    }
+
     function saveState() {
       try {
         const data = { theme: $('theme').value };
@@ -892,6 +921,7 @@
         $(inp).value = val;
         $(out).textContent = val;
       });
+      updateCoupleFont();
     }
 
     try {
@@ -904,6 +934,7 @@
     MAP.forEach(([inp, out]) => {
       $(inp).addEventListener('input', () => {
         $(out).textContent = $(inp).value;
+        if (inp === 'groom' || inp === 'bride') updateCoupleFont();
         saveState();
       });
     });
@@ -929,15 +960,36 @@
       }
     });
 
+    async function captureCard() {
+      if (!window.html2canvas) {
+        throw new Error('Image library load nahi hui. Internet check karein.');
+      }
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      return await html2canvas($('card'), {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: null,
+        logging: false
+      });
+    }
+
     $('dlPng').onclick = async () => {
       $('dlPng').disabled = true;
       $('dlPng').textContent = 'Generating PNG...';
+      $('statusMsg').textContent = '';
       try {
-        const canvas = await html2canvas($('card'), { scale: 2, useCORS: true });
+        const canvas = await captureCard();
         const link = document.createElement('a');
         link.download = 'aaryvon-wedding-card.png';
         link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
         link.click();
+        link.remove();
+        $('statusMsg').textContent = '✅ HD PNG downloaded!';
+      } catch (e) {
+        $('statusMsg').textContent = '⚠️ ' + e.message;
       } finally {
         $('dlPng').disabled = false;
         $('dlPng').textContent = '⬇ Download Image (PNG)';
@@ -947,13 +999,27 @@
     $('dlPdf').onclick = async () => {
       $('dlPdf').disabled = true;
       $('dlPdf').textContent = 'Generating PDF...';
+      $('statusMsg').textContent = '';
       try {
-        const canvas = await html2canvas($('card'), { scale: 2, useCORS: true });
+        if (!window.jspdf) {
+          throw new Error('PDF library load nahi hui. Internet check karein.');
+        }
+        const canvas = await captureCard();
         const imgData = canvas.toDataURL('image/png');
+        const w = Math.round(canvas.width / 2);
+        const h = Math.round(canvas.height / 2);
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [canvas.width / 2, canvas.height / 2] });
-        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width / 2, canvas.height / 2);
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'px',
+          format: [w, h],
+          hotfixes: ['px_scaling']
+        });
+        pdf.addImage(imgData, 'PNG', 0, 0, w, h);
         pdf.save('aaryvon-wedding-card.pdf');
+        $('statusMsg').textContent = '✅ PDF downloaded!';
+      } catch (e) {
+        $('statusMsg').textContent = '⚠️ ' + e.message;
       } finally {
         $('dlPdf').disabled = false;
         $('dlPdf').textContent = '📄 Download PDF';
