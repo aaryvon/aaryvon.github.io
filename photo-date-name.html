@@ -3,13 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Free Photo Name & Date Adder — Add Candidate Name and Date of Photo (DOP) on passport photos for SSC, UPSC, BPSC, Railway & Banking exam forms.">
+  <meta name="description" content="Free Photo Name & Date Adder — Print Candidate Name and Date of Photo (DOP) on passport photos with exact KB compression and A4 8-photo print sheet for SSC, UPSC, BPSC & Railway forms.">
+  <meta name="keywords" content="photo name and date adder, add name and date on passport photo online, dop photo maker ssc, date of photo on passport size photo, bpsc photo with name and date, a4 passport photo sheet maker">
   <meta name="theme-color" content="#060913">
-  <title>Photo Name & Date Adder Studio — AARYVON</title>
+  <link rel="canonical" href="https://aaryvon.github.io/photo-date-name.html">
+  <title>Photo Name & Date Adder Online (DOP + A4 Sheet) — AARYVON</title>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Photo Name & Date Adder Studio (DOP) — AARYVON">
+  <meta property="og:description" content="Add Candidate Name and Date of Photo (DOP) cleanly on passport photos with target KB compression and printable A4 sheet.">
+  <meta property="og:url" content="https://aaryvon.github.io/photo-date-name.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Photo Name & Date Adder",
+        "url": "https://aaryvon.github.io/photo-date-name.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based tool to print Candidate Name and Date of Photo (DOP) on passport size photos with exact KB compression and 300 DPI A4 8-photo sheet export."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I add Name and Date of Photo (DOP) on a passport photo online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload your passport photo, enter your Candidate Full Name and Date of Photo (DOP), adjust strip height or target KB size if needed, and click Download Photo (JPG) or A4 Print Sheet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which strip style is recommended for SSC, UPSC, BPSC, and Railway exam forms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Classic White Strip with bold Black Text (DOP: DD-MM-YYYY) is the standard format accepted across almost all Indian government recruitment portals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I print multiple copies of the Name & Date photo on A4 paper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click the 'A4 Print Sheet (8 Copies)' button to download a high-resolution 300 DPI A4 JPG containing 8 neatly spaced passport photos ready for studio or home printing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -17,6 +77,7 @@
       --surface: rgba(15, 23, 42, 0.72);
       --border: rgba(148, 163, 184, 0.16);
       --border-glow: rgba(129, 140, 248, 0.45);
+      --border-teal: rgba(45, 212, 191, 0.35);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #6366f1;
@@ -24,6 +85,7 @@
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -48,7 +110,7 @@
       z-index: 40;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.8);
+      background: rgba(6, 9, 19, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
@@ -57,6 +119,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .logo {
@@ -87,6 +150,30 @@
       background: linear-gradient(90deg, #a5b4fc, var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
     }
 
     .btn {
@@ -126,7 +213,7 @@
 
     .hero-head {
       text-align: center;
-      padding: 32px 0 20px;
+      padding: 28px 0 18px;
     }
 
     .pill {
@@ -135,9 +222,9 @@
       gap: 7px;
       padding: 5px 13px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(129, 140, 248, 0.3);
-      color: #a5b4fc;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -146,7 +233,7 @@
 
     h1 {
       margin: 12px 0 6px;
-      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
@@ -156,7 +243,7 @@
 
     .hero-head p {
       margin: 0 auto;
-      max-width: 580px;
+      max-width: 600px;
       color: var(--muted);
       font-size: 0.95rem;
     }
@@ -165,7 +252,7 @@
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 24px;
-      padding: 12px 0 64px;
+      padding: 12px 0 36px;
       align-items: start;
     }
 
@@ -190,7 +277,7 @@
 
     .upload-box {
       position: relative;
-      border: 2px dashed rgba(129, 140, 248, 0.35);
+      border: 2px dashed rgba(45, 212, 191, 0.38);
       border-radius: 14px;
       background: rgba(6, 10, 22, 0.7);
       padding: 16px;
@@ -202,7 +289,7 @@
 
     .upload-box:hover {
       border-color: var(--accent-2);
-      background: rgba(99, 102, 241, 0.08);
+      background: rgba(45, 212, 191, 0.08);
     }
 
     .upload-box input {
@@ -239,7 +326,7 @@
       transition: border-color 0.2s;
     }
 
-    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .field input:focus, .field select:focus { border-color: var(--accent-2); }
 
     .slider-head {
       display: flex;
@@ -331,10 +418,133 @@
       width: 100%;
     }
 
+    /* SEO Guide, Spec Table & FAQ Section */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 { margin: 0 0 4px; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #cbd5e1; }
+
+    .faq-list { display: grid; gap: 10px; }
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    details[open] { border-color: var(--border-teal); }
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: var(--accent-2); }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .rel-card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
     @media (max-width: 880px) {
       .studio { grid-template-columns: 1fr; }
       .preview-card { position: static; }
-      .row2, .row3, .dl-group { grid-template-columns: 1fr; }
+      .row2, .row3, .dl-group, .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
@@ -345,6 +555,13 @@
         <div class="logo-mark">A</div>
         <div>AARY<span>VON</span></div>
       </a>
+
+      <nav class="nav-links" aria-label="Related exam tools">
+        <a href="exam-photo.html" class="pill-link">📸 Exam Photo Resizer</a>
+        <a href="photo-signature-joiner.html" class="pill-link">🔗 Photo + Sign Joiner</a>
+        <a href="passport-photo.html" class="pill-link">🖼️ Passport Sheet</a>
+      </nav>
+
       <a href="index.html" class="btn">← All Tools</a>
     </div>
   </header>
@@ -352,8 +569,8 @@
   <main class="wrap">
     <section class="hero-head">
       <div class="pill">🪪 Exam Form Studio · Instant Local Processing</div>
-      <h1>Photo Name & Date Adder</h1>
-      <p>Print Candidate Name & Date of Photo (DOP) cleanly on passport photos for SSC, UPSC, BPSC, RRB & State Govt forms.</p>
+      <h1>Photo Name &amp; Date Adder</h1>
+      <p>Print Candidate Name &amp; Date of Photo (DOP) cleanly on passport photos for SSC, UPSC, BPSC, RRB &amp; State Govt forms.</p>
     </section>
 
     <section class="studio">
@@ -366,7 +583,7 @@
           <span style="color:var(--muted);font-size:0.82rem">Supports JPG, PNG, WEBP</span>
         </div>
 
-        <div class="section-label">2. Candidate & Date Details</div>
+        <div class="section-label">2. Candidate &amp; Date Details</div>
         <div class="row2">
           <div class="field">
             Candidate Full Name
@@ -413,7 +630,7 @@
           </label>
         </div>
 
-        <div class="section-label">3. Fine-Tune & Target KB</div>
+        <div class="section-label">3. Fine-Tune &amp; Target KB</div>
         <div class="row2">
           <div class="field">
             <div class="slider-head">Strip Height <span id="stripPctVal">18%</span></div>
@@ -453,13 +670,150 @@
           <button class="btn primary" id="dlSingle">⬇ Download Photo (JPG)</button>
           <button class="btn" id="dlSheet">🖨️ A4 Print Sheet (8 Copies)</button>
         </div>
-        <span style="color:var(--muted);font-size:0.8rem">🔒 100% Private — Photo never leaves your device.</span>
+        <span style="color:var(--muted);font-size:0.8rem">🔒 Browser-Local Processing — Photo never leaves your device.</span>
       </div>
     </section>
+
+    <!-- SEO GUIDE, FORMAT TABLE & FAQ -->
+    <div class="seo-wrap">
+      <section class="card glass-card">
+        <div class="section-head">
+          <h2>How to Print Name &amp; Date of Photo (DOP) on Passport Photo</h2>
+          <p>Create compliant exam photos and printable A4 sheets in 3 quick steps.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Upload Passport Photo</h3>
+            <p>Select a clear front-facing photo with a plain light background. Our crop engine fits it cleanly without stretching.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Enter Name &amp; DOP</h3>
+            <p>Type your full name as per your ID/application and pick the photo date (DOP: DD-MM-YYYY) on a crisp white strip.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Download JPG or A4 Sheet</h3>
+            <p>Save a single compressed JPG under your exact KB limit for online upload, or download an 8-copy 300 DPI A4 print sheet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card glass-card">
+        <div class="section-head">
+          <h2>Recommended DOP Photo Settings for Government Forms</h2>
+          <p>Standard formatting rules (always verify with your specific recruitment notification).</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th>Recommended Value</th>
+                <th>Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strip Style</strong></td>
+                <td class="mono">Classic White Strip (Black Text)</td>
+                <td>Ensures high readability on both digital portals and printed admit cards.</td>
+              </tr>
+              <tr>
+                <td><strong>Date Format</strong></td>
+                <td class="mono">DOP: DD-MM-YYYY</td>
+                <td>Clearly indicates the photo was taken within the recent 3-month window.</td>
+              </tr>
+              <tr>
+                <td><strong>Dimensions &amp; KB</strong></td>
+                <td class="mono">350 × 450 px · 20 KB – 50 KB</td>
+                <td>Matches standard 3.5 cm × 4.5 cm passport ratio and portal size caps.</td>
+              </tr>
+              <tr>
+                <td><strong>Print Sheet</strong></td>
+                <td class="mono">A4 (2480 × 3508 px · 300 DPI)</td>
+                <td>Ready to print at any photo lab or home printer for physical exam day copies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card glass-card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Common questions about Name &amp; Date of Photo (DOP) formatting.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Should candidate name be in CAPITAL letters on the photo strip?</summary>
+            <p>Yes, writing your full name in <strong>UPPERCASE</strong> (as printed on your Class 10th certificate/application form) is standard practice and keeps the text sharp even at small pixel dimensions.</p>
+          </details>
+          <details>
+            <summary>How recent should the Date of Photo (DOP) be?</summary>
+            <p>Most exam commissions (SSC, UPSC, State PSCs, and Railway boards) specify that the photograph should not be more than <strong>3 months old</strong> from the date of notification.</p>
+          </details>
+          <details>
+            <summary>Can I get 8 copies on one A4 page to print at a cyber cafe?</summary>
+            <p>Yes! After uploading your photo and entering your name/date, click <strong>A4 Print Sheet (8 Copies)</strong> to download a 300 DPI A4 JPG with 8 passport photos arranged neatly for cutting.</p>
+          </details>
+          <details>
+            <summary>Are my personal photos stored on AARYVON servers?</summary>
+            <p>No. Every step runs locally inside your browser using HTML5 Canvas, so your images remain completely private on your device.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Exam Tools -->
+      <section class="card glass-card">
+        <div class="section-head">
+          <h2>More Exam Form Tools</h2>
+          <p>Complete all your form uploads in one place.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="exam-photo.html">
+            <div class="rel-icon">📸</div>
+            <div>
+              <strong>Exam Photo &amp; Sign Resizer</strong>
+              <small>Preset sizes for SSC, UPSC, BPSC &amp; RRB</small>
+            </div>
+          </a>
+          <a class="rel-card" href="photo-signature-joiner.html">
+            <div class="rel-icon">🔗</div>
+            <div>
+              <strong>Photo &amp; Signature Joiner</strong>
+              <small>Merge photo and signature into 1 JPG</small>
+            </div>
+          </a>
+          <a class="rel-card" href="passport-photo.html">
+            <div class="rel-icon">🖼️</div>
+            <div>
+              <strong>Passport Photo Maker</strong>
+              <small>Standard passport photo &amp; A4 sheet</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Exam &amp; Study Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy Policy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
     const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
+
     let userImg = null;
     let finalDataUrl = '';
 
@@ -518,7 +872,6 @@
 
       // Draw photo or placeholder silhouette
       if (userImg) {
-        // Cover-fit image cleanly into photo box
         const scale = Math.max(W / userImg.width, photoH / userImg.height);
         const drawW = userImg.width * scale;
         const drawH = userImg.height * scale;
@@ -618,7 +971,6 @@
         alert('Please upload your photo first!');
         return;
       }
-      // Generate 300 DPI A4 printable sheet (2480 x 3508 px) with 8 copies (2 rows x 4 cols)
       const a4 = document.createElement('canvas');
       a4.width = 2480;
       a4.height = 3508;
@@ -648,7 +1000,6 @@
       a.click();
     });
 
-    // Initial sample render
     renderPhoto();
   </script>
 </body>
