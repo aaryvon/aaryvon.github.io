@@ -1,225 +1,1086 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SIP, FD, RD, PPF Calculator - AARYVON</title>
-<meta name="description" content="Free SIP, Lumpsum, FD, RD and PPF calculator with year-wise growth table.">
-<meta name="theme-color" content="#0b1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
-.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
-.logo span{color:var(--mint)}
-.back{color:var(--muted);font-size:.9rem}
-.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
-.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
-.intro p{margin:0 0 14px;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
-.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
-.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
-.btn.danger{color:#ff9aa8}
-.btn:disabled{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.tab{flex:1}
-.tab.active{background:#2b3e67;border-color:#6e8bc8}
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.pane-preview{min-width:0}
-.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
-.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
-.field textarea{min-height:84px;resize:vertical}
-.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
-input[type=color]{height:44px;padding:3px;cursor:pointer}
-.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-h3.sec{margin:20px 0 2px;font-size:1.05rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:14px}
-.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:.82rem}
-#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free 5-in-1 Investment Calculator (SIP, Step-Up SIP, Lumpsum, FD, RD & PPF) — Calculate maturity amount, total interest earned, and year-by-year growth table in INR.">
+  <meta name="keywords" content="sip calculator step up, fd rd ppf calculator india, lumpsum mutual fund calculator, compound interest calculator inr, year wise sip growth table">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/investment-calculator.html">
+  <title>SIP, Step-Up SIP, FD, RD &amp; PPF Calculator (Year-Wise Growth) — AARYVON</title>
 
-.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.grid2 .field{margin:6px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-.chips button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
-.chips button.on{background:#2b3e67;border-color:#6e8bc8}
-.res{background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-top:14px}
-.res div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff14}
-.res div:last-child{border-bottom:0}
-.res .big{font-size:1.3rem;font-weight:800;color:var(--mint)}
-.res .k{color:var(--muted)}
-footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
-.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:14px 0 6px;background:#0a1428;border:1px solid var(--line)}.bar i{display:block;height:100%}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.tw{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}table.yt{border-collapse:collapse;width:100%;font-size:.85rem}.yt th,.yt td{padding:8px 12px;text-align:right;border-bottom:1px solid #ffffff14;white-space:nowrap}.yt th{color:var(--muted);font-weight:600;background:#0e1830}.yt th:first-child,.yt td:first-child{text-align:left}
-</style></head>
-</style></head>
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="5-in-1 Investment Calculator: SIP, Lumpsum, FD, RD &amp; PPF — AARYVON">
+  <meta property="og:description" content="Estimate maturity value, invested principal vs. returns, and year-by-year growth for SIP (with Step-Up), Lumpsum, FD, RD, and PPF.">
+  <meta property="og:url" content="https://aaryvon.github.io/investment-calculator.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON SIP, FD, RD & PPF Investment Calculator",
+        "url": "https://aaryvon.github.io/investment-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based financial calculator for Mutual Fund SIP (including annual Step-Up), Lumpsum, Fixed Deposit (FD), Recurring Deposit (RD), and Public Provident Fund (PPF) with year-wise growth breakdown."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Step-Up SIP and how does it grow wealth faster?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Step-Up (or Top-Up) SIP increases your monthly investment by a fixed percentage every year (for example, 10% annually as your income rises). Even a modest 10% annual step-up can substantially increase your 10-to-20-year maturity corpus compared to a flat SIP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are Indian Bank FD and RD interest compounded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most Indian banks compound Fixed Deposit (FD) and Recurring Deposit (RD) interest quarterly (every 3 months). In this calculator, FD lets you choose quarterly, monthly, half-yearly, or yearly compounding, while RD uses standard quarterly compounding."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the minimum tenure and maximum annual deposit limit for PPF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Public Provident Fund (PPF) account has a standard lock-in period of 15 years (extendable in 5-year blocks) and allows a maximum deposit of ₹1,50,000 per financial year."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.2), transparent 42%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1160px, 92%); margin: auto; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: #818cf8; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn.small {
+      padding: 8px 13px;
+      font-size: 0.83rem;
+      border-radius: 10px;
+    }
+
+    /* Hero Header */
+    .hero-top {
+      text-align: center;
+      padding: 30px 0 18px;
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-top p {
+      margin: 0 auto;
+      max-width: 610px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Main Calculator Workspace */
+    .calc-wrap {
+      padding: 10px 0 36px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Mode Selector Pills */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chips button {
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 22, 0.72);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 9px 17px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .chips button:hover {
+      color: var(--text);
+      border-color: #818cf8;
+    }
+
+    .chips button.on {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border-color: transparent;
+      box-shadow: 0 6px 18px -6px rgba(45, 212, 191, 0.5);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--accent-2); }
+
+    .quick-amts {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: -4px 0 14px;
+    }
+
+    .q-chip {
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 22, 0.72);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font: 600 0.76rem 'JetBrains Mono', monospace;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .q-chip:hover {
+      color: var(--text);
+      border-color: var(--accent-2);
+    }
+
+    /* Result Box & Visual Bar */
+    .result-panel {
+      background: rgba(6, 10, 22, 0.82);
+      border: 1px solid var(--border-teal);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .res-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .res-head span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #5eead4;
+    }
+
+    .res div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res div:last-child { border-bottom: 0; }
+    .res .k { color: var(--muted); font-size: 0.9rem; }
+    .res .v { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+    .res .big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 8px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    .bar i { display: block; height: 100%; transition: width 0.25s ease; }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    .legend b {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+    }
+
+    /* Year-wise Growth Table */
+    .tw {
+      overflow-x: auto;
+      max-height: 290px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #050811;
+    }
+
+    table.yt {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.84rem;
+    }
+
+    .yt th, .yt td {
+      padding: 9px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .yt th {
+      position: sticky;
+      top: 0;
+      color: #5eead4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #0f172a;
+    }
+
+    .yt th:first-child, .yt td:first-child { text-align: left; }
+    .yt tr:last-child td { border-bottom: none; }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    /* ==========================================
+       PREMIUM SEO GUIDE, COMPARISON & FAQ
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .ref-table th, .ref-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ref-table th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .calc-grid, .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .grid2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
 <body>
-<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
-<main class="wrap">
- <div class="intro"><h1>SIP, FD, RD, PPF Calculator</h1><p>Apni investment ka final amount, kamaya hua byaaj aur saal-dar-saal badhat dekhein.</p></div>
- <section class="pane-form">
-  <div class="chips" id="modes"></div>
-  <div class="grid2">
-   <label class="field"><span id="l-amt">Monthly investment (₹)</span><input type="number" id="amt" inputmode="decimal" step="any" value="5000"></label>
-   <label class="field">Saalana return / byaaj (%)<input type="number" id="rate" inputmode="decimal" step="any" value="12"></label>
-   <label class="field">Samay (saal)<input type="number" id="yrs" inputmode="decimal" step="any" value="10"></label>
-   <label class="field" id="w-step">Har saal SIP badhayein (%)<input type="number" id="step" inputmode="decimal" step="any" value="0"></label>
-   <label class="field" id="w-comp">Byaaj kitni baar jud ta hai<select id="comp"><option value="4">Quarterly (har 3 mahine)</option><option value="12">Monthly</option><option value="2">Half-yearly</option><option value="1">Yearly</option></select></label>
-  </div>
-  <div class="res" id="res"></div>
-  <div class="bar"><i id="b1" style="background:#91aaff"></i><i id="b2" style="background:#6de2c4"></i></div>
-  <div class="legend"><span><b style="background:#91aaff"></b>Aapka paisa</span><span><b style="background:#6de2c4"></b>Kamaya hua byaaj / return</span></div>
-  <div class="tw"><table class="yt"><thead><tr><th>Saal</th><th>Jama kiya</th><th>Total value</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <div class="row"><button class="btn small" id="copy" type="button">Copy result</button></div>
-  <p class="note">Ye sirf andaaza hai, koi guarantee nahi. Mutual fund ka return market ke hisaab se upar-neeche hota hai, aur FD, RD aur PPF ka byaaj bank ya sarkar badalti rehti hai. Isliye apna current rate khud daalein. Tax ka hisaab isme shamil nahi hai. PPF me saal ka maximum jama ₹1,50,000 tak hi hota hai.</p>
- </section>
-</main>
-<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
-<script>
-(function(){
-function $(s){return document.querySelector(s)}
-var MODES=[
- {k:'sip',n:'SIP',lab:'Monthly investment (₹)',amt:5000,rate:12,yrs:10},
- {k:'lump',n:'Lumpsum',lab:'Ek baar ka investment (₹)',amt:100000,rate:12,yrs:10},
- {k:'fd',n:'FD',lab:'FD amount (₹)',amt:100000,rate:7,yrs:5},
- {k:'rd',n:'RD',lab:'Monthly deposit (₹)',amt:5000,rate:6.5,yrs:5},
- {k:'ppf',n:'PPF',lab:'Saalana deposit (₹)',amt:150000,rate:7.1,yrs:15}
-];
-var mode=MODES[0];
-var last='';
-function inr(x){return '₹ '+Math.round(x).toLocaleString('en-IN')}
-function line(box,k,v,big){
- var d=document.createElement('div');
- var a=document.createElement('span');
- a.className='k';
- a.textContent=k;
- var b=document.createElement('span');
- if(big){b.className='big'}
- b.textContent=v;
- d.appendChild(a);
- d.appendChild(b);
- box.appendChild(d);
-}
-function run(p){
- var amt=p.amt;
- var r=p.rate;
- var months=Math.round(p.yrs*12);
- var rows=[];
- var inv=0;
- var bal=0;
- var m;
- if(mode.k==='sip'){
-  var i=r/1200;
-  var cur=amt;
-  for(m=1;m<=months;m++){
-   if(m>1&&(m-1)%12===0){cur=cur*(1+p.step/100)}
-   bal=(bal+cur)*(1+i);
-   inv=inv+cur;
-   if(m%12===0&&m>0){rows.push([m/12,inv,bal])}
-   if(m%12!==0&&m===months){rows.push([m/12,inv,bal])}
-  }
- }else if(mode.k==='rd'){
-  var q=Math.pow(1+r/400,1/3)-1;
-  for(m=1;m<=months;m++){
-   bal=(bal+amt)*(1+q);
-   inv=inv+amt;
-   if(m%12===0&&m>0){rows.push([m/12,inv,bal])}
-   if(m%12!==0&&m===months){rows.push([m/12,inv,bal])}
-  }
- }else if(mode.k==='ppf'){
-  var yy=Math.round(p.yrs);
-  months=yy*12;
-  for(var y=1;y<=yy;y++){
-   bal=(bal+amt)*(1+r/100);
-   inv=inv+amt;
-   rows.push([y,inv,bal]);
-  }
- }else{
-  var n=(mode.k==='fd')?p.comp:1;
-  inv=amt;
-  var t;
-  for(m=12;m<months;m+=12){
-   t=m/12;
-   rows.push([t,inv,amt*Math.pow(1+r/(100*n),n*t)]);
-  }
-  t=months/12;
-  bal=amt*Math.pow(1+r/(100*n),n*t);
-  rows.push([t,inv,bal]);
- }
- return {inv:inv,val:bal,rows:rows,months:months};
-}
-function calc(){
- var p={amt:parseFloat($('#amt').value),rate:parseFloat($('#rate').value),yrs:parseFloat($('#yrs').value),step:parseFloat($('#step').value),comp:parseInt($('#comp').value,10)};
- if(!isFinite(p.step)){p.step=0}
- var box=$('#res');
- var tb=$('#rows');
- box.textContent='';
- tb.textContent='';
- last='';
- var ok=isFinite(p.amt)&&p.amt>0&&isFinite(p.rate)&&p.rate>=0&&isFinite(p.yrs)&&p.yrs>0&&p.yrs<=50;
- if(!ok){
-  line(box,'Amount, rate aur saal sahi daalein (saal 50 se kam)','');
-  $('#b1').style.width='0';
-  $('#b2').style.width='0';
-  return;
- }
- var o=run(p);
- var gain=o.val-o.inv;
- line(box,'Total jama kiya hua paisa',inr(o.inv));
- line(box,(['sip','lump'].indexOf(mode.k)>=0)?'Estimated return':'Kamaya hua byaaj',inr(gain));
- line(box,'Final amount (maturity)',inr(o.val),true);
- var pi=o.val>0?(o.inv/o.val*100):100;
- $('#b1').style.width=pi+'%';
- $('#b2').style.width=(100-pi)+'%';
- o.rows.forEach(function(r){
-  var tr=document.createElement('tr');
-  var lab=(Math.round(r[0])===r[0])?String(r[0]):r[0].toFixed(1);
-  [lab,inr(r[1]),inr(r[2])].forEach(function(t){
-   var td=document.createElement('td');
-   td.textContent=t;
-   tr.appendChild(td);
-  });
-  tb.appendChild(tr);
- });
- var warn='';
- if(mode.k==='ppf'&&p.amt>150000){
-  warn='\nDhyan dein: PPF me saal ka maximum jama 1,50,000 hai.';
-  line(box,'Dhyan dein','PPF me saal ka max ₹1,50,000');
- }
- last=mode.n+' calculator\nJama: '+inr(o.inv)+'\nByaaj/Return: '+inr(gain)+'\nFinal amount: '+inr(o.val)+warn;
-}
-function setMode(m){
- mode=m;
- $('#l-amt').textContent=m.lab;
- $('#amt').value=m.amt;
- $('#rate').value=m.rate;
- $('#yrs').value=m.yrs;
- $('#w-step').style.display=(m.k==='sip')?'grid':'none';
- $('#w-comp').style.display=(m.k==='fd')?'grid':'none';
- var bs=document.querySelectorAll('#modes button');
- for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-k')===m.k)}
- calc();
-}
-MODES.forEach(function(m){
- var b=document.createElement('button');
- b.type='button';
- b.textContent=m.n;
- b.setAttribute('data-k',m.k);
- b.addEventListener('click',function(){setMode(m)});
- $('#modes').appendChild(b);
-});
-['#amt','#rate','#yrs','#step'].forEach(function(s){$(s).addEventListener('input',calc)});
-$('#comp').addEventListener('change',calc);
-$('#copy').addEventListener('click',function(){
- if(last&&navigator.clipboard){navigator.clipboard.writeText(last).then(function(){alert('Copy ho gaya')},function(){alert('Copy nahi ho paya')})}
-});
-setMode(MODES[0]);
-})();
-</script>
-</body></html>
+  <header>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Related calculators and utilities">
+        <a href="cgpa-calculator.html" class="pill-link">📊 CGPA Calculator</a>
+        <a href="visiting-card.html" class="pill-link">💳 Visiting Card</a>
+        <a href="resume.html" class="pill-link">📝 Resume Builder</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-top">
+      <div class="tool-badge">📈 5-in-1 Wealth &amp; Savings Planner · INR</div>
+      <h1>💰 SIP, FD, RD &amp; PPF Calculator</h1>
+      <p>Monthly SIP (Step-Up ke saath), Lumpsum, Fixed Deposit (FD), Recurring Deposit (RD) aur PPF ka maturity amount aur saal-dar-saal growth dekhein.</p>
+    </section>
+
+    <section class="calc-wrap">
+      <div class="card">
+        <div class="chips" id="modes" role="tablist" aria-label="Investment calculator modes"></div>
+
+        <div class="calc-grid">
+          <!-- Left: Inputs -->
+          <div>
+            <div class="grid2">
+              <label class="field">
+                <span id="l-amt">Monthly investment (₹)</span>
+                <input type="number" id="amt" inputmode="decimal" step="any" value="5000">
+              </label>
+              <label class="field">
+                Expected Return / Interest (% p.a.)
+                <input type="number" id="rate" inputmode="decimal" step="any" value="12">
+              </label>
+              <label class="field">
+                Time Period (Years / Saal)
+                <input type="number" id="yrs" inputmode="decimal" step="any" value="10">
+              </label>
+              <label class="field" id="w-step">
+                Annual Step-Up SIP (% / Saal)
+                <input type="number" id="step" inputmode="decimal" step="any" value="0">
+              </label>
+              <label class="field" id="w-comp" style="display:none">
+                Interest Compounding Frequency
+                <select id="comp">
+                  <option value="4">Quarterly (Har 3 Mahine)</option>
+                  <option value="12">Monthly (Har Mahine)</option>
+                  <option value="2">Half-Yearly (6 Mahine)</option>
+                  <option value="1">Yearly (Saalana)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="quick-amts" aria-label="Quick amount presets">
+              <button type="button" class="q-chip" data-amt="1000">₹1,000</button>
+              <button type="button" class="q-chip" data-amt="5000">₹5,000</button>
+              <button type="button" class="q-chip" data-amt="10000">₹10,000</button>
+              <button type="button" class="q-chip" data-amt="50000">₹50,000</button>
+              <button type="button" class="q-chip" data-amt="150000">₹1,50,000</button>
+            </div>
+
+            <div class="note-box">
+              <strong>Disclaimer:</strong> Yeh calculation sirf financial planning ke andaaze ke liye hai, koi return guarantee nahi. Mutual fund returns market par nirbhar karte hain, aur Bank FD, RD ya PPF ke interest rates samay-samay par badalte rehte hain. Isme income tax ya expense ratio shamil nahi hai.
+            </div>
+          </div>
+
+          <!-- Right: Live Summary & Year-Wise Table -->
+          <div class="result-panel">
+            <div class="res-head">
+              <span>✨ Maturity &amp; Returns Breakdown</span>
+              <button class="btn small primary" id="copy" type="button">Copy Result</button>
+            </div>
+
+            <div class="res" id="res"></div>
+
+            <div class="bar">
+              <i id="b1" style="background:#818cf8"></i>
+              <i id="b2" style="background:#2dd4bf"></i>
+            </div>
+            <div class="legend">
+              <span><b style="background:#818cf8"></b>Invested Principal (Aapka Paisa)</span>
+              <span><b style="background:#2dd4bf"></b>Est. Return / Interest (Kamaya Byaaj)</span>
+            </div>
+
+            <div class="tw">
+              <table class="yt">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Invested</th>
+                    <th>Est. Gain</th>
+                    <th>Total Value</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO GUIDE, COMPARISON TABLE & FAQ -->
+    <div class="seo-wrap">
+      <!-- How to Plan -->
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Calculate SIP, Step-Up SIP, FD, RD &amp; PPF Returns</h2>
+          <p>Compare market-linked and guaranteed savings instruments in seconds.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Select Investment Mode</h3>
+            <p>Switch between <strong>SIP</strong>, <strong>Lumpsum</strong>, <strong>FD</strong>, <strong>RD</strong>, or <strong>PPF</strong> using the top pills—default Indian interest rates load automatically.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Test Step-Up SIP or Compounding</h3>
+            <p>In SIP mode, add an annual <strong>Step-Up %</strong> (e.g., 10%) to see how increasing monthly savings boosts long-term compounding.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Inspect Year-by-Year Table</h3>
+            <p>Track total principal deposited, cumulative interest/returns earned, and closing balance for every single year.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Table -->
+      <section class="card">
+        <div class="section-head">
+          <h2>SIP vs. Lumpsum vs. FD vs. RD vs. PPF (Quick Comparison)</h2>
+          <p>Key features of popular Indian investment and savings options.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Instrument</th>
+                <th>Deposit Style</th>
+                <th>Typical Return Range*</th>
+                <th>Lock-In / Tenure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mutual Fund SIP</strong></td>
+                <td>Monthly (with optional annual Step-Up)</td>
+                <td>~10% – 14% p.a. (Market-linked)</td>
+                <td>Flexible (Open-ended; 3 yrs for ELSS)</td>
+              </tr>
+              <tr>
+                <td><strong>Lumpsum Investment</strong></td>
+                <td>One-time investment</td>
+                <td>~10% – 14% p.a. (Market-linked)</td>
+                <td>Flexible</td>
+              </tr>
+              <tr>
+                <td><strong>Fixed Deposit (FD)</strong></td>
+                <td>One-time deposit (Quarterly compounded)</td>
+                <td>~6.5% – 7.75% p.a. (Bank-dependent)</td>
+                <td>7 days to 10 years</td>
+              </tr>
+              <tr>
+                <td><strong>Recurring Deposit (RD)</strong></td>
+                <td>Fixed monthly deposit</td>
+                <td>~6.0% – 7.25% p.a. (Bank-dependent)</td>
+                <td>6 months to 10 years</td>
+              </tr>
+              <tr>
+                <td><strong>Public Provident Fund (PPF)</strong></td>
+                <td>Annual / Monthly (Max ₹1.5 Lakh/yr)</td>
+                <td>~7.1% p.a. (Govt-notified quarterly)</td>
+                <td>15 Years (EEE Tax-Exempt)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:10px 0 0;color:var(--muted);font-size:0.78rem">*Return ranges are indicative historical averages; always verify current bank/post-office rates before investing.</p>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Helpful answers on Step-Up SIP, quarterly compounding, and PPF rules.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Step-Up SIP kya hota hai aur isse kitna fayda hota hai?</summary>
+            <p>Step-Up SIP mein aap har saal apni monthly SIP amount ko ek fixed percentage (jaise 5% ya 10%) se badhate hain. Jaise-jaise aapki salary ya income badhti hai, thoda-thoda SIP badhane se 15–20 saal mein maturity corpus normal SIP ke muqable kaafi zyada ban jaata hai.</p>
+          </details>
+          <details>
+            <summary>PPF mein ek financial year mein maximum kitna paisa jama kar sakte hain?</summary>
+            <p>Niyam ke anusaar Public Provident Fund (PPF) khate mein ek financial year (1 April se 31 March) mein minimum ₹500 aur maximum <strong>₹1,50,000</strong> tak jama kiya ja sakta hai, jis par Section 80C ke tahat tax chhoot milti hai.</p>
+          </details>
+          <details>
+            <summary>Bank FD aur RD mein byaaj kaise calculate hota hai?</summary>
+            <p>Bharat ke zyadaatar banks mein FD aur RD par <strong>Quarterly Compounding</strong> (har 3 mahine mein byaaj par byaaj) lagu hoti hai. Is calculator mein FD ke liye aap Quarterly, Monthly, Half-Yearly ya Yearly compounding chunkar exact maturity dekh sakte hain.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Calculators & Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More Calculators &amp; Utility Tools</h2>
+          <p>Explore other fast, browser-based tools on AARYVON.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="cgpa-calculator.html">
+            <div class="rel-icon">📊</div>
+            <div>
+              <strong>CGPA &amp; Percentage Calculator</strong>
+              <small>Convert CGPA, SGPA &amp; marks percentage</small>
+            </div>
+          </a>
+          <a class="rel-card" href="visiting-card.html">
+            <div class="rel-icon">💳</div>
+            <div>
+              <strong>Visiting Card Maker</strong>
+              <small>Design PNG &amp; 10-card A4 print sheet</small>
+            </div>
+          </a>
+          <a class="rel-card" href="pdf-ai.html">
+            <div class="rel-icon">📑</div>
+            <div>
+              <strong>PDF AI Summarizer &amp; Q&amp;A</strong>
+              <small>Summarize financial &amp; study PDFs</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Financial &amp; Student Calculators</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    function $(s){ return document.querySelector(s); }
+    $('#year').textContent = new Date().getFullYear();
+
+    var MODES = [
+      { k: 'sip',  n: 'SIP',     lab: 'Monthly SIP Investment (₹)', amt: 5000,   rate: 12,  yrs: 10 },
+      { k: 'lump', n: 'Lumpsum', lab: 'One-Time Lumpsum (₹)',       amt: 100000, rate: 12,  yrs: 10 },
+      { k: 'fd',   n: 'FD',      lab: 'Fixed Deposit Amount (₹)',   amt: 100000, rate: 7,   yrs: 5  },
+      { k: 'rd',   n: 'RD',      lab: 'Monthly RD Deposit (₹)',     amt: 5000,   rate: 6.5, yrs: 5  },
+      { k: 'ppf',  n: 'PPF',     lab: 'Annual PPF Deposit (₹)',     amt: 150000, rate: 7.1, yrs: 15 }
+    ];
+
+    var mode = MODES[0];
+    var last = '';
+
+    function inr(x){ return '₹ ' + Math.round(x).toLocaleString('en-IN'); }
+
+    function line(box, k, v, big){
+      var d = document.createElement('div');
+      var a = document.createElement('span');
+      a.className = 'k';
+      a.textContent = k;
+      var b = document.createElement('span');
+      b.className = big ? 'big' : 'v';
+      b.textContent = v;
+      d.appendChild(a);
+      d.appendChild(b);
+      box.appendChild(d);
+    }
+
+    function run(p){
+      var amt = p.amt;
+      var r = p.rate;
+      var months = Math.round(p.yrs * 12);
+      var rows = [];
+      var inv = 0;
+      var bal = 0;
+      var m;
+
+      if (mode.k === 'sip') {
+        var i = r / 1200;
+        var cur = amt;
+        for (m = 1; m <= months; m++) {
+          if (m > 1 && (m - 1) % 12 === 0) {
+            cur = cur * (1 + p.step / 100);
+          }
+          bal = (bal + cur) * (1 + i);
+          inv = inv + cur;
+          if (m % 12 === 0 && m > 0) rows.push([m / 12, inv, bal]);
+          if (m % 12 !== 0 && m === months) rows.push([m / 12, inv, bal]);
+        }
+      } else if (mode.k === 'rd') {
+        var q = Math.pow(1 + r / 400, 1 / 3) - 1;
+        for (m = 1; m <= months; m++) {
+          bal = (bal + amt) * (1 + q);
+          inv = inv + amt;
+          if (m % 12 === 0 && m > 0) rows.push([m / 12, inv, bal]);
+          if (m % 12 !== 0 && m === months) rows.push([m / 12, inv, bal]);
+        }
+      } else if (mode.k === 'ppf') {
+        var yy = Math.round(p.yrs);
+        months = yy * 12;
+        for (var y = 1; y <= yy; y++) {
+          bal = (bal + amt) * (1 + r / 100);
+          inv = inv + amt;
+          rows.push([y, inv, bal]);
+        }
+      } else {
+        var n = (mode.k === 'fd') ? p.comp : 1;
+        inv = amt;
+        var t;
+        for (m = 12; m < months; m += 12) {
+          t = m / 12;
+          rows.push([t, inv, amt * Math.pow(1 + r / (100 * n), n * t)]);
+        }
+        t = months / 12;
+        bal = amt * Math.pow(1 + r / (100 * n), n * t);
+        rows.push([t, inv, bal]);
+      }
+      return { inv: inv, val: bal, rows: rows, months: months };
+    }
+
+    function calc(){
+      var p = {
+        amt: parseFloat($('#amt').value),
+        rate: parseFloat($('#rate').value),
+        yrs: parseFloat($('#yrs').value),
+        step: parseFloat($('#step').value),
+        comp: parseInt($('#comp').value, 10)
+      };
+      if (!isFinite(p.step)) p.step = 0;
+
+      var box = $('#res');
+      var tb = $('#rows');
+      box.textContent = '';
+      tb.textContent = '';
+      last = '';
+
+      var ok = isFinite(p.amt) && p.amt > 0 && isFinite(p.rate) && p.rate >= 0 && isFinite(p.yrs) && p.yrs > 0 && p.yrs <= 50;
+      if (!ok) {
+        line(box, 'Amount, rate aur saal sahi daalein (saal 50 se kam)', '—');
+        $('#b1').style.width = '0';
+        $('#b2').style.width = '0';
+        return;
+      }
+
+      var o = run(p);
+      var gain = Math.max(0, o.val - o.inv);
+      line(box, 'Total Invested Principal', inr(o.inv));
+      line(box, (['sip', 'lump'].indexOf(mode.k) >= 0) ? 'Estimated Wealth Gain' : 'Total Interest Earned', inr(gain));
+      line(box, 'Final Maturity Value', inr(o.val), true);
+
+      var pi = o.val > 0 ? (o.inv / o.val * 100) : 100;
+      $('#b1').style.width = pi + '%';
+      $('#b2').style.width = (100 - pi) + '%';
+
+      o.rows.forEach(function(r){
+        var tr = document.createElement('tr');
+        var lab = (Math.round(r[0]) === r[0]) ? 'Yr ' + String(r[0]) : 'Yr ' + r[0].toFixed(1);
+        var yrGain = Math.max(0, r[2] - r[1]);
+        [lab, inr(r[1]), inr(yrGain), inr(r[2])].forEach(function(t){
+          var td = document.createElement('td');
+          td.textContent = t;
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+
+      var warn = '';
+      if (mode.k === 'ppf' && p.amt > 150000) {
+        warn = '\nDhyan dein: PPF me saal ka maximum jama ₹1,50,000 hai.';
+        line(box, '⚠️ PPF Limit Alert', 'Max ₹1,50,000 / year');
+      }
+
+      last = mode.n + ' Calculator (' + p.yrs + ' yrs @ ' + p.rate + '%)\nInvested: ' + inr(o.inv) + '\nReturns/Interest: ' + inr(gain) + '\nMaturity Value: ' + inr(o.val) + warn;
+    }
+
+    function setMode(m){
+      mode = m;
+      $('#l-amt').textContent = m.lab;
+      $('#amt').value = m.amt;
+      $('#rate').value = m.rate;
+      $('#yrs').value = m.yrs;
+      $('#w-step').style.display = (m.k === 'sip') ? 'grid' : 'none';
+      $('#w-comp').style.display = (m.k === 'fd') ? 'grid' : 'none';
+      var bs = document.querySelectorAll('#modes button');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].classList.toggle('on', bs[i].getAttribute('data-k') === m.k);
+      }
+      calc();
+    }
+
+    MODES.forEach(function(m){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = m.n;
+      b.setAttribute('data-k', m.k);
+      b.addEventListener('click', function(){ setMode(m); });
+      $('#modes').appendChild(b);
+    });
+
+    document.querySelectorAll('.q-chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        $('#amt').value = chip.getAttribute('data-amt');
+        calc();
+      });
+    });
+
+    ['#amt', '#rate', '#yrs', '#step'].forEach(function(s){ $(s).addEventListener('input', calc); });
+    $('#comp').addEventListener('change', calc);
+
+    $('#copy').addEventListener('click', function(){
+      if (!last || !navigator.clipboard) return;
+      navigator.clipboard.writeText(last).then(function(){
+        $('#copy').textContent = 'Copied ✓';
+        setTimeout(function(){ $('#copy').textContent = 'Copy Result'; }, 1500);
+      });
+    });
+
+    setMode(MODES[0]);
+  })();
+  </script>
+</body>
+</html>
