@@ -1,154 +1,894 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GST Calculator - AARYVON</title>
-<meta name="description" content="Free GST calculator: add or remove GST with CGST, SGST and IGST breakup.">
-<meta name="theme-color" content="#0b1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
-.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
-.logo span{color:var(--mint)}
-.back{color:var(--muted);font-size:.9rem}
-.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
-.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
-.intro p{margin:0 0 14px;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
-.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
-.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
-.btn.danger{color:#ff9aa8}
-.btn:disabled{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.tab{flex:1}
-.tab.active{background:#2b3e67;border-color:#6e8bc8}
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.pane-preview{min-width:0}
-.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
-.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
-.field textarea{min-height:84px;resize:vertical}
-.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
-input[type=color]{height:44px;padding:3px;cursor:pointer}
-.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-h3.sec{margin:20px 0 2px;font-size:1.05rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:14px}
-.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:.82rem}
-#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GST Calculator India Online (Add / Remove GST + CGST, SGST, IGST) — AARYVON</title>
+  <meta name="description" content="Free online GST Calculator for India: instantly add or remove GST (3%, 5%, 12%, 18%, 28%) with exact CGST, SGST, and IGST tax breakup for invoices and billing.">
+  <meta name="keywords" content="gst calculator, gst calculator india, reverse gst calculator, remove gst from amount, cgst sgst igst calculator, 18 percent gst calculator online">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/gst-calculator.html">
 
-.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.grid2 .field{margin:6px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-.chips button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
-.chips button.on{background:#2b3e67;border-color:#6e8bc8}
-.res{background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-top:14px}
-.res div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff14}
-.res div:last-child{border-bottom:0}
-.res .big{font-size:1.3rem;font-weight:800;color:var(--mint)}
-.res .k{color:var(--muted)}
-footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
-</style></head>
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="GST Calculator India (CGST, SGST & IGST Breakup) — AARYVON">
+  <meta property="og:description" content="Calculate GST inclusive and exclusive amounts in seconds with CGST, SGST, and IGST split—zero sign-up required.">
+  <meta property="og:url" content="https://aaryvon.github.io/gst-calculator.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON GST Calculator India",
+        "url": "https://aaryvon.github.io/gst-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based Indian GST calculator to add or remove GST across 0.25%, 3%, 5%, 12%, 18%, and 28% slabs with CGST, SGST, and IGST breakup."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate GST exclusive vs GST inclusive amounts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To add GST (exclusive), multiply Base Amount by GST% / 100 and add it to the base price. To remove GST (inclusive), divide Total Amount by (1 + GST% / 100) to find the original pre-tax base amount."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between CGST, SGST, and IGST?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For intra-state sales (within the same state), total GST is split equally into Central GST (CGST) and State GST (SGST). For inter-state sales (between two different states), the full tax rate is charged as Integrated GST (IGST)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the standard GST tax slabs in India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common Indian GST slabs are 0.25% (rough diamonds), 3% (gold and silver), 5% (essential goods), 12%, 18% (most services, electronics, and standard goods), and 28%."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-emerald: rgba(16, 185, 129, 0.38);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+      --emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.17), transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(45, 212, 191, 0.14), transparent 38%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1140px, 92%); margin: auto; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--emerald), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    button, input, select { font: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--emerald), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn.small {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    /* Main Workspace Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      padding: 28px 0 36px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--border-emerald);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--emerald); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 8px;
+    }
+
+    .chips button {
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 22, 0.85);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: 0.18s;
+    }
+
+    .chips button:hover {
+      border-color: var(--accent-2);
+    }
+
+    .chips button.on {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(45, 212, 191, 0.22));
+      border-color: var(--accent-2);
+      color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .quick-amts {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: -6px;
+      margin-bottom: 14px;
+    }
+
+    .q-btn {
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.45);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .q-btn:hover {
+      color: var(--text);
+      border-color: var(--accent-2);
+    }
+
+    .note-box {
+      background: rgba(6, 10, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--muted);
+      font-size: 0.81rem;
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    /* Result Breakdown Card */
+    .res-card {
+      background: linear-gradient(165deg, rgba(16, 38, 42, 0.78), rgba(10, 15, 30, 0.94));
+      border: 1px solid var(--border-emerald);
+    }
+
+    .res-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .res-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    /* Visual Tax Ratio Bar */
+    .ratio-wrap {
+      margin-bottom: 16px;
+    }
+
+    .ratio-bar {
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ratio-base {
+      background: #6366f1;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .ratio-tax {
+      background: linear-gradient(90deg, var(--emerald), var(--accent-2));
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .ratio-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .res {
+      background: rgba(5, 9, 20, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 6px 16px;
+    }
+
+    .res div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .res div:last-child { border-bottom: 0; }
+    .res .k { color: var(--muted); font-size: 0.9rem; }
+    .res .v { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.96rem; }
+    .res .big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    .res-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* SEO Guide, Slab Table & FAQ Section */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 { margin: 0 0 4px; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--emerald), var(--accent-2));
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #cbd5e1; }
+
+    .faq-list { display: grid; gap: 10px; }
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    details[open] { border-color: var(--border-emerald); }
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: var(--accent-2); }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .rel-card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .grid2, .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
 <body>
-<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
-<main class="wrap">
- <div class="intro"><h1>GST Calculator</h1><p>GST jodein ya hatayein. CGST, SGST aur IGST ka breakup turant dekhein.</p></div>
- <section class="pane-form">
-  <div class="grid2">
-   <label class="field">Calculation<select id="mode"><option value="add">GST jodein (amount GST se pehle ka hai)</option><option value="remove">GST hatayein (amount GST ke saath hai)</option></select></label>
-   <label class="field">Amount (₹)<input type="number" id="amt" inputmode="decimal" step="any" value="1000"></label>
-  </div>
-  <div class="field">GST rate
-   <div class="chips" id="rates"></div>
-   <input type="number" id="custom" inputmode="decimal" step="any" placeholder="Ya apna rate % likhein">
-  </div>
-  <div class="res" id="res"></div>
-  <div class="row"><button class="btn small" id="copy" type="button">Copy result</button></div>
-  <p class="note">CGST aur SGST tab lagte hain jab sale ek hi rajya ke andar ho, aur IGST tab jab sale dusre rajya me ho (dono me total GST wahi hota hai). Ye calculator sirf hisaab lagata hai. Kisi item par kaunsa rate lagta hai, ye official GST list ya apne CA se confirm karein.</p>
- </section>
-</main>
-<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
-<script>
-(function(){
-function $(s){return document.querySelector(s)}
-var RATES=[0.25,3,5,12,18,28];
-var rate=18;
-var last='';
-function n2(x){return x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function line(box,k,v,big){
- var d=document.createElement('div');
- var a=document.createElement('span');
- a.className='k';
- a.textContent=k;
- var b=document.createElement('span');
- if(big){b.className='big'}
- b.textContent=v;
- d.appendChild(a);
- d.appendChild(b);
- box.appendChild(d);
-}
-function calc(){
- var amt=parseFloat($('#amt').value);
- var r=rate;
- var box=$('#res');
- box.textContent='';
- var okAmt=isFinite(amt)&&amt>=0;
- var okRate=isFinite(r)&&r>=0;
- if(!(okAmt&&okRate)){
-  line(box,'Amount aur rate sahi daalein','');
-  last='';
-  return;
- }
- var base,gst,total;
- if($('#mode').value==='add'){
-  base=amt;
-  gst=amt*r/100;
-  total=base+gst;
- }else{
-  total=amt;
-  base=amt/(1+r/100);
-  gst=total-base;
- }
- var half=gst/2;
- line(box,'Original amount (GST ke bina)','₹ '+n2(base));
- line(box,'GST ('+r+'%)','₹ '+n2(gst));
- line(box,'CGST ('+(r/2)+'%)','₹ '+n2(half));
- line(box,'SGST ('+(r/2)+'%)','₹ '+n2(half));
- line(box,'IGST ('+r+'%)','₹ '+n2(gst));
- line(box,'Total amount (GST ke saath)','₹ '+n2(total),true);
- last='Amount: '+n2(base)+'\nGST '+r+'%: '+n2(gst)+'\nCGST: '+n2(half)+'  SGST: '+n2(half)+'\nIGST: '+n2(gst)+'\nTotal: '+n2(total);
-}
-function mark(){
- var bs=document.querySelectorAll('#rates button');
- for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',parseFloat(bs[i].getAttribute('data-r'))===rate)}
-}
-RATES.forEach(function(r){
- var b=document.createElement('button');
- b.type='button';
- b.textContent=r+'%';
- b.setAttribute('data-r',String(r));
- b.addEventListener('click',function(){rate=r;$('#custom').value='';mark();calc()});
- $('#rates').appendChild(b);
-});
-$('#custom').addEventListener('input',function(){
- var v=parseFloat($('#custom').value);
- if(isFinite(v)){rate=v;mark();calc()}
-});
-$('#amt').addEventListener('input',calc);
-$('#mode').addEventListener('change',calc);
-$('#copy').addEventListener('click',function(){
- if(last&&navigator.clipboard){navigator.clipboard.writeText(last).then(function(){alert('Copy ho gaya')},function(){alert('Copy nahi ho paya')})}
-});
-mark();
-calc();
-})();
-</script>
-</body></html>
+  <header>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Related finance tools">
+        <a href="invoice.html" class="pill-link">🧮 GST Invoice Maker</a>
+        <a href="upi-qr.html" class="pill-link">📲 UPI QR Generator</a>
+        <a href="investment-calculator.html" class="pill-link">📊 SIP Calculator</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TOOL WORKSPACE -->
+    <div class="layout">
+      <!-- Left: Inputs -->
+      <section class="card">
+        <div class="tool-badge">💰 Finance &amp; Billing Studio</div>
+        <h1>🧾 GST Calculator (India)</h1>
+        <p class="sub">GST jodein ya hatayein. CGST, SGST aur IGST ka exact breakup turant dekhein.</p>
+
+        <div class="grid2">
+          <label class="field">Calculation Type
+            <select id="mode">
+              <option value="add">GST Jodein (Exclusive — Tax se pehle)</option>
+              <option value="remove">GST Hatayein (Inclusive — Tax ke saath)</option>
+            </select>
+          </label>
+          <label class="field">Amount (₹)
+            <input type="number" id="amt" inputmode="decimal" step="any" value="1000" placeholder="Enter amount">
+          </label>
+        </div>
+
+        <div class="quick-amts" aria-label="Quick amount buttons">
+          <button type="button" class="q-btn" data-a="500">₹500</button>
+          <button type="button" class="q-btn" data-a="1000">₹1,000</button>
+          <button type="button" class="q-btn" data-a="5000">₹5,000</button>
+          <button type="button" class="q-btn" data-a="10000">₹10,000</button>
+          <button type="button" class="q-btn" data-a="50000">₹50,000</button>
+        </div>
+
+        <div class="field">Select GST Slab (%)
+          <div class="chips" id="rates"></div>
+          <input type="number" id="custom" inputmode="decimal" step="any" placeholder="Ya apna custom GST rate % likhein (e.g. 1.5)">
+        </div>
+
+        <div class="note-box">
+          <strong>CGST + SGST vs IGST:</strong> Jab sale ek hi state ke andar (Intra-State) ho toh total GST aadha-aadha <strong>CGST</strong> aur <strong>SGST</strong> mein bat-ta hai; doosre state mein sale (Inter-State) par poora <strong>IGST</strong> lagta hai.
+        </div>
+      </section>
+
+      <!-- Right: Live Tax Breakup Card -->
+      <section class="card res-card">
+        <div class="res-head">
+          <h2>Tax &amp; Invoice Breakup</h2>
+          <button class="btn small primary" id="copy" type="button">Copy Breakup</button>
+        </div>
+
+        <div class="ratio-wrap">
+          <div class="ratio-bar">
+            <div class="ratio-base" id="barBase" style="width:84.7%"></div>
+            <div class="ratio-tax" id="barTax" style="width:15.3%"></div>
+          </div>
+          <div class="ratio-legend">
+            <span id="legBase">Base: 84.7%</span>
+            <span id="legTax">GST: 15.3%</span>
+          </div>
+        </div>
+
+        <div class="res" id="res" aria-live="polite"></div>
+
+        <div class="res-actions">
+          <a href="invoice.html" class="btn small" style="flex:1">Create GST Invoice PDF ↗</a>
+          <a href="upi-qr.html" class="btn small" style="flex:1">Generate Payment QR ↗</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- SEO GUIDE, GST SLAB TABLE & FAQ -->
+    <div class="seo-wrap">
+      <section class="card">
+        <div class="section-head">
+          <h2>GST Calculation Formulas (Exclusive &amp; Inclusive)</h2>
+          <p>Verify manual bills, quotations, and MRP tax splits using standard Indian GST math.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">ADD GST</span>
+            <h3>GST Exclusive Formula</h3>
+            <p><strong>GST Amount</strong> = (Base Price × GST%) ÷ 100<br><strong>Total Price</strong> = Base Price + GST Amount</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">REMOVE GST</span>
+            <h3>GST Inclusive (Reverse)</h3>
+            <p><strong>Base Price</strong> = Total Price ÷ (1 + GST% ÷ 100)<br><strong>GST Amount</strong> = Total Price − Base Price</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STATE SPLIT</span>
+            <h3>CGST, SGST &amp; IGST Rule</h3>
+            <p><strong>Intra-State:</strong> CGST = GST ÷ 2, SGST = GST ÷ 2<br><strong>Inter-State:</strong> IGST = Full GST Amount</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Common Indian GST Tax Slabs Overview</h2>
+          <p>General slab examples (exact HSN/SAC rates depend on the latest GST Council schedule).</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>GST Rate</th>
+                <th>CGST + SGST Split</th>
+                <th>IGST</th>
+                <th>Typical Goods &amp; Services</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>0.25% &amp; 3%</strong></td>
+                <td class="mono">0.125%+0.125% / 1.5%+1.5%</td>
+                <td class="mono">0.25% / 3%</td>
+                <td>Rough precious stones (0.25%), Gold, Silver &amp; Jewellery (3%)</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>5%</strong></td>
+                <td class="mono">2.5% + 2.5%</td>
+                <td class="mono">5%</td>
+                <td>Packaged food essentials, economy rail/air tickets, basic apparel</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>12%</strong></td>
+                <td class="mono">6% + 6%</td>
+                <td class="mono">12%</td>
+                <td>Processed foods, computers/peripherals, business class travel</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>18% (Standard)</strong></td>
+                <td class="mono">9% + 9%</td>
+                <td class="mono">18%</td>
+                <td>IT &amp; software services, telecom, electronics, restaurants, industrial goods</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>28%</strong></td>
+                <td class="mono">14% + 14%</td>
+                <td class="mono">28%</td>
+                <td>Automobiles, cement, air conditioners, luxury &amp; sin goods</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Quick answers for shopkeepers, freelancers, and business billing.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How do I remove 18% GST from an MRP or inclusive bill amount?</summary>
+            <p>Select <strong>GST Hatayein (Inclusive)</strong> in the dropdown, enter the final MRP (for example, ₹1,180), and click <strong>18%</strong>. The calculator immediately shows the pre-tax Base Amount (₹1,000.00) and the included GST (₹180.00).</p>
+          </details>
+          <details>
+            <summary>Does total tax change between CGST+SGST and IGST?</summary>
+            <p>No, the total tax payable remains identical. For an 18% GST bill of ₹1,000, intra-state billing charges ₹90 CGST + ₹90 SGST (total ₹180), whereas inter-state billing charges ₹180 IGST.</p>
+          </details>
+          <details>
+            <summary>Can I generate a downloadable PDF GST invoice after calculating?</summary>
+            <p>Yes! Click the <strong>Create GST Invoice PDF</strong> button below the result box to open our <a href="invoice.html" style="color:#6ee7b7;text-decoration:underline">Invoice Maker</a> and export a clean PDF bill.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Finance & Business Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More Business &amp; Finance Tools</h2>
+          <p>Manage billing, payments, and investments effortlessly.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="invoice.html">
+            <div class="rel-icon">🧮</div>
+            <div>
+              <strong>GST Invoice Maker</strong>
+              <small>Generate &amp; download itemized PDF bills</small>
+            </div>
+          </a>
+          <a class="rel-card" href="upi-qr.html">
+            <div class="rel-icon">📲</div>
+            <div>
+              <strong>UPI QR Code Generator</strong>
+              <small>Create instant customer payment QR codes</small>
+            </div>
+          </a>
+          <a class="rel-card" href="visiting-card.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Visiting Card Maker</strong>
+              <small>Design professional business cards in PDF/PNG</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Finance &amp; Business Calculators</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy Policy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    function $(s){return document.querySelector(s)}
+    $('#year').textContent = new Date().getFullYear();
+
+    var RATES=[0.25,3,5,12,18,28];
+    var rate=18;
+    var last='';
+
+    function n2(x){return x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+    function line(box,k,v,big){
+      var d=document.createElement('div');
+      var a=document.createElement('span');
+      a.className='k';
+      a.textContent=k;
+      var b=document.createElement('span');
+      b.className=big?'big':'v';
+      b.textContent=v;
+      d.appendChild(a);
+      d.appendChild(b);
+      box.appendChild(d);
+    }
+
+    function calc(){
+      var amt=parseFloat($('#amt').value);
+      var r=rate;
+      var box=$('#res');
+      box.textContent='';
+      var okAmt=isFinite(amt)&&amt>=0;
+      var okRate=isFinite(r)&&r>=0;
+      if(!(okAmt&&okRate)){
+        line(box,'Amount aur rate sahi daalein','');
+        last='';
+        return;
+      }
+      var base,gst,total;
+      if($('#mode').value==='add'){
+        base=amt;
+        gst=amt*r/100;
+        total=base+gst;
+      }else{
+        total=amt;
+        base=amt/(1+r/100);
+        gst=total-base;
+      }
+      var half=gst/2;
+
+      // Update visual ratio bar
+      var basePct = total > 0 ? ((base / total) * 100) : 100;
+      var taxPct = total > 0 ? ((gst / total) * 100) : 0;
+      $('#barBase').style.width = basePct.toFixed(1) + '%';
+      $('#barTax').style.width = taxPct.toFixed(1) + '%';
+      $('#legBase').textContent = 'Base: ' + basePct.toFixed(1) + '%';
+      $('#legTax').textContent = 'GST: ' + taxPct.toFixed(1) + '%';
+
+      line(box,'Original Amount (GST ke bina)','₹ '+n2(base));
+      line(box,'Total GST ('+r+'%)','₹ '+n2(gst));
+      line(box,'CGST ('+(r/2)+'%)','₹ '+n2(half));
+      line(box,'SGST ('+(r/2)+'%)','₹ '+n2(half));
+      line(box,'IGST ('+r+'%)','₹ '+n2(gst));
+      line(box,'Net Total (GST ke saath)','₹ '+n2(total),true);
+
+      last='Base Amount: ₹ '+n2(base)+'\nGST ('+r+'%): ₹ '+n2(gst)+'\nCGST ('+(r/2)+'%): ₹ '+n2(half)+' | SGST ('+(r/2)+'%): ₹ '+n2(half)+'\nIGST ('+r+'%): ₹ '+n2(gst)+'\nTotal Amount: ₹ '+n2(total);
+    }
+
+    function mark(){
+      var bs=document.querySelectorAll('#rates button');
+      for(var i=0;i<bs.length;i++){
+        bs[i].classList.toggle('on',parseFloat(bs[i].getAttribute('data-r'))===rate);
+      }
+    }
+
+    RATES.forEach(function(r){
+      var b=document.createElement('button');
+      b.type='button';
+      b.textContent=r+'%';
+      b.setAttribute('data-r',String(r));
+      b.addEventListener('click',function(){rate=r;$('#custom').value='';mark();calc()});
+      $('#rates').appendChild(b);
+    });
+
+    document.querySelectorAll('.q-btn').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        $('#amt').value = btn.getAttribute('data-a');
+        calc();
+      });
+    });
+
+    $('#custom').addEventListener('input',function(){
+      var v=parseFloat($('#custom').value);
+      if(isFinite(v)&&v>=0){rate=v;mark();calc()}
+    });
+    $('#amt').addEventListener('input',calc);
+    $('#mode').addEventListener('change',calc);
+
+    $('#copy').addEventListener('click',function(){
+      if(!last||!navigator.clipboard) return;
+      var btn=$('#copy');
+      navigator.clipboard.writeText(last).then(function(){
+        btn.textContent='Copied ✓';
+        setTimeout(function(){btn.textContent='Copy Breakup'},1500);
+      });
+    });
+
+    mark();
+    calc();
+  })();
+  </script>
+</body>
+</html>
