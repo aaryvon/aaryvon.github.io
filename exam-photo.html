@@ -4,42 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Free Exam Photo & Signature Resizer — Resize and compress photo & signature to exact KB (20KB, 50KB) with Name & Date for SSC, UPSC, BPSC, Railway & Banking forms.">
-  <title>Exam Photo & Signature Resizer (KB) — AARYVON</title>
+  <meta name="keywords" content="exam photo resizer, ssc photo resizer 20kb to 50kb, signature resizer 10kb to 20kb, bpsc photo size, upsc photo date name adder, railway rrb photo resizer">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/exam-photo.html">
+  <title>Exam Photo & Signature Resizer (20KB–50KB) with Name & Date — AARYVON</title>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Exam Photo & Signature Resizer (KB) — AARYVON">
+  <meta property="og:description" content="Resize & compress photo and signature to exact KB with Candidate Name & DOP strip for SSC, UPSC, BPSC & RRB forms.">
+  <meta property="og:url" content="https://aaryvon.github.io/exam-photo.html">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Exam Photo & Signature Resizer",
+        "url": "https://aaryvon.github.io/exam-photo.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Browser-based exam photo and signature resizer with exact KB compression and Name & Date of Photo (DOP) strip generator for SSC, UPSC, BPSC, RRB, and IBPS forms."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the required photo and signature size in KB for SSC, UPSC, and BPSC forms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most SSC, UPSC, and state PSC forms require a passport photograph between 20 KB and 50 KB (around 275 x 354 pixels or 3.5 cm x 4.5 cm) and a scanned signature between 10 KB and 20 KB (around 300 x 120 pixels) in JPG/JPEG format."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I add Name and Date of Photo (DOP) on an exam passport photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload your photo in the AARYVON Exam Photo Resizer, tick the 'Add Name & Date of Photo Strip' checkbox, enter your full name and photo date, and click Generate & Compress to download the ready JPG."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my uploaded photos safe and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All image resizing, cropping, and KB compression happen locally inside your web browser using HTML5 Canvas. Your photos are never uploaded to any external server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #060913;
       --panel: rgba(15, 23, 42, 0.78);
-      --border: rgba(148, 163, 184, 0.18);
+      --panel-soft: rgba(15, 23, 42, 0.52);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #6366f1;
       --accent-2: #2dd4bf;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      background: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.2), transparent 40%), var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.2), transparent 42%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
       color: var(--text);
       font: 15px/1.6 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { width: min(1120px, 92%); margin: auto; }
+
+    .wrap { width: min(1140px, 92%); margin: auto; }
+
+    /* Sticky Frosted Header */
     header {
-      height: 70px;
-      display: flex;
-      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
       border-bottom: 1px solid var(--border);
     }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
     .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       color: var(--text);
       text-decoration: none;
     }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
     .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -55,30 +187,56 @@
       text-decoration: none;
       transition: 0.2s;
     }
+
     .btn:hover { transform: translateY(-1px); border-color: #818cf8; }
+
     .btn.primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #040814;
       border: none;
       font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
     }
+
+    /* Main Tool Workspace */
     .layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 26px;
-      padding: 32px 0 60px;
+      padding: 28px 0 36px;
       align-items: start;
     }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
     }
-    h1 { margin: 0 0 6px; font-size: 1.55rem; }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
     .sub { margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; }
+
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
     .field { display: grid; gap: 6px; margin-bottom: 14px; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; }
     .field input, .field select {
       width: 100%;
@@ -89,18 +247,25 @@
       color: var(--text);
       font: inherit;
       outline: none;
+      transition: border-color 0.2s;
     }
-    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .field input:focus, .field select:focus { border-color: var(--accent-2); }
+
     .check-row {
       display: flex;
       align-items: center;
       gap: 10px;
       margin: 10px 0 14px;
-      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.07);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
     .check-row input { width: 18px; height: 18px; accent-color: var(--accent-2); }
+
     .preview-area {
       display: flex;
       flex-direction: column;
@@ -108,6 +273,7 @@
       text-align: center;
       gap: 16px;
     }
+
     .canvas-frame {
       background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
       padding: 20px;
@@ -118,6 +284,7 @@
       place-items: center;
       min-height: 280px;
     }
+
     canvas {
       max-width: 100%;
       height: auto;
@@ -125,100 +292,466 @@
       box-shadow: 0 12px 30px rgba(0,0,0,0.6);
       background: #fff;
     }
+
     .badge-info {
       background: rgba(45, 212, 191, 0.14);
       border: 1px solid rgba(45, 212, 191, 0.35);
       color: #5eead4;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       width: 100%;
     }
+
     .hide { display: none; }
+
+    /* ==========================================
+       PREMIUM SEO GUIDE, SPEC TABLE & FAQ SECTION
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .step-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Exam Dimension Reference Table */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* Accordion FAQs */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] {
+      border-color: var(--border-teal);
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* Related Tools Bar */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 850px) {
       .layout { grid-template-columns: 1fr; }
-      .row, .row3 { grid-template-columns: 1fr; }
+      .row, .row3, .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;width:100%">
-      <a href="index.html" class="logo">AARY<span>VON</span></a>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Related exam tools">
+        <a href="photo-signature-joiner.html" class="pill-link">🔗 Photo + Sign Joiner</a>
+        <a href="photo-date-name.html" class="pill-link">🪪 Name & Date Adder</a>
+        <a href="passport-photo.html" class="pill-link">🖼️ Passport Sheet</a>
+      </nav>
+
       <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
     </div>
   </header>
 
-  <main class="wrap layout">
-    <section class="card">
-      <h1>🪪 Exam Photo & Signature Resizer</h1>
-      <p class="sub">Resize & compress photo or signature to exact KB with Name & Date for SSC, UPSC, BPSC, RRB & State Exams.</p>
+  <main class="wrap">
+    <!-- TOOL WORKSPACE (TOP PRIORITY) -->
+    <div class="layout">
+      <section class="card">
+        <div class="tool-badge">🎓 Sarkari Exam Form Studio</div>
+        <h1>🪪 Exam Photo & Signature Resizer</h1>
+        <p class="sub">Resize & compress photo or signature to exact KB with Name & Date for SSC, UPSC, BPSC, RRB & State Exams.</p>
 
-      <div class="field">
-        1. Upload Photo or Signature (JPG / PNG / WEBP)
-        <input type="file" id="imgInput" accept="image/*">
-      </div>
-
-      <div class="field">
-        2. Select Exam Preset (Auto Size & KB)
-        <select id="preset">
-          <option value="ssc_photo">SSC / UPSC / BPSC Photo (275 × 354 px · Max 50 KB)</option>
-          <option value="ssc_sign">SSC / UPSC / BPSC Signature (300 × 120 px · Max 20 KB)</option>
-          <option value="rrb_photo">Railway RRB Photo (320 × 400 px · Max 70 KB)</option>
-          <option value="pan_photo">PAN Card Photo (213 × 213 px · Max 30 KB)</option>
-          <option value="custom">Custom Dimensions & Target KB</option>
-        </select>
-      </div>
-
-      <div class="row3">
         <div class="field">
-          Width (px)
-          <input type="number" id="w" value="275" min="50" max="2000">
+          1. Upload Photo or Signature (JPG / PNG / WEBP)
+          <input type="file" id="imgInput" accept="image/*">
         </div>
-        <div class="field">
-          Height (px)
-          <input type="number" id="h" value="354" min="50" max="2000">
-        </div>
-        <div class="field">
-          Max Size (KB)
-          <input type="number" id="maxKb" value="50" min="5" max="2000">
-        </div>
-      </div>
 
-      <label class="check-row">
-        <input type="checkbox" id="addStrip">
-        Add Name & Date of Photo Strip (For Exam Forms)
-      </label>
-
-      <div id="stripFields" class="row hide">
         <div class="field">
-          Candidate Name
-          <input type="text" id="candName" placeholder="e.g. RAHUL KUMAR">
+          2. Select Exam Preset (Auto Size & KB)
+          <select id="preset">
+            <option value="ssc_photo">SSC / UPSC / BPSC Photo (275 × 354 px · Max 50 KB)</option>
+            <option value="ssc_sign">SSC / UPSC / BPSC Signature (300 × 120 px · Max 20 KB)</option>
+            <option value="rrb_photo">Railway RRB Photo (320 × 400 px · Max 70 KB)</option>
+            <option value="pan_photo">PAN Card Photo (213 × 213 px · Max 30 KB)</option>
+            <option value="custom">Custom Dimensions & Target KB</option>
+          </select>
         </div>
-        <div class="field">
-          Date of Photo (DOP)
-          <input type="text" id="dop" placeholder="e.g. 15-12-2026">
+
+        <div class="row3">
+          <div class="field">
+            Width (px)
+            <input type="number" id="w" value="275" min="50" max="2000">
+          </div>
+          <div class="field">
+            Height (px)
+            <input type="number" id="h" value="354" min="50" max="2000">
+          </div>
+          <div class="field">
+            Max Size (KB)
+            <input type="number" id="maxKb" value="50" min="5" max="2000">
+          </div>
         </div>
-      </div>
 
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-        <button class="btn primary" id="processBtn">Generate & Compress</button>
-        <a class="btn hide" id="downloadBtn" download="aaryvon-exam-photo.jpg">Download JPG ↓</a>
-      </div>
-    </section>
+        <label class="check-row">
+          <input type="checkbox" id="addStrip">
+          Add Name & Date of Photo Strip (For Exam Forms)
+        </label>
 
-    <section class="card preview-area">
-      <div class="badge-info" id="statusText">Upload an image to start</div>
-      <div class="canvas-frame">
-        <canvas id="canvas" width="275" height="354"></canvas>
-      </div>
-      <p class="sub" style="margin:0;font-size:0.82rem">100% Private · Processed locally inside your browser.</p>
-    </section>
+        <div id="stripFields" class="row hide">
+          <div class="field">
+            Candidate Name
+            <input type="text" id="candName" placeholder="e.g. RAHUL KUMAR">
+          </div>
+          <div class="field">
+            Date of Photo (DOP)
+            <input type="text" id="dop" placeholder="e.g. 15-12-2026">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn primary" id="processBtn">Generate & Compress</button>
+          <a class="btn hide" id="downloadBtn" download="aaryvon-exam-photo.jpg">Download JPG ↓</a>
+        </div>
+      </section>
+
+      <section class="card preview-area">
+        <div class="badge-info" id="statusText">Upload an image to start</div>
+        <div class="canvas-frame">
+          <canvas id="canvas" width="275" height="354"></canvas>
+        </div>
+        <p class="sub" style="margin:0;font-size:0.82rem">🔒 Browser-Local Processing · Your photo never leaves your device.</p>
+      </section>
+    </div>
+
+    <!-- SEO GUIDE, EXAM SIZE TABLE & FAQ -->
+    <div class="seo-wrap">
+      <!-- How to Use -->
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Resize Photo & Signature for Online Exam Forms</h2>
+          <p>Prepare portal-ready JPG files for SSC, UPSC, BPSC, IBPS, and Railway applications in 3 simple steps.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Upload & Choose Exam Preset</h3>
+            <p>Select your photo or signature from phone/PC and pick an exam preset (SSC, UPSC, BPSC, Railway RRB, or PAN Card).</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Optional Name & DOP Strip</h3>
+            <p>Tick the Name & Date box if your exam notification requires Candidate Name and Date of Photo printed at the bottom.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Download Exact-KB JPG</h3>
+            <p>Our smart compression engine automatically adjusts JPEG quality to stay strictly under your target KB limit without blurring.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exam Size Reference Chart -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Standard Indian Exam Photo & Signature Size Chart</h2>
+          <p>Typical dimensions and file size limits (always verify with your latest official exam notification).</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Exam / Portal</th>
+                <th>Document Type</th>
+                <th>Recommended Pixels</th>
+                <th>File Size (KB)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SSC (CGL, CHSL, GD, MTS)</strong></td>
+                <td>Passport Photo</td>
+                <td class="mono">275 × 354 px (3.5×4.5 cm)</td>
+                <td class="mono">20 KB – 50 KB</td>
+              </tr>
+              <tr>
+                <td><strong>SSC / UPSC / BPSC</strong></td>
+                <td>Scanned Signature</td>
+                <td class="mono">300 × 120 px (4.0×2.0 cm)</td>
+                <td class="mono">10 KB – 20 KB</td>
+              </tr>
+              <tr>
+                <td><strong>UPSC & State PSC (BPSC, UPPSC)</strong></td>
+                <td>Passport Photo</td>
+                <td class="mono">350 × 350 px to 550 × 550 px</td>
+                <td class="mono">20 KB – 300 KB</td>
+              </tr>
+              <tr>
+                <td><strong>Railway RRB (NTPC, Group D)</strong></td>
+                <td>Passport Photo</td>
+                <td class="mono">320 × 400 px</td>
+                <td class="mono">30 KB – 70 KB</td>
+              </tr>
+              <tr>
+                <td><strong>PAN Card (NSDL / UTIITSL)</strong></td>
+                <td>Applicant Photo</td>
+                <td class="mono">213 × 213 px (2.5×2.5 cm)</td>
+                <td class="mono">Max 30 KB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Quick answers for candidates filling online government and entrance exam forms.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How do I compress a photo between 20 KB and 50 KB without losing clarity?</summary>
+            <p>Upload your clear, front-facing photo, set Width to <strong>275 px</strong>, Height to <strong>354 px</strong>, and Max Size to <strong>50 KB</strong>. The tool uses binary-search compression to pick the highest crisp JPEG quality that fits under 50 KB.</p>
+          </details>
+          <details>
+            <summary>How do I resize a signature to 10 KB – 20 KB on a white background?</summary>
+            <p>Sign with a black or blue ink pen on plain white paper, crop tightly around the signature, upload it here, and select the <strong>SSC / UPSC / BPSC Signature (300 × 120 px · Max 20 KB)</strong> preset.</p>
+          </details>
+          <details>
+            <summary>Is Date of Photo (DOP) mandatory for SSC and state exam forms?</summary>
+            <p>Some notifications require a recent photo taken within 3 months with the date printed on a white strip below the photo, while newer portals use live webcam capture. Check your official notice and toggle the <strong>Add Name & Date of Photo Strip</strong> option whenever required.</p>
+          </details>
+          <details>
+            <summary>Does AARYVON upload my personal photo or signature to any server?</summary>
+            <p>No. All image resizing, text rendering, and KB compression run completely inside your own browser memory. Once you close or refresh the page, no copy of your photo exists anywhere online.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Exam Tools for High Retention -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More Exam Form Tools</h2>
+          <p>Complete your entire application form in one place.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="photo-signature-joiner.html">
+            <div class="rel-icon">🔗</div>
+            <div>
+              <strong>Photo & Signature Joiner</strong>
+              <small>Combine photo & sign into 1 image</small>
+            </div>
+          </a>
+          <a class="rel-card" href="photo-date-name.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Photo Name & Date Adder</strong>
+              <small>Add DOP + printable A4 photo sheet</small>
+            </div>
+          </a>
+          <a class="rel-card" href="ocr-text.html">
+            <div class="rel-icon">🔍</div>
+            <div>
+              <strong>Image to Text (OCR)</strong>
+              <small>Extract Hindi & English notes text</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Exam & Study Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
     const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
     let loadedImg = null;
 
     const presets = {
