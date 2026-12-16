@@ -1,222 +1,914 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Photo and Signature Joiner - AARYVON</title>
-<meta name="description" content="Free photo and signature joiner: combine photo and signature into one image within a KB limit.">
-<meta name="theme-color" content="#0b1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
-.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
-.logo span{color:var(--mint)}
-.back{color:var(--muted);font-size:.9rem}
-.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
-.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
-.intro p{margin:0 0 14px;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
-.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
-.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
-.btn.danger{color:#ff9aa8}
-.btn:disabled{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.tab{flex:1}
-.tab.active{background:#2b3e67;border-color:#6e8bc8}
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.pane-preview{min-width:0}
-.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
-.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
-.field textarea{min-height:84px;resize:vertical}
-.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
-input[type=color]{height:44px;padding:3px;cursor:pointer}
-.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-h3.sec{margin:20px 0 2px;font-size:1.05rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:14px}
-.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:.82rem}
-#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Photo and Signature Joiner Online (Under 50KB) — AARYVON</title>
+  <meta name="description" content="Free Photo and Signature Joiner online: combine passport photo and signature into one vertical or horizontal JPG image within an exact KB limit (20KB, 50KB) for exam forms.">
+  <meta name="keywords" content="photo and signature joiner, merge photo and signature in one image, photo signature combiner online 50kb, exam form photo signature joiner, mp online photo signature merge">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/photo-signature-joiner.html">
 
-.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.grid2 .field{margin:6px 0}
-.stage{display:flex;justify-content:center;margin:14px 0;background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:14px}
-#cv{max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:6px;background:#fff}
-.result{background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
-.ok{color:var(--mint);font-weight:700}
-.bad{color:#ff9d9d;font-weight:700}
-footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
-</style></head>
-<body>
-<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
-<main class="wrap">
- <div class="intro"><h1>Photo &amp; Signature Joiner</h1><p>Kai forms me photo aur signature ek hi image me maangte hain. Yahan dono chuno, size set karo, aur ek image banao jo KB limit ke andar ho. Sab kuch aapke browser me hota hai.</p></div>
- <section class="pane-form">
-  <div class="grid2">
-   <label class="field">1. Photo<input type="file" id="fp" accept="image/*"></label>
-   <label class="field">2. Signature<input type="file" id="fs" accept="image/*"></label>
-  </div>
-  <h3 class="sec">Size</h3>
-  <div class="grid2">
-   <label class="field">Photo width (px)<input type="number" id="pw" inputmode="numeric" value="200"></label>
-   <label class="field">Photo height (px)<input type="number" id="ph" inputmode="numeric" value="230"></label>
-   <label class="field">Signature width (px)<input type="number" id="sw" inputmode="numeric" value="140"></label>
-   <label class="field">Signature height (px)<input type="number" id="sh" inputmode="numeric" value="60"></label>
-  </div>
-  <div class="grid2">
-   <label class="field">Layout<select id="lay"><option value="v">Upar photo, neeche signature</option><option value="h">Photo baayein, signature daayein</option></select></label>
-   <label class="field">Fit<select id="fit"><option value="cover">Crop to fill</option><option value="contain">Poori image dikhao (white jagah)</option></select></label>
-   <label class="field">Gap (px)<input type="number" id="gap" inputmode="numeric" value="10"></label>
-   <label class="field">Max file size (KB, optional)<input type="number" id="maxkb" inputmode="numeric" value="50"></label>
-  </div>
-  <div class="row" style="margin-top:12px"><button class="btn primary" id="go" type="button">3. Join &amp; compress</button></div>
-  <div class="stage"><canvas id="cv" width="200" height="300"></canvas></div>
-  <div class="result" id="result" style="display:none">
-   <div id="rinfo"></div>
-   <div class="row" style="margin-top:10px"><button class="btn primary" id="dl" type="button">Download JPG</button></div>
-  </div>
-  <p class="note">Har form ka size aur KB alag hota hai. Apne form ki instructions dekhkar upar ke boxes me wahi daalein. Jab dono chahiye alag-alag file me, to hamara Photo &amp; Signature Resize tool use karein. Aapki images aapke browser me hi rehti hain, kahin upload nahi hoti.</p>
- </section>
-</main>
-<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
-<script>
-(function(){
-function $(s){return document.querySelector(s)}
-var imgP=null;
-var imgS=null;
-var outBlob=null;
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Photo & Signature Joiner Online (KB Limit) — AARYVON">
+  <meta property="og:description" content="Combine passport photo and signature into a single vertical or horizontal JPG under your exact KB limit—100% private in your browser.">
+  <meta property="og:url" content="https://aaryvon.github.io/photo-signature-joiner.html">
 
-function readImg(inputId,setter){
- var f=$(inputId).files[0];
- if(!f){setter(null);return}
- var rd=new FileReader();
- rd.onload=function(){
-  var im=new Image();
-  im.onload=function(){setter(im);draw()};
-  im.onerror=function(){alert('Ye image khul nahi paayi. JPG ya PNG try karein.')};
-  im.src=String(rd.result);
- };
- rd.readAsDataURL(f);
-}
-function n(id){var v=parseInt($(id).value,10);return isFinite(v)?v:0}
-function ok(v){return v>=10&&v<=3000}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-function place(ctx,im,x,y,w,h,mode){
- ctx.fillStyle='#ffffff';
- ctx.fillRect(x,y,w,h);
- if(!im){
-  ctx.strokeStyle='#c4cad6';
-  ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
-  return;
- }
- var iw=im.naturalWidth;
- var ih=im.naturalHeight;
- var s=mode==='contain'?Math.min(w/iw,h/ih):Math.max(w/iw,h/ih);
- var dw=iw*s;
- var dh=ih*s;
- ctx.save();
- ctx.beginPath();
- ctx.rect(x,y,w,h);
- ctx.clip();
- ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
- ctx.restore();
-}
-function draw(){
- var pw=n('#pw'),ph=n('#ph'),sw=n('#sw'),sh=n('#sh'),gap=Math.max(0,n('#gap'));
- if(!(ok(pw)&&ok(ph)&&ok(sw)&&ok(sh))){return false}
- var vert=$('#lay').value==='v';
- var W=vert?Math.max(pw,sw):pw+gap+sw;
- var H=vert?ph+gap+sh:Math.max(ph,sh);
- var cv=$('#cv');
- cv.width=W;
- cv.height=H;
- var ctx=cv.getContext('2d');
- ctx.fillStyle='#ffffff';
- ctx.fillRect(0,0,W,H);
- var mode=$('#fit').value;
- if(vert){
-  place(ctx,imgP,Math.round((W-pw)/2),0,pw,ph,mode);
-  place(ctx,imgS,Math.round((W-sw)/2),ph+gap,sw,sh,mode);
- }else{
-  place(ctx,imgP,0,Math.round((H-ph)/2),pw,ph,mode);
-  place(ctx,imgS,pw+gap,Math.round((H-sh)/2),sw,sh,mode);
- }
- return true;
-}
-function blobAt(cv,q){return new Promise(function(res){cv.toBlob(res,'image/jpeg',q)})}
-async function run(){
- if(!imgP){alert('Pehle photo chuno.');return}
- if(!imgS){alert('Pehle signature chuno.');return}
- if(!draw()){alert('Width aur height 10 se 3000 px ke beech daalein.');return}
- var cv=$('#cv');
- var maxKB=parseFloat($('#maxkb').value);
- var btn=$('#go');
- btn.disabled=true;
- btn.textContent='Working...';
- var blob;
- var bad=false;
- if(isFinite(maxKB)&&maxKB>0){
-  var limit=maxKB*1024;
-  var best=await blobAt(cv,1);
-  if(best.size>limit){
-   best=null;
-   var lo=0.03;
-   var hi=1;
-   for(var i=0;i<9;i++){
-    var mid=(lo+hi)/2;
-    var b=await blobAt(cv,mid);
-    if(b.size<=limit){best=b;lo=mid}else{hi=mid}
-   }
-   if(!best){
-    var low=await blobAt(cv,0.03);
-    if(low.size<=limit){best=low}
-   }
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Photo & Signature Joiner",
+        "url": "https://aaryvon.github.io/photo-signature-joiner.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based tool to merge passport photo and signature vertically or horizontally into a single JPG image compressed to an exact KB limit."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I join a photo and signature into one image under 50 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload your passport photo in box 1 and your signature in box 2, choose Vertical (photo on top, signature below) or Horizontal layout, set Max file size to 50 KB, and click Join & Compress to download the combined JPG."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which exams ask for a combined photo and signature image?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Several state recruitment portals, MP Online forms, university entrance applications, and cooperative bank forms require a single merged image containing both the candidate's photograph and signature."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my photo and signature uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All merging, resizing, and KB compression happen locally inside your own browser. Your personal images never leave your phone or computer."
+            }
+          }
+        ]
+      }
+    ]
   }
-  if(best){blob=best}else{blob=await blobAt(cv,0.03);bad=true}
- }else{
-  blob=await blobAt(cv,0.92);
- }
- outBlob=blob;
- var info=$('#rinfo');
- info.textContent='';
- var a=document.createElement('div');
- a.textContent='Size: '+cv.width+' x '+cv.height+' px';
- var b2=document.createElement('div');
- b2.textContent='File size: '+(blob.size/1024).toFixed(1)+' KB';
- var c=document.createElement('div');
- if(bad){c.className='bad';c.textContent='Itni chhoti file nahi ban payi. Size kam karein ya Max KB badhayein.'}
- else{c.className='ok';c.textContent='Sahi limit ke andar hai.'}
- info.appendChild(a);
- info.appendChild(b2);
- info.appendChild(c);
- $('#result').style.display='block';
- btn.disabled=false;
- btn.textContent='3. Join & compress';
-}
-function download(){
- if(!outBlob){return}
- var a=document.createElement('a');
- a.href=URL.createObjectURL(outBlob);
- a.download='photo-signature.jpg';
- document.body.appendChild(a);
- a.click();
- a.remove();
-}
-$('#fp').addEventListener('change',function(){readImg('#fp',function(im){imgP=im})});
-$('#fs').addEventListener('change',function(){readImg('#fs',function(im){imgS=im})});
-['#pw','#ph','#sw','#sh','#gap'].forEach(function(id){$(id).addEventListener('input',draw)});
-$('#lay').addEventListener('change',draw);
-$('#fit').addEventListener('change',draw);
-$('#go').addEventListener('click',run);
-$('#dl').addEventListener('click',download);
-draw();
-})();
-</script>
-</body></html>
+  </script>
+
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.2), transparent 42%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1140px, 92%); margin: auto; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    button, input, select { font: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: #818cf8; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Main Tool Workspace */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      padding: 28px 0 36px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+
+    /* Quick Preset Pills */
+    .preset-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 22, 0.8);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .preset-chip:hover, .preset-chip.active {
+      border-color: var(--accent-2);
+      color: #5eead4;
+      background: rgba(45, 212, 191, 0.12);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--accent-2); }
+
+    .sec-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      margin: 6px 0 10px;
+    }
+
+    /* Preview Panel */
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .badge-info {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #5eead4;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    .stage {
+      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      width: 100%;
+      display: grid;
+      place-items: center;
+      min-height: 270px;
+    }
+
+    #cv {
+      max-width: 100%;
+      max-height: 360px;
+      border: 2px solid #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      background: #fff;
+    }
+
+    .result-box {
+      width: 100%;
+      background: rgba(6, 10, 22, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .ok { color: var(--accent-2); font-weight: 700; margin-top: 4px; }
+    .bad { color: #fb7185; font-weight: 700; margin-top: 4px; }
+
+    /* SEO Guide, Spec Table & FAQ Section */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 { margin: 0 0 4px; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #cbd5e1; }
+
+    .faq-list { display: grid; gap: 10px; }
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    details[open] { border-color: var(--border-teal); }
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: var(--accent-2); }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .rel-card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .grid2, .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Related exam tools">
+        <a href="exam-photo.html" class="pill-link">📸 Photo & Sign Resizer</a>
+        <a href="photo-date-name.html" class="pill-link">🪪 Name & Date Adder</a>
+        <a href="passport-photo.html" class="pill-link">🖼️ Passport Sheet</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TOOL WORKSPACE -->
+    <div class="layout">
+      <section class="card">
+        <div class="tool-badge">🔗 Exam Form Combiner</div>
+        <h1>🔗 Photo &amp; Signature Joiner</h1>
+        <p class="sub">Kai exam forms mein photo aur signature ek hi image mein maangte hain. Dono upload karein, layout chunein, aur exact KB limit ke andar JPG download karein.</p>
+
+        <!-- Quick Exam Layout Presets -->
+        <div class="preset-bar" aria-label="Quick presets">
+          <button type="button" class="preset-chip active" data-p="vert">📐 Vertical (200×300 · 50KB)</button>
+          <button type="button" class="preset-chip" data-p="horiz">↔️ Horizontal (350×230 · 50KB)</button>
+          <button type="button" class="preset-chip" data-p="compact">🪪 Compact Portal (200×260 · 30KB)</button>
+        </div>
+
+        <div class="grid2">
+          <label class="field">1. Upload Photo (JPG / PNG)
+            <input type="file" id="fp" accept="image/*">
+          </label>
+          <label class="field">2. Upload Signature (JPG / PNG)
+            <input type="file" id="fs" accept="image/*">
+          </label>
+        </div>
+
+        <div class="sec-label">Dimensions &amp; Layout Settings</div>
+        <div class="grid2">
+          <label class="field">Photo Width (px)
+            <input type="number" id="pw" inputmode="numeric" value="200" min="10" max="3000">
+          </label>
+          <label class="field">Photo Height (px)
+            <input type="number" id="ph" inputmode="numeric" value="230" min="10" max="3000">
+          </label>
+          <label class="field">Signature Width (px)
+            <input type="number" id="sw" inputmode="numeric" value="200" min="10" max="3000">
+          </label>
+          <label class="field">Signature Height (px)
+            <input type="number" id="sh" inputmode="numeric" value="60" min="10" max="3000">
+          </label>
+        </div>
+
+        <div class="grid2">
+          <label class="field">Layout Direction
+            <select id="lay">
+              <option value="v">Vertical (Upar photo, neeche signature)</option>
+              <option value="h">Horizontal (Photo baayein, signature daayein)</option>
+            </select>
+          </label>
+          <label class="field">Image Fit Mode
+            <select id="fit">
+              <option value="contain">Poori image dikhao (White background)</option>
+              <option value="cover">Crop to fill</option>
+            </select>
+          </label>
+          <label class="field">Gap Between Photo &amp; Sign (px)
+            <input type="number" id="gap" inputmode="numeric" value="10" min="0" max="200">
+          </label>
+          <label class="field">Max File Size (KB)
+            <input type="number" id="maxkb" inputmode="numeric" value="50" min="5" max="2000">
+          </label>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn primary" id="go" type="button">3. Join &amp; Compress JPG</button>
+        </div>
+      </section>
+
+      <!-- Live Preview & Download Card -->
+      <section class="card preview-area">
+        <div class="badge-info" id="topStatus">Upload Photo &amp; Signature to preview live</div>
+        <div class="stage">
+          <canvas id="cv" width="200" height="300"></canvas>
+        </div>
+
+        <div class="result-box" id="result" style="display:none">
+          <div id="rinfo"></div>
+          <div style="margin-top:12px">
+            <button class="btn primary" id="dl" type="button" style="width:100%">Download Merged JPG ↓</button>
+          </div>
+        </div>
+
+        <p class="sub" style="margin:0;font-size:0.82rem">🔒 100% Browser-Local · Aapki photo aur signature kahin upload nahi hoti.</p>
+      </section>
+    </div>
+
+    <!-- SEO GUIDE, LAYOUT TABLE & FAQ -->
+    <div class="seo-wrap">
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Merge Photo &amp; Signature into One Image Online</h2>
+          <p>Combine your passport photograph and scanned signature into a single portal-ready file in seconds.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Select Photo &amp; Signature</h3>
+            <p>Upload your passport photo in Box 1 and your clear black/blue ink signature on white paper in Box 2.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Choose Vertical or Horizontal</h3>
+            <p>Pick Vertical (signature below photo) or Horizontal (signature beside photo) and enter your form's pixel &amp; KB limit.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Join &amp; Download JPG</h3>
+            <p>Click Join &amp; Compress to automatically fit both images cleanly on a white canvas strictly below your target KB size.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Common Combined Photo + Signature Size Formats</h2>
+          <p>Reference dimensions used by Indian recruitment boards and state portals (always verify your exam notice).</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Format Style</th>
+                <th>Photo + Sign Layout</th>
+                <th>Typical Total Size</th>
+                <th>Max KB Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standard Vertical Form</strong></td>
+                <td>Photo on Top, Signature Below</td>
+                <td class="mono">200 × 300 px</td>
+                <td class="mono">20 KB – 50 KB</td>
+              </tr>
+              <tr>
+                <td><strong>Compact State / MP Online</strong></td>
+                <td>Photo on Top, Signature Below</td>
+                <td class="mono">200 × 260 px</td>
+                <td class="mono">20 KB – 40 KB</td>
+              </tr>
+              <tr>
+                <td><strong>Horizontal Side-by-Side</strong></td>
+                <td>Photo Left, Signature Right</td>
+                <td class="mono">350 × 230 px</td>
+                <td class="mono">30 KB – 50 KB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Helpful answers for students filling online application forms.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How do I join a photo and signature in one image under 50 KB?</summary>
+            <p>Upload both files above, set <strong>Max File Size (KB)</strong> to <strong>50</strong>, and click <strong>Join &amp; Compress JPG</strong>. The tool automatically finds the clearest JPEG compression level under 50 KB.</p>
+          </details>
+          <details>
+            <summary>Should I select "Contain" or "Crop to fill" for my signature?</summary>
+            <p>Keep <strong>Poori image dikhao (White background)</strong> selected so that no part of your signature or head gets cut off at the edges.</p>
+          </details>
+          <details>
+            <summary>What if my exam requires separate photo and signature files?</summary>
+            <p>If your portal asks for two separate JPG files instead of one merged image, use our <a href="exam-photo.html" style="color:#5eead4;text-decoration:underline">Exam Photo &amp; Signature Resizer</a> tool.</p>
+          </details>
+          <details>
+            <summary>Is this Photo &amp; Signature Joiner safe for government exam documents?</summary>
+            <p>Yes. All image processing happens locally inside your web browser using HTML5 Canvas. No image is ever transmitted to any server.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Exam Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More Exam Form Tools</h2>
+          <p>Prepare every document required for your application.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="exam-photo.html">
+            <div class="rel-icon">📸</div>
+            <div>
+              <strong>Exam Photo &amp; Sign Resizer</strong>
+              <small>Separate 20KB–50KB photo &amp; signature</small>
+            </div>
+          </a>
+          <a class="rel-card" href="photo-date-name.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Photo Name &amp; Date Adder</strong>
+              <small>Print Candidate Name &amp; DOP strip</small>
+            </div>
+          </a>
+          <a class="rel-card" href="pdf-tools.html">
+            <div class="rel-icon">📄</div>
+            <div>
+              <strong>All-in-One PDF Studio</strong>
+              <small>Compress &amp; merge certificates in PDF</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Exam &amp; Study Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy Policy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    function $(s){return document.querySelector(s)}
+    $('#year').textContent = new Date().getFullYear();
+
+    var imgP = null;
+    var imgS = null;
+    var outBlob = null;
+
+    // Quick Layout Presets
+    var layoutPresets = {
+      vert:    { pw: 200, ph: 230, sw: 200, sh: 60, gap: 10, maxkb: 50, lay: 'v' },
+      horiz:   { pw: 200, ph: 230, sw: 140, sh: 230, gap: 10, maxkb: 50, lay: 'h' },
+      compact: { pw: 200, ph: 200, sw: 200, sh: 50, gap: 10, maxkb: 30, lay: 'v' }
+    };
+
+    document.querySelectorAll('.preset-chip').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('.preset-chip').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var p = layoutPresets[btn.dataset.p];
+        if (p) {
+          $('#pw').value = p.pw;
+          $('#ph').value = p.ph;
+          $('#sw').value = p.sw;
+          $('#sh').value = p.sh;
+          $('#gap').value = p.gap;
+          $('#maxkb').value = p.maxkb;
+          $('#lay').value = p.lay;
+          draw();
+        }
+      });
+    });
+
+    function readImg(inputId, setter){
+      var f = $(inputId).files[0];
+      if(!f){ setter(null); return; }
+      var rd = new FileReader();
+      rd.onload = function(){
+        var im = new Image();
+        im.onload = function(){
+          setter(im);
+          draw();
+          if (imgP && imgS) {
+            $('#topStatus').textContent = '✅ Both images loaded! Click "Join & Compress JPG" to finalize.';
+          } else if (imgP) {
+            $('#topStatus').textContent = '📸 Photo loaded — now upload Signature';
+          } else if (imgS) {
+            $('#topStatus').textContent = '✍️ Signature loaded — now upload Photo';
+          }
+        };
+        im.onerror = function(){ alert('Ye image khul nahi paayi. JPG ya PNG try karein.'); };
+        im.src = String(rd.result);
+      };
+      rd.readAsDataURL(f);
+    }
+
+    function n(id){ var v = parseInt($(id).value, 10); return isFinite(v) ? v : 0; }
+    function ok(v){ return v >= 10 && v <= 3000; }
+
+    function place(ctx, im, x, y, w, h, mode){
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x, y, w, h);
+      if(!im){
+        ctx.strokeStyle = '#94a3b8';
+        ctx.setLineDash([4, 4]);
+        ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+        ctx.setLineDash([]);
+        return;
+      }
+      var iw = im.naturalWidth;
+      var ih = im.naturalHeight;
+      var s = mode === 'contain' ? Math.min(w / iw, h / ih) : Math.max(w / iw, h / ih);
+      var dw = iw * s;
+      var dh = ih * s;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+      ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      ctx.restore();
+    }
+
+    function draw(){
+      var pw = n('#pw'), ph = n('#ph'), sw = n('#sw'), sh = n('#sh'), gap = Math.max(0, n('#gap'));
+      if(!(ok(pw) && ok(ph) && ok(sw) && ok(sh))){ return false; }
+      var vert = $('#lay').value === 'v';
+      var W = vert ? Math.max(pw, sw) : pw + gap + sw;
+      var H = vert ? ph + gap + sh : Math.max(ph, sh);
+      var cv = $('#cv');
+      cv.width = W;
+      cv.height = H;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+      var mode = $('#fit').value;
+      if(vert){
+        place(ctx, imgP, Math.round((W - pw) / 2), 0, pw, ph, mode);
+        place(ctx, imgS, Math.round((W - sw) / 2), ph + gap, sw, sh, mode);
+      } else {
+        place(ctx, imgP, 0, Math.round((H - ph) / 2), pw, ph, mode);
+        place(ctx, imgS, pw + gap, Math.round((H - sh) / 2), sw, sh, mode);
+      }
+      return true;
+    }
+
+    function blobAt(cv, q){ return new Promise(function(res){ cv.toBlob(res, 'image/jpeg', q); }); }
+
+    async function run(){
+      if(!imgP){ $('#topStatus').textContent = '⚠️ Pehle Photo upload karein.'; return; }
+      if(!imgS){ $('#topStatus').textContent = '⚠️ Ab Signature bhi upload karein.'; return; }
+      if(!draw()){ $('#topStatus').textContent = '⚠️ Width aur height 10 se 3000 px ke beech daalein.'; return; }
+
+      var cv = $('#cv');
+      var maxKB = parseFloat($('#maxkb').value);
+      var btn = $('#go');
+      btn.disabled = true;
+      btn.textContent = 'Joining & Compressing...';
+
+      var blob;
+      var bad = false;
+      if(isFinite(maxKB) && maxKB > 0){
+        var limit = maxKB * 1024;
+        var best = await blobAt(cv, 1);
+        if(best.size > limit){
+          best = null;
+          var lo = 0.03;
+          var hi = 1;
+          for(var i = 0; i < 9; i++){
+            var mid = (lo + hi) / 2;
+            var b = await blobAt(cv, mid);
+            if(b.size <= limit){ best = b; lo = mid; } else { hi = mid; }
+          }
+          if(!best){
+            var low = await blobAt(cv, 0.03);
+            if(low.size <= limit){ best = low; }
+          }
+        }
+        if(best){ blob = best; } else { blob = await blobAt(cv, 0.03); bad = true; }
+      } else {
+        blob = await blobAt(cv, 0.92);
+      }
+
+      outBlob = blob;
+      var finalKb = (blob.size / 1024).toFixed(1);
+      $('#topStatus').textContent = `✅ Ready! ${cv.width} × ${cv.height} px · ${finalKb} KB`;
+
+      var info = $('#rinfo');
+      info.textContent = '';
+      var a = document.createElement('div');
+      a.textContent = 'Dimensions: ' + cv.width + ' × ' + cv.height + ' px';
+      var b2 = document.createElement('div');
+      b2.textContent = 'Final File Size: ' + finalKb + ' KB';
+      var c = document.createElement('div');
+      if(bad){
+        c.className = 'bad';
+        c.textContent = '⚠️ Itni chhoti KB limit mein nahi aa payi. Dimensions thoda kam karein ya Max KB badhayein.';
+      } else {
+        c.className = 'ok';
+        c.textContent = '✓ Sahi KB limit ke andar hai — Download ke liye ready!';
+      }
+      info.appendChild(a);
+      info.appendChild(b2);
+      info.appendChild(c);
+
+      $('#result').style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = '3. Join & Compress JPG';
+    }
+
+    function download(){
+      if(!outBlob){ return; }
+      var url = URL.createObjectURL(outBlob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'aaryvon-photo-signature.jpg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    }
+
+    $('#fp').addEventListener('change', function(){ readImg('#fp', function(im){ imgP = im; }); });
+    $('#fs').addEventListener('change', function(){ readImg('#fs', function(im){ imgS = im; }); });
+    ['#pw','#ph','#sw','#sh','#gap'].forEach(function(id){ $(id).addEventListener('input', draw); });
+    $('#lay').addEventListener('change', draw);
+    $('#fit').addEventListener('change', draw);
+    $('#go').addEventListener('click', run);
+    $('#dl').addEventListener('click', download);
+    draw();
+  })();
+  </script>
+</body>
+</html>
