@@ -36,11 +36,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- PDF & ZIP Libraries -->
-  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- PDF & ZIP Libraries (Deferred for faster page load) -->
+  <script defer src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
   <style>
     :root {
@@ -87,7 +87,7 @@
       z-index: 50;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.8);
+      background: rgba(6, 9, 19, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
@@ -319,6 +319,104 @@
       box-shadow: 0 0 22px rgba(99, 102, 241, 0.25);
     }
 
+    /* Trending Tools Row */
+    .trending {
+      margin: 0 0 46px;
+    }
+
+    .trend-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .trend-head h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .trend-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .trend-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      padding: 15px 16px;
+      text-align: left;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 16px;
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      background: linear-gradient(165deg, rgba(38, 34, 30, 0.55), rgba(14, 18, 32, 0.9));
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s, box-shadow 0.22s;
+    }
+
+    .trend-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 191, 36, 0.6);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.75), 0 0 28px -6px rgba(251, 146, 60, 0.35);
+    }
+
+    .trend-rank {
+      position: absolute;
+      top: -9px;
+      left: 14px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #1a1204;
+      background: linear-gradient(135deg, #fbbf24, #fb923c);
+    }
+
+    .trend-card .icon-box {
+      flex-shrink: 0;
+      background: rgba(251, 146, 60, 0.14);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .trend-card strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .trend-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .trend-card .go {
+      margin-left: auto;
+      color: #fbbf24;
+      font-size: 1.05rem;
+      transition: transform 0.2s;
+    }
+
+    .trend-card:hover .go { transform: translateX(3px); }
+
     /* Active Workspace Panel */
     .panel {
       display: none;
@@ -443,7 +541,7 @@
       gap: 16px;
       flex-wrap: wrap;
       padding: 18px 24px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
       border-radius: 20px;
       background: linear-gradient(135deg, rgba(30, 41, 72, 0.72) 0%, rgba(13, 20, 38, 0.9) 100%);
       border: 1px solid rgba(129, 140, 248, 0.28);
@@ -517,11 +615,57 @@
       letter-spacing: 0.04em;
     }
 
+    /* STUDY & EXAM HUB — DISTINCT PREMIUM TEAL-EMERALD THEME */
+    .cat-banner.study {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.28) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(6, 78, 59, 0.35) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.48);
+      box-shadow: 0 18px 40px -15px rgba(20, 184, 166, 0.28), inset 0 1px 0 rgba(94, 234, 212, 0.22);
+    }
+
+    .cat-banner.study::before {
+      width: 6px;
+      background: linear-gradient(180deg, #2dd4bf, #10b981, #f59e0b);
+    }
+
+    .cat-banner.study .cat-emblem {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.26), rgba(16, 185, 129, 0.18));
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.25);
+    }
+
+    .cat-banner.study .cat-pill-count {
+      background: rgba(13, 148, 136, 0.22);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+    }
+
+    #study-hub .tool {
+      background: linear-gradient(165deg, rgba(15, 38, 46, 0.72), rgba(10, 16, 28, 0.9));
+      border-color: rgba(45, 212, 191, 0.16);
+    }
+
+    #study-hub .tool:hover {
+      background: linear-gradient(165deg, rgba(20, 52, 62, 0.88), rgba(12, 22, 38, 0.95));
+      border-color: rgba(45, 212, 191, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.78), 0 0 26px -8px rgba(45, 212, 191, 0.28);
+    }
+
+    #study-hub .icon-box {
+      background: rgba(45, 212, 191, 0.13);
+      border-color: rgba(45, 212, 191, 0.28);
+    }
+
+    #study-hub .tool:hover .btn {
+      background: rgba(20, 184, 166, 0.24);
+      border-color: rgba(45, 212, 191, 0.5);
+      color: #ccfbf1;
+    }
+
     /* Premium Bento Tool Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      gap: 20px 16px;
     }
 
     .tool {
@@ -533,14 +677,48 @@
       min-height: 196px;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s, box-shadow 0.22s, background 0.22s;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .tool::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transform: scaleX(0.35);
+      transition: opacity 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tool.popular::after {
+      content: "🔥 Popular";
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #1a1204;
+      background: linear-gradient(135deg, #fbbf24, #fb923c);
+      box-shadow: 0 6px 16px -4px rgba(251, 146, 60, 0.55);
     }
 
     .tool:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       border-color: var(--border-bright);
       background: var(--surface-hover);
-      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.75), 0 0 24px -8px var(--glow);
+      box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.8), 0 0 34px -4px rgba(99, 102, 241, 0.42), 0 0 0 1px rgba(129, 140, 248, 0.18);
+    }
+
+    .tool:hover::before {
+      opacity: 1;
+      transform: scaleX(1);
     }
 
     .tool-top {
@@ -559,6 +737,12 @@
       display: grid;
       place-items: center;
       font-size: 1.35rem;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+    }
+
+    .tool:hover .icon-box {
+      transform: scale(1.1) rotate(-4deg);
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.45);
     }
 
     .cat-tag {
@@ -633,6 +817,42 @@
       margin-bottom: 48px;
     }
 
+    /* Floating Back to Top Button */
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s, transform 0.22s, border-color 0.2s;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .to-top:hover {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -656,20 +876,31 @@
 
     @media (max-width: 1024px) {
       .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .trend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 700px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
       .tool { padding: 16px; min-height: 185px; }
       .hero { padding: 44px 0 24px; }
       .search-box { flex-wrap: wrap; padding: 8px; }
       .search-box .btn { width: 100%; }
       .panel { padding: 20px; }
       .cat-banner { padding: 15px 18px; }
+      .trend-grid { gap: 16px 12px; }
+      .trend-card { padding: 14px 12px; gap: 10px; }
+      .trend-card .go { display: none; }
     }
 
     @media (max-width: 400px) {
       .grid { grid-template-columns: 1fr; }
+      .trend-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tool, .tool::before, .tool .icon-box, .trend-card, .trend-card .go, .to-top { transition: none; }
+      .tool:hover, .trend-card:hover { transform: none; }
+      .tool:hover .icon-box { transform: none; }
     }
   </style>
 </head>
@@ -707,7 +938,7 @@
       </div>
 
       <div class="stats">
-        <span>⚡ <strong id="toolCount">45</strong> <span data-en="Smart Tools" data-hi="स्मार्ट टूल्स">Smart Tools</span></span>
+        <span>⚡ <strong id="toolCount">55</strong> <span data-en="Smart Tools" data-hi="स्मार्ट टूल्स">Smart Tools</span></span>
         <span>🔒 <strong data-en="Browser-Local" data-hi="ब्राउज़र में प्रोसेस">Browser-Local</strong> <span data-en="PDF & Image" data-hi="PDF और इमेज">PDF & Image</span></span>
         <span>✨ <strong data-en="100% Free" data-hi="पूरी तरह मुफ़्त">100% Free</strong> <span data-en="No Login Required" data-hi="बिना लॉगिन">No Login Required</span></span>
       </div>
@@ -721,6 +952,40 @@
         <button class="chip" data-cat="ai">✨ AI & Creator</button>
         <button class="chip" data-cat="image">🖼️ Image Lab</button>
         <button class="chip" data-cat="utility">⚡ Text & Daily</button>
+      </div>
+    </section>
+
+    <!-- TRENDING TOOLS ROW -->
+    <section class="trending" id="trending">
+      <div class="trend-head">
+        <h2 data-en="🔥 Trending Tools" data-hi="🔥 ट्रेंडिंग टूल्स">🔥 Trending Tools</h2>
+        <p data-en="Most used by students & professionals" data-hi="सबसे ज़्यादा इस्तेमाल होने वाले टूल्स">Most used by students & professionals</p>
+      </div>
+      <div class="trend-grid">
+        <a class="trend-card" href="exam-photo.html">
+          <span class="trend-rank">#1</span>
+          <div class="icon-box">📸</div>
+          <div><strong>Exam Photo Resizer</strong><small>SSC, UPSC, BPSC forms</small></div>
+          <span class="go">→</span>
+        </a>
+        <a class="trend-card" href="gst-calculator.html">
+          <span class="trend-rank">#2</span>
+          <div class="icon-box">🧾</div>
+          <div><strong>GST Calculator</strong><small>CGST / SGST split</small></div>
+          <span class="go">→</span>
+        </a>
+        <button class="trend-card" type="button" data-tool="pdfmerge">
+          <span class="trend-rank">#3</span>
+          <div class="icon-box">📑</div>
+          <div><strong>PDF Merge</strong><small>Combine PDFs instantly</small></div>
+          <span class="go">→</span>
+        </button>
+        <button class="trend-card" type="button" data-tool="aichat">
+          <span class="trend-rank">#4</span>
+          <div class="icon-box">🤖</div>
+          <div><strong>AI Chatbot</strong><small>Hindi, Hinglish, English</small></div>
+          <span class="go">→</span>
+        </button>
       </div>
     </section>
 
@@ -754,23 +1019,23 @@
             <p data-en="Photo/signature resizers, OCR scanner, typing test, resume & exam form essentials." data-hi="सरकारी फॉर्म फोटो रिसाइज़र, OCR, टाइपिंग टेस्ट, रिज्यूमे और पढ़ाई के ज़रूरी टूल्स।">Photo/signature resizers, OCR scanner, typing test, resume & exam form essentials.</p>
           </div>
         </div>
-        <span class="cat-pill-count">13 TOOLS</span>
+        <span class="cat-pill-count">14 TOOLS</span>
       </div>
 
       <div class="grid">
-        <article class="tool" data-name="exam photo signature resizer kb ssc upsc bpsc railway date name" data-cat="study">
+        <article class="tool popular" data-name="exam photo signature resizer kb ssc upsc bpsc railway date name" data-cat="study">
           <div class="tool-top"><div class="icon-box">📸</div><span class="cat-tag study">Exam Form</span></div>
           <h3>Exam Photo & Sign Resizer</h3>
           <p>Resize & compress photo/signature to exact KB with Name & Date for SSC, UPSC & BPSC.</p>
           <a class="btn" href="exam-photo.html"><span>Open Studio</span><span>↗</span></a>
         </article>
-                <article class="tool" data-name="photo signature joiner merge combine ssc upsc bpsc exam form" data-cat="study">
+
+        <article class="tool" data-name="photo signature joiner merge combine ssc upsc bpsc exam form" data-cat="study">
           <div class="tool-top"><div class="icon-box">🔗</div><span class="cat-tag study">Exam Form</span></div>
           <h3>Photo & Signature Joiner</h3>
           <p>Merge your passport photo and signature into a single vertical or horizontal image for exam forms.</p>
           <a class="btn" href="photo-signature-joiner.html"><span>Open Studio</span><span>↗</span></a>
         </article>
-
 
         <article class="tool" data-name="photo name date adder dop ssc upsc bpsc passport form" data-cat="study">
           <div class="tool-top"><div class="icon-box">🪪</div><span class="cat-tag study">Exam Form</span></div>
@@ -814,7 +1079,7 @@
           <a class="btn" href="pdf-ai.html"><span>Open Studio</span><span>↗</span></a>
         </article>
 
-        <article class="tool" data-name="resume builder cv maker pdf template" data-cat="study">
+        <article class="tool popular" data-name="resume builder cv maker pdf template" data-cat="study">
           <div class="tool-top"><div class="icon-box">📝</div><span class="cat-tag study">Career</span></div>
           <h3>Resume Builder Pro</h3>
           <p>Build a formatted job resume with templates and export as PDF.</p>
@@ -870,11 +1135,11 @@
             <p data-en="GST, SIP investment, EMI calculators, salary slips, invoices & UPI payment QR tools." data-hi="GST, SIP निवेश, EMI कैलकुलेटर, सैलरी स्लिप, इनवॉइस और UPI QR टूल्स।">GST, SIP investment, EMI calculators, salary slips, invoices & UPI payment QR tools.</p>
           </div>
         </div>
-        <span class="cat-pill-count">9 TOOLS</span>
+        <span class="cat-pill-count">10 TOOLS</span>
       </div>
 
       <div class="grid">
-        <article class="tool" data-name="gst calculator tax cgst sgst igst" data-cat="finance">
+        <article class="tool popular" data-name="gst calculator tax cgst sgst igst" data-cat="finance">
           <div class="tool-top"><div class="icon-box">🧾</div><span class="cat-tag finance">Tax</span></div>
           <h3>GST Calculator</h3>
           <p>Calculate GST inclusive and exclusive amounts with CGST/SGST split.</p>
@@ -894,13 +1159,13 @@
           <p>Calculate monthly loan EMIs and total payable interest accurately.</p>
           <button class="btn" data-tool="emi"><span>Launch Tool</span><span>→</span></button>
         </article>
-                <article class="tool" data-name="visiting card maker business card design pdf png" data-cat="finance">
+
+        <article class="tool" data-name="visiting card maker business card design pdf png" data-cat="finance">
           <div class="tool-top"><div class="icon-box">🪪</div><span class="cat-tag finance">Business</span></div>
           <h3>Visiting Card Maker</h3>
           <p>Design professional business and visiting cards ready for print and digital sharing.</p>
           <a class="btn" href="visiting-card.html"><span>Open Studio</span><span>↗</span></a>
         </article>
-
 
         <article class="tool" data-name="salary slip generator payslip pdf" data-cat="finance">
           <div class="tool-top"><div class="icon-box">💵</div><span class="cat-tag finance">Payroll</span></div>
@@ -923,7 +1188,7 @@
           <a class="btn" href="receipt.html"><span>Open Studio</span><span>↗</span></a>
         </article>
 
-        <article class="tool" data-name="upi qr code generator payment gpay phonepe paytm amount" data-cat="finance">
+        <article class="tool popular" data-name="upi qr code generator payment gpay phonepe paytm amount" data-cat="finance">
           <div class="tool-top"><div class="icon-box">📲</div><span class="cat-tag finance">Payment</span></div>
           <h3>UPI QR Code Generator</h3>
           <p>Generate instant UPI payment QR codes with custom amount and note.</p>
@@ -969,7 +1234,7 @@
           <a class="btn" href="pdf-tools.html"><span>Open Studio</span><span>↗</span></a>
         </article>
 
-        <article class="tool" data-name="pdf merge combine join files" data-cat="pdf">
+        <article class="tool popular" data-name="pdf merge combine join files" data-cat="pdf">
           <div class="tool-top"><div class="icon-box">📑</div><span class="cat-tag pdf">PDF</span></div>
           <h3>PDF Merge</h3>
           <p>Combine multiple PDF documents into one single file locally.</p>
@@ -1022,7 +1287,7 @@
       </div>
 
       <div class="grid">
-        <article class="tool" data-name="aaryvon ai chatbot assistant hindi english" data-cat="ai">
+        <article class="tool popular" data-name="aaryvon ai chatbot assistant hindi english" data-cat="ai">
           <div class="tool-top"><div class="icon-box">🤖</div><span class="cat-tag ai">AI Chat</span></div>
           <h3>AARYVON AI Chatbot</h3>
           <p>Chat with AI in Hindi, Hinglish, or English for instant answers.</p>
@@ -1131,7 +1396,7 @@
             <p data-en="Word counters, voice typing, QR codes, passwords, wedding cards, age & health tools." data-hi="वर्ड काउंटर, वॉइस टाइपिंग, QR कोड, पासवर्ड, वेडिंग कार्ड, उम्र और BMI कैलकुलेटर।">Word counters, voice typing, QR codes, passwords, wedding cards, age & health tools.</p>
           </div>
         </div>
-        <span class="cat-pill-count">13 TOOLS</span>
+        <span class="cat-pill-count">14 TOOLS</span>
       </div>
 
       <div class="grid">
@@ -1236,6 +1501,8 @@
     </section>
   </main>
 
+  <button class="to-top" id="toTop" aria-label="Back to top" title="Back to Top">↑</button>
+
   <footer>
     <div class="wrap">
       <div class="foot">
@@ -1246,7 +1513,7 @@
           <a href="contact.html" style="color:var(--text);text-decoration:none;font-weight:600">Contact</a>
         </nav>
       </div>
-      <p class="note">PDF and image tools run 100% locally in your browser—your files never leave your device. Calculators provide general estimates only.</p>
+      <p class="note">PDF and image tools run locally in your browser—your files never leave your device. Calculators provide general estimates only.</p>
     </div>
   </footer>
 
@@ -1263,6 +1530,13 @@
       const pill = sec.querySelector('.cat-pill-count');
       if (pill) pill.textContent = `${count} TOOLS`;
     });
+
+    // Floating Back to Top button
+    const toTop = $('#toTop');
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    toTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
     let cat = 'all', hindi = false;
 
@@ -1292,10 +1566,10 @@
           }
         });
 
-        // Hide entire category box if zero tools match inside it
         sec.classList.toggle('hide', visibleInSection === 0);
       });
 
+      $('#trending').classList.toggle('hide', q !== '' || cat !== 'all');
       $('#emptyState').classList.toggle('hide', totalVisible > 0);
     }
 
@@ -1512,7 +1786,7 @@
       if (t === 'compress' || t === 'resize') {
         show(
           t === 'compress' ? 'Image Compressor' : 'Image Resizer',
-          '100% browser-local processing. Your photos never upload to any server.',
+          'Browser-local processing. Your photos never upload to any server.',
           `<label class="field">Choose Image<input id="file" type="file" accept="image/*"></label>` +
           (t === 'resize' ? inp('Width (px)', 'w', 'number', '1080') + inp('Height (px)', 'h', 'number', '1080') : inp('JPEG Quality (10–100)', 'q', 'number', '75')) +
           `<div class="actions"><button class="btn primary" id="go">Process Image</button></div>` + outBox(false),
