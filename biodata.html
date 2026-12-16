@@ -1,427 +1,1278 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Biodata Maker - AARYVON</title>
-<meta name="description" content="Free job biodata and marriage biodata maker. Pick a design and download PDF. Works in Hindi and English.">
-<meta name="theme-color" content="#0b1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
-.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
-.logo span{color:var(--mint)}
-.back{color:var(--muted);font-size:.9rem}
-.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
-.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
-.intro p{margin:0 0 14px;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
-.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
-.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
-.btn.danger{color:#ff9aa8}
-.btn:disabled{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.tab{flex:1}
-.tab.active{background:#2b3e67;border-color:#6e8bc8}
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.pane-preview{min-width:0}
-.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
-.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
-.field textarea{min-height:84px;resize:vertical}
-.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
-input[type=color]{height:44px;padding:3px;cursor:pointer}
-.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-h3.sec{margin:20px 0 2px;font-size:1.05rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:14px}
-.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:.82rem}
-#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free Marriage Biodata & Job Biodata Maker Online — Create traditional Hindu/Indian marriage biodata or classic job biodata in Hindi & English with photo and download A4 PDF.">
+  <meta name="keywords" content="marriage biodata maker, free biodata maker pdf, hindi vivah biodata format, job biodata maker online, shadi biodata generator with photo">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/biodata.html">
+  <title>Free Marriage &amp; Job Biodata Maker (Hindi &amp; English · A4 PDF) — AARYVON</title>
 
-.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.grid2 .field{margin:6px 0}
-.resume{width:794px;min-height:1123px;background:#fff;color:#1b1f2a;transform-origin:top left;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif;font-size:14.5px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:0}
-.b-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:40px 48px 16px}
-.b-headl{flex:1;min-width:0}
-.b-shlok{font-size:15px;color:var(--ac);font-weight:700;margin-bottom:6px}
-.r-name{margin:0;font-size:32px;line-height:1.15}
-.b-sub{margin-top:4px;font-size:14px;color:var(--ac);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.b-contact{margin-top:6px;font-size:13px;color:#4a5263}
-.b-photo{width:118px;height:148px;border:2px solid var(--ac);border-radius:6px;overflow:hidden;flex:none;background:#eef1f7}
-.b-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.b-body{padding:4px 48px 40px}
-.b-sec{margin-top:16px}
-.b-h{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);border-bottom:1.5px solid var(--ac);padding-bottom:3px}
-.b-row{display:grid;grid-template-columns:190px 1fr;gap:10px;padding:3px 0}
-.b-l{color:#5b6475;font-weight:600}
-.b-v{overflow-wrap:anywhere}
-.b-p{margin:0;white-space:pre-wrap}
-.b-ul{margin:2px 0 0;padding-left:18px}
-.b-ul li{margin:2px 0}
-.b-sign{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
-.b-sign strong{display:block;margin-top:30px}
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Free Marriage &amp; Job Biodata Maker (Hindi &amp; English PDF) — AARYVON">
+  <meta property="og:description" content="Design a traditional framed Marriage Biodata or clean Job Biodata in Hindi or English with photo upload and instant A4 PDF download.">
+  <meta property="og:url" content="https://aaryvon.github.io/biodata.html">
 
-.d-frame{padding:20px}
-.d-frame .b-frame{border:4px double var(--ac);min-height:1083px}
-.d-frame .b-head{text-align:center;flex-direction:column;align-items:center}
-.d-frame .b-photo{order:-1}
-.d-frame .r-name{font-family:Georgia,"Noto Serif Devanagari",serif}
-.d-frame .b-body{padding:4px 40px 36px}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-.d-band .b-head{background:var(--ac);color:#fff;padding:34px 48px 24px}
-.d-band .b-shlok,.d-band .b-sub,.d-band .b-contact{color:#fff;opacity:.95}
-.d-band .b-photo{border-color:#fff}
-.d-band .b-h{border-bottom:0;border-left:4px solid var(--ac);padding:0 0 0 10px;color:#1b1f2a}
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Marriage & Job Biodata Maker",
+        "url": "https://aaryvon.github.io/biodata.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Browser-based Marriage Biodata and Job Biodata maker supporting both English and Hindi (Devanagari) labels, traditional border frames, photo upload, and instant A4 PDF download."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I create a Marriage Biodata in Hindi or English and download it as PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select 'Marriage Biodata' as the Biodata Type, choose 'English labels' or 'Hindi labels (हिन्दी)', pick the Traditional Frame or Elegant Color Header design, upload your photo, fill in personal and family details, and click 'Download / Save as PDF'."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a Job Biodata and a Resume?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Job Biodata is a 1-page personal and educational summary (including father's name, date of birth, gender, languages, qualifications, and a signed declaration) commonly requested for government, teaching, and local office applications, whereas a Resume highlights corporate skills and work achievements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my personal or family information uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All text fields are saved locally inside your own browser's localStorage for convenience, and your uploaded photo stays strictly in your browser memory without ever touching an external server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-.d-plain .r-name{font-family:Georgia,"Noto Serif Devanagari",serif}
-.d-plain .b-head{border-bottom:2px solid var(--ac);margin:0 48px;padding:40px 0 14px}
-.d-plain .b-body{padding-top:0}
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
 
-@media(min-width:900px){
- .layout{grid-template-columns:420px minmax(0,1fr);align-items:start}
- .tabs{display:none}
- .pane-form,.pane-preview{display:block!important}
- .pane-preview{position:sticky;top:12px}
-}
-@media(max-width:899px){
- body.mode-form .pane-preview{display:none}
- body.mode-prev .pane-form{display:none}
- .pv-bar{display:none}
-}
-@page{size:A4;margin:8mm 0}
-@media print{
- html,body{background:#fff!important}
- .noprint{display:none!important}
- .wrap{width:auto;margin:0;padding:0}
- .layout{display:block}
- .pane-preview{display:block!important;position:static}
- #pv-outer{height:auto!important;overflow:visible!important;border:0;border-radius:0;background:#fff}
- #resume{transform:none!important;width:210mm;min-height:0}
- .d-frame .b-frame{min-height:0}
- .b-sec{break-inside:avoid}
-}
-</style></head>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.2), transparent 42%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1220px, 94%); margin: auto; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #818cf8; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn.small {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn.danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .btn.danger:hover {
+      border-color: #fb7185;
+      background: rgba(244, 63, 94, 0.16);
+    }
+
+    /* Intro */
+    .intro {
+      padding: 24px 0 14px;
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .intro h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Mobile Mode Switcher */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+      position: sticky;
+      top: 70px;
+      z-index: 30;
+      background: rgba(6, 9, 19, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 8px 0;
+    }
+
+    .tab { flex: 1; }
+    .tab.active {
+      background: #2b3e67;
+      border-color: #818cf8;
+    }
+
+    /* Main Builder Grid */
+    .layout {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 36px;
+    }
+
+    .pane-form {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .pane-preview { min-width: 0; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 9px 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      background: #060a16;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 10px 12px;
+      width: 100%;
+      min-width: 0;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus { border-color: var(--accent-2); }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    input[type="color"] {
+      height: 43px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .sw {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s;
+    }
+
+    .sw:hover { transform: scale(1.12); border-color: #fff; }
+
+    h3.sec {
+      margin: 20px 0 4px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #5eead4;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .pv-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 16px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    #pv-outer {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #dfe4ee;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ==========================================
+       A4 PRINTABLE BIODATA SHEET & TEMPLATES
+       ========================================== */
+    .resume {
+      width: 794px;
+      min-height: 1123px;
+      background: #fff;
+      color: #1b1f2a;
+      transform-origin: top left;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 0;
+    }
+
+    .b-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 40px 48px 16px;
+    }
+
+    .b-headl { flex: 1; min-width: 0; }
+    .b-shlok { font-size: 15px; color: var(--ac); font-weight: 700; margin-bottom: 6px; }
+    .r-name { margin: 0; font-size: 32px; line-height: 1.15; }
+    .b-sub {
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--ac);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .b-contact { margin-top: 6px; font-size: 13px; color: #4a5263; }
+
+    .b-photo {
+      width: 118px;
+      height: 148px;
+      border: 2px solid var(--ac);
+      border-radius: 6px;
+      overflow: hidden;
+      flex: none;
+      background: #eef1f7;
+    }
+    .b-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .b-body { padding: 4px 48px 40px; }
+    .b-sec { margin-top: 16px; }
+    .b-h {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ac);
+      border-bottom: 1.5px solid var(--ac);
+      padding-bottom: 3px;
+    }
+    .b-row { display: grid; grid-template-columns: 190px 1fr; gap: 10px; padding: 3px 0; }
+    .b-l { color: #5b6475; font-weight: 600; }
+    .b-v { overflow-wrap: anywhere; }
+    .b-p { margin: 0; white-space: pre-wrap; }
+    .b-ul { margin: 2px 0 0; padding-left: 18px; }
+    .b-ul li { margin: 2px 0; }
+    .b-sign { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+    .b-sign strong { display: block; margin-top: 30px; }
+
+    /* Design 1: Traditional Frame */
+    .d-frame { padding: 20px; }
+    .d-frame .b-frame { border: 4px double var(--ac); min-height: 1083px; }
+    .d-frame .b-head { text-align: center; flex-direction: column; align-items: center; }
+    .d-frame .b-photo { order: -1; }
+    .d-frame .r-name { font-family: Georgia, "Noto Serif Devanagari", serif; }
+    .d-frame .b-body { padding: 4px 40px 36px; }
+
+    /* Design 2: Elegant Color Band */
+    .d-band .b-head { background: var(--ac); color: #fff; padding: 34px 48px 24px; }
+    .d-band .b-shlok, .d-band .b-sub, .d-band .b-contact { color: #fff; opacity: 0.95; }
+    .d-band .b-photo { border-color: #fff; }
+    .d-band .b-h { border-bottom: 0; border-left: 4px solid var(--ac); padding: 0 0 0 10px; color: #1b1f2a; }
+
+    /* Design 3: Simple Classic */
+    .d-plain .r-name { font-family: Georgia, "Noto Serif Devanagari", serif; }
+    .d-plain .b-head { border-bottom: 2px solid var(--ac); margin: 0 48px; padding: 40px 0 14px; }
+    .d-plain .b-body { padding-top: 0; }
+
+    /* ==========================================
+       PREMIUM SEO GUIDE, COMPARISON & FAQ
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .seo-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 920px) {
+      .layout { grid-template-columns: 430px minmax(0, 1fr); align-items: start; }
+      .tabs { display: none; }
+      .pane-form, .pane-preview { display: block !important; }
+      .pane-preview { position: sticky; top: 88px; }
+    }
+
+    @media (max-width: 919px) {
+      body.mode-form .pane-preview { display: none; }
+      body.mode-prev .pane-form { display: none; }
+      .pv-bar { display: none; }
+      .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @page { size: A4; margin: 8mm 0; }
+    @media print {
+      html, body { background: #fff !important; }
+      .noprint { display: none !important; }
+      .wrap { width: auto; margin: 0; padding: 0; }
+      .layout { display: block; padding: 0; }
+      .pane-preview { display: block !important; position: static; }
+      #pv-outer { height: auto !important; overflow: visible !important; border: 0; border-radius: 0; background: #fff; box-shadow: none; }
+      #resume { transform: none !important; width: 210mm; min-height: 0; }
+      .d-frame .b-frame { min-height: 0; }
+      .b-sec { break-inside: avoid; }
+    }
+  </style>
+</head>
 <body class="mode-form">
-<header class="noprint"><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
-<main class="wrap">
- <div class="intro noprint"><h1>Biodata Maker</h1><p>Job biodata ya marriage biodata banayein, design chunein aur PDF download karein. Hindi aur English dono chalte hain.</p></div>
- <div class="tabs noprint">
-  <button class="btn tab active" id="tab-form" type="button">Edit</button>
-  <button class="btn tab" id="tab-prev" type="button">Preview</button>
-  <button class="btn primary" id="dl2" type="button">Download PDF</button>
- </div>
- <div class="layout">
-  <section class="pane-form noprint">
-   <div class="grid2">
-    <label class="field">Biodata type<select id="kind"><option value="marriage">Marriage Biodata</option><option value="job">Job Biodata</option></select></label>
-    <label class="field">Design<select id="design"></select></label>
-    <label class="field">Preview language<select id="lang"><option value="en">English labels</option><option value="hi">Hindi labels (हिन्दी)</option></select></label>
-    <label class="field">Colour<input type="color" id="clr" value="#9b1c3a"></label>
-   </div>
-   <label class="field" id="hdr-wrap">Top line (marriage)<select id="hdr"><option value="shri">॥ श्री गणेशाय नमः ॥</option><option value="om">॥ ॐ ॥</option><option value="none">None</option></select></label>
-   <div class="field">Photo (optional)
-    <input type="file" id="photo" accept="image/*">
-    <div class="row"><button class="btn small danger" id="rmphoto" type="button">Remove photo</button></div>
-   </div>
-   <div id="fields"></div>
-   <div class="row" style="margin-top:18px"><button class="btn small danger" id="reset" type="button">Clear this biodata</button></div>
-   <p class="note">Aapki jaankari sirf aapke browser mein rehti hai, kisi server par upload nahi hoti. Photo save nahi hoti, page dobara kholne par phir se lagani padegi. PDF share karte waqt sirf wahi jaankari daalein jo aap dena chahte hain.</p>
-  </section>
-  <section class="pane-preview">
-   <div class="pv-bar noprint"><button class="btn primary" id="dl" type="button">Download PDF</button><span class="hint">Print window mein "Save as PDF" chunein.</span></div>
-   <div id="pv-outer"><div id="resume" class="resume"></div></div>
-  </section>
- </div>
-</main>
-<script>
-(function(){
-var KEY='aaryvon_biodata_v1';
-var ORIG=document.title;
-var photoURL='';
-function today(){try{return new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}}
+  <header class="noprint">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
 
-var HEADERS={shri:'॥ श्री गणेशाय नमः ॥',om:'॥ ॐ ॥',none:''};
-var DESIGNS={marriage:[['frame','Traditional (frame)'],['band','Elegant (colour header)'],['plain','Simple']],job:[['plain','Classic'],['band','Modern']]};
+      <nav class="nav-links" aria-label="Related document and career tools">
+        <a href="resume.html" class="pill-link">📝 Resume Builder</a>
+        <a href="cover.html" class="pill-link">✉️ Cover Letter</a>
+        <a href="exam-photo.html" class="pill-link">🪪 Photo Resizer</a>
+      </nav>
 
-var FD={
- name:['Full name','पूरा नाम','input'],
- dob:['Date of birth','जन्म तिथि','input'],
- tob:['Time of birth','जन्म समय','input'],
- pob:['Place of birth','जन्म स्थान','input'],
- height:['Height','ऊँचाई','input'],
- complexion:['Complexion','रंग','input'],
- religion:['Religion / Caste','धर्म / जाति','input'],
- gotra:['Gotra','गोत्र','input'],
- manglik:['Manglik','मांगलिक','input'],
- diet:['Diet','आहार','input'],
- education:['Education','शिक्षा','input'],
- occupation:['Occupation','व्यवसाय','input'],
- employer:['Company / Business','कंपनी / व्यवसाय','input'],
- income:['Annual income','वार्षिक आय','input'],
- father:["Father's name",'पिता का नाम','input'],
- fatherocc:["Father's occupation",'पिता का व्यवसाय','input'],
- mother:["Mother's name",'माता का नाम','input'],
- motherocc:["Mother's occupation",'माता का व्यवसाय','input'],
- brothers:['Brothers','भाई','input'],
- sisters:['Sisters','बहन','input'],
- phone:['Phone','फ़ोन','input'],
- email:['Email','ईमेल','input'],
- address:['Address','पता','input'],
- about:['About me','मेरे बारे में','textarea'],
- gender:['Gender','लिंग','input'],
- marital:['Marital status','वैवाहिक स्थिति','input'],
- nationality:['Nationality','राष्ट्रीयता','input'],
- languages:['Languages known','भाषाएँ','input'],
- objective:['Career objective','करियर उद्देश्य','textarea'],
- edu:['Education (one per line)','शिक्षा (हर लाइन में एक)','textarea'],
- exp:['Experience (one per line)','अनुभव (हर लाइन में एक)','textarea'],
- skills:['Skills','कौशल','textarea'],
- place:['Place (for declaration)','स्थान','input']
-};
-var CFG={
- marriage:{
-  order:['name','dob','tob','pob','height','complexion','religion','gotra','manglik','diet','education','occupation','employer','income','father','fatherocc','mother','motherocc','brothers','sisters','phone','email','address','about'],
-  heads:{name:'Basic',dob:'Personal details',education:'Education and career',father:'Family details',phone:'Contact',about:'About'},
-  groups:[
-   {t:['Personal Details','व्यक्तिगत विवरण'],m:'rows',k:['dob','tob','pob','height','complexion','religion','gotra','manglik','diet']},
-   {t:['Education & Career','शिक्षा और व्यवसाय'],m:'rows',k:['education','occupation','employer','income']},
-   {t:['Family Details','पारिवारिक विवरण'],m:'rows',k:['father','fatherocc','mother','motherocc','brothers','sisters']},
-   {t:['Contact','संपर्क'],m:'rows',k:['phone','email','address']},
-   {t:['About Me','मेरे बारे में'],m:'text',k:['about']}
-  ],
-  sub:['Marriage Biodata','विवाह बायोडाटा']
- },
- job:{
-  order:['name','phone','email','address','father','dob','gender','marital','nationality','languages','objective','edu','exp','skills','place'],
-  heads:{name:'Basic',father:'Personal details',objective:'Career',place:'Declaration'},
-  groups:[
-   {t:['Personal Details','व्यक्तिगत विवरण'],m:'rows',k:['father','dob','gender','marital','nationality','languages']},
-   {t:['Career Objective','करियर उद्देश्य'],m:'text',k:['objective']},
-   {t:['Education','शिक्षा'],m:'list',k:['edu']},
-   {t:['Experience','अनुभव'],m:'list',k:['exp']},
-   {t:['Skills','कौशल'],m:'text',k:['skills']}
-  ],
-  sub:['Job Biodata','जॉब बायोडाटा']
- }
-};
-var DECL=['I hereby declare that the information given above is true and correct to the best of my knowledge.','मैं घोषणा करता/करती हूँ कि ऊपर दी गई जानकारी मेरी जानकारी के अनुसार सही है।'];
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
 
-var BLANKM={name:'',dob:'',tob:'',pob:'',height:'',complexion:'',religion:'',gotra:'',manglik:'',diet:'',education:'',occupation:'',employer:'',income:'',father:'',fatherocc:'',mother:'',motherocc:'',brothers:'',sisters:'',phone:'',email:'',address:'',about:''};
-var BLANKJ={name:'',phone:'',email:'',address:'',father:'',dob:'',gender:'',marital:'',nationality:'Indian',languages:'',objective:'',edu:'',exp:'',skills:'',place:''};
-var SAMPLEM={name:'Aarav Sharma',dob:'12 March 1998',tob:'10:30 AM',pob:'Pune',height:"5'10\"",complexion:'Fair',religion:'Hindu / Brahmin',gotra:'Kashyap',manglik:'No',diet:'Vegetarian',education:'B.Com',occupation:'Digital Marketing Executive',employer:'BrightPath Media',income:'6 Lakh',father:'Mr. Rajesh Sharma',fatherocc:'Business',mother:'Mrs. Sunita Sharma',motherocc:'Homemaker',brothers:'1 (unmarried)',sisters:'1 (married)',phone:'+91 98765 43210',email:'',address:'Pune, Maharashtra',about:'Simple, family-oriented and well settled.'};
-var SAMPLEJ={name:'Aarav Sharma',phone:'+91 98765 43210',email:'aarav.sharma@example.com',address:'Pune, Maharashtra',father:'Mr. Rajesh Sharma',dob:'12 March 1998',gender:'Male',marital:'Single',nationality:'Indian',languages:'Hindi, English, Marathi',objective:'To work in a growing company where I can use my skills and learn new things.',edu:'B.Com, Pune University, 2022\n12th, Maharashtra Board, 2019',exp:'Digital Marketing Executive, BrightPath Media, 2023 - Present',skills:'SEO, Social Media, Content Writing, MS Excel',place:'Pune'};
+  <main class="wrap">
+    <div class="intro noprint">
+      <div class="tool-badge">📜 Marriage &amp; Job Formats · Hindi &amp; English</div>
+      <h1>🪪 Free Biodata Maker (Marriage &amp; Job)</h1>
+      <p>Vivah biodata ya job biodata banayein, Hindi ya English labels chunein, photo lagayein aur 1-click mein A4 PDF download karein.</p>
+    </div>
 
-function clone(o){return JSON.parse(JSON.stringify(o))}
-function $(s){return document.querySelector(s)}
-function el(tag,cls,text){
- var e=document.createElement(tag);
- if(cls){e.className=cls}
- if(text!==undefined&&text!==''){e.textContent=text}
- return e;
-}
-function defaults(){
- return {kind:'marriage',lang:'en',color:'#9b1c3a',header:'shri',design:{marriage:'frame',job:'plain'},data:{marriage:clone(SAMPLEM),job:clone(SAMPLEJ)}};
-}
-function load(){
- try{
-  var t=localStorage.getItem(KEY);
-  if(t){
-   var o=JSON.parse(t);
-   if(o&&o.data&&o.data.marriage&&o.data.job&&o.design){return o}
-  }
- }catch(e){}
- return defaults();
-}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-var S=load();
+    <div class="tabs noprint">
+      <button class="btn tab active" id="tab-form" type="button">✏️ Edit Form</button>
+      <button class="btn tab" id="tab-prev" type="button">👁️ Live Preview</button>
+      <button class="btn primary" id="dl2" type="button">PDF ↓</button>
+    </div>
 
-function L(pair){return S.lang==='hi'?pair[1]:pair[0]}
+    <div class="layout">
+      <!-- Left: Biodata Form -->
+      <section class="pane-form noprint">
+        <div class="grid2">
+          <label class="field">
+            Biodata Type
+            <select id="kind">
+              <option value="marriage">Marriage Biodata (विवाह)</option>
+              <option value="job">Job Biodata (नौकरी)</option>
+            </select>
+          </label>
+          <label class="field">
+            Design Style
+            <select id="design"></select>
+          </label>
+          <label class="field">
+            Preview Labels
+            <select id="lang">
+              <option value="en">English Labels</option>
+              <option value="hi">Hindi Labels (हिन्दी)</option>
+            </select>
+          </label>
+          <label class="field">
+            Border / Theme Colour
+            <input type="color" id="clr" value="#9b1c3a">
+          </label>
+        </div>
 
-/* ---------- form ---------- */
-function buildFields(){
- var box=$('#fields');
- box.textContent='';
- var cfg=CFG[S.kind];
- var d=S.data[S.kind];
- cfg.order.forEach(function(k){
-  if(cfg.heads[k]){box.appendChild(el('h3','sec',cfg.heads[k]))}
-  var f=FD[k];
-  var lab=el('label','field',f[0]+' / '+f[1]);
-  var i=document.createElement(f[2]==='textarea'?'textarea':'input');
-  if(f[2]!=='textarea'){i.type='text'}
-  i.value=d[k];
-  i.addEventListener('input',function(){d[k]=i.value;update()});
-  lab.appendChild(i);
-  box.appendChild(lab);
- });
-}
-function fillDesigns(){
- var s=$('#design');
- s.textContent='';
- DESIGNS[S.kind].forEach(function(x){
-  var o=document.createElement('option');
-  o.value=x[0];
-  o.textContent=x[1];
-  s.appendChild(o);
- });
- s.value=S.design[S.kind];
-}
-function syncControls(){
- $('#kind').value=S.kind;
- $('#lang').value=S.lang;
- $('#clr').value=S.color;
- $('#hdr').value=S.header;
- $('#hdr-wrap').style.display=S.kind==='marriage'?'grid':'none';
- fillDesigns();
-}
+        <div class="row" id="presets" style="margin:2px 0 10px" aria-label="Theme color swatches"></div>
 
-/* ---------- preview ---------- */
-function bullets(text){
- var ul=el('ul','b-ul');
- text.split('\n').forEach(function(l){
-  l=l.replace(/^[\s\-•*]+/,'').trim();
-  if(l){ul.appendChild(el('li','',l))}
- });
- return ul;
-}
-function render(){
- var r=$('#resume');
- var kind=S.kind;
- var d=S.data[kind];
- var cfg=CFG[kind];
- var hi=S.lang==='hi';
- r.className='resume d-'+S.design[kind]+' k-'+kind;
- r.style.setProperty('--ac',S.color);
- r.textContent='';
- var frame=el('div','b-frame');
- r.appendChild(frame);
+        <label class="field" id="hdr-wrap">
+          Sacred Top Line (Marriage Biodata)
+          <select id="hdr">
+            <option value="shri">॥ श्री गणेशाय नमः ॥</option>
+            <option value="om">॥ ॐ ॥</option>
+            <option value="none">None (Blank)</option>
+          </select>
+        </label>
 
- var head=el('div','b-head');
- var hl=el('div','b-headl');
- if(kind==='marriage'&&S.header!=='none'){hl.appendChild(el('div','b-shlok',HEADERS[S.header]))}
- hl.appendChild(el('h1','r-name',d.name.trim()?d.name.trim():(hi?'आपका नाम':'Your Name')));
- hl.appendChild(el('div','b-sub',L(cfg.sub)));
- if(kind==='job'){
-  var c=[d.phone,d.email,d.address].filter(function(x){return x.trim()});
-  if(c.length){hl.appendChild(el('div','b-contact',c.join('   •   ')))}
- }
- head.appendChild(hl);
- if(photoURL){
-  var ph=el('div','b-photo');
-  var im=document.createElement('img');
-  im.src=photoURL;
-  im.alt='';
-  ph.appendChild(im);
-  head.appendChild(ph);
- }
- frame.appendChild(head);
+        <div class="field">
+          Profile Photo (Optional)
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="file" id="photo" accept="image/*" style="flex:1">
+            <button class="btn small danger" id="rmphoto" type="button">Remove</button>
+          </div>
+        </div>
 
- var body=el('div','b-body');
- frame.appendChild(body);
- cfg.groups.forEach(function(g){
-  var has=g.k.filter(function(k){return d[k].trim()!==''});
-  if(!has.length){return}
-  var sec=el('section','b-sec');
-  sec.appendChild(el('h2','b-h',L(g.t)));
-  if(g.m==='rows'){
-   has.forEach(function(k){
-    var row=el('div','b-row');
-    row.appendChild(el('span','b-l',L(FD[k])));
-    row.appendChild(el('span','b-v',d[k].trim()));
-    sec.appendChild(row);
-   });
-  }else if(g.m==='list'){
-   sec.appendChild(bullets(d[g.k[0]]));
-  }else{
-   sec.appendChild(el('p','b-p',d[g.k[0]].trim()));
-  }
-  body.appendChild(sec);
- });
- if(kind==='job'){
-  var dc=el('section','b-sec');
-  dc.appendChild(el('h2','b-h',hi?'घोषणा':'Declaration'));
-  dc.appendChild(el('p','b-p',L(DECL)));
-  var sg=el('div','b-sign');
-  var left=el('div','');
-  var pl=(hi?'स्थान: ':'Place: ')+d.place.trim();
-  left.appendChild(el('div','',d.place.trim()?pl:''));
-  left.appendChild(el('div','',(hi?'दिनांक: ':'Date: ')+today()));
-  var right=el('div','');
-  right.appendChild(el('strong','',d.name.trim()?d.name.trim():''));
-  sg.appendChild(left);
-  sg.appendChild(right);
-  dc.appendChild(sg);
-  body.appendChild(dc);
- }
-}
-function fit(){
- var out=$('#pv-outer');
- var r=$('#resume');
- var w=out.clientWidth;
- if(w<50){return}
- var sc=Math.min(1,w/794);
- r.style.transform='scale('+sc+')';
- out.style.height=Math.ceil(r.offsetHeight*sc)+'px';
-}
-function update(){
- save();
- render();
- fit();
-}
+        <div id="fields"></div>
 
-/* ---------- controls ---------- */
-function setMode(m){
- document.body.className='mode-'+m;
- $('#tab-form').classList.toggle('active',m==='form');
- $('#tab-prev').classList.toggle('active',m==='prev');
- if(m==='prev'){fit()}
-}
-function download(){
- var n=S.data[S.kind].name.trim();
- document.title=(n?n:'Biodata')+' - Biodata';
- window.print();
-}
-function setup(){
- $('#kind').addEventListener('change',function(){S.kind=$('#kind').value;syncControls();buildFields();update()});
- $('#design').addEventListener('change',function(){S.design[S.kind]=$('#design').value;update()});
- $('#lang').addEventListener('change',function(){S.lang=$('#lang').value;update()});
- $('#clr').addEventListener('input',function(){S.color=$('#clr').value;update()});
- $('#hdr').addEventListener('change',function(){S.header=$('#hdr').value;update()});
- $('#photo').addEventListener('change',function(){
-  var f=$('#photo').files[0];
-  if(!f){return}
-  var rd=new FileReader();
-  rd.onload=function(){photoURL=String(rd.result);update()};
-  rd.readAsDataURL(f);
- });
- $('#rmphoto').addEventListener('click',function(){photoURL='';$('#photo').value='';update()});
- $('#reset').addEventListener('click',function(){
-  if(confirm('Is biodata ki saari jaankari saaf karein?')){
-   S.data[S.kind]=clone(S.kind==='marriage'?BLANKM:BLANKJ);
-   buildFields();
-   update();
-  }
- });
- $('#tab-form').addEventListener('click',function(){setMode('form')});
- $('#tab-prev').addEventListener('click',function(){setMode('prev')});
- $('#dl').addEventListener('click',download);
- $('#dl2').addEventListener('click',download);
- window.addEventListener('resize',fit);
- window.addEventListener('afterprint',function(){document.title=ORIG});
-}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
+          <span style="font-size:0.78rem;color:var(--muted)">💾 Auto-saved in browser</span>
+          <button class="btn small danger" id="reset" type="button">Clear This Biodata</button>
+        </div>
 
-syncControls();
-buildFields();
-setup();
-update();
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
-})();
-</script>
-</body></html>
+        <p class="note">Aapki jaankari sirf aapke browser mein rehti hai, kisi server par upload nahi hoti. Photo security ke liye save nahi hoti—page dobara kholne par phir se lagani padegi.</p>
+      </section>
+
+      <!-- Right: Live A4 Preview -->
+      <section class="pane-preview">
+        <div class="pv-bar noprint">
+          <button class="btn primary" id="dl" type="button">Download / Save as PDF ↓</button>
+          <span class="hint">Print dialog mein <strong>"Save as PDF"</strong> chunein aur <strong>Headers &amp; Footers</strong> band rakhein.</span>
+        </div>
+        <div id="pv-outer"><div id="resume" class="resume"></div></div>
+      </section>
+    </div>
+
+    <!-- SEO GUIDE, FORMAT COMPARISON & FAQ -->
+    <div class="seo-wrap noprint">
+      <section class="seo-card">
+        <div class="section-head">
+          <h2>How to Make a Marriage or Job Biodata PDF in 3 Steps</h2>
+          <p>Clean, print-ready A4 biodata layouts in both Hindi and English—free with zero watermarks.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Choose Marriage or Job Format</h3>
+            <p>Select <strong>Marriage Biodata</strong> (with Traditional Frame &amp; Gotra/Family fields) or <strong>Job Biodata</strong> (with Declaration &amp; Signature).</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Switch English or Hindi Labels</h3>
+            <p>Toggle <strong>Preview Labels</strong> between English and हिन्दी anytime, pick a maroon or royal theme color, and upload your photo.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Download Crisp A4 PDF</h3>
+            <p>Click <strong>Download / Save as PDF</strong> to export a clean A4 sheet ready to share on WhatsApp or print.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="seo-card">
+        <div class="section-head">
+          <h2>Marriage Biodata vs. Job Biodata — Key Differences</h2>
+          <p>Pick the right format depending on whether you are sharing for matrimony or applying for a job.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Marriage Biodata (विवाह बायोडाटा)</th>
+                <th>Job Biodata (जॉब बायोडाटा)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Header &amp; Frame</strong></td>
+                <td>Optional <em>॥ श्री गणेशाय नमः ॥</em> &amp; double traditional border</td>
+                <td>Clean classic or modern color header</td>
+              </tr>
+              <tr>
+                <td><strong>Core Sections</strong></td>
+                <td>Birth details (DOB, Time, Place), Height, Gotra, Education, Income &amp; Family</td>
+                <td>Personal details, Career Objective, Education, Experience &amp; Skills</td>
+              </tr>
+              <tr>
+                <td><strong>Bottom Section</strong></td>
+                <td>Contact details &amp; About Me</td>
+                <td>Official Declaration with Place, Date &amp; Signature line</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="seo-card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Quick answers on Hindi biodata typing, photo privacy, and PDF saving.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Kya main poora marriage biodata Hindi mein bana sakta hoon?</summary>
+            <p>Haan! <strong>Preview Labels</strong> mein <strong>Hindi Labels (हिन्दी)</strong> chunein—saari headings jaise <em>व्यक्तिगत विवरण, जन्म तिथि, गोत्र, पारिवारिक विवरण</em> apne aap Hindi mein ho jayengi, aur aap apne phone/PC ke Hindi keyboard se details bhar sakte hain.</p>
+          </details>
+          <details>
+            <summary>Kya marriage aur job biodata ka data alag-alag save rehta hai?</summary>
+            <p>Bilkul. Aap dono biodata types ke beech kabhi bhi switch kar sakte hain—aapka marriage biodata aur job biodata alag-alag safe rehta hai.</p>
+          </details>
+          <details>
+            <summary>PDF save karte samay website ka link aur page number kaise hatayein?</summary>
+            <p>Print dialog mein <strong>More Settings</strong> kholein aur <strong>Headers and footers</strong> ka tick hata dein. Isse traditional border bilkul saaf print hoga.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-card">
+        <div class="section-head">
+          <h2>More Career &amp; Personal Document Tools</h2>
+          <p>Create resumes, cover letters, and passport photos in minutes.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="resume.html">
+            <div class="rel-icon">📝</div>
+            <div>
+              <strong>Free AI Resume Builder</strong>
+              <small>Create 5-template corporate &amp; fresher CV</small>
+            </div>
+          </a>
+          <a class="rel-card" href="cover.html">
+            <div class="rel-icon">✉️</div>
+            <div>
+              <strong>AI Cover Letter Maker</strong>
+              <small>Generate matching job application letter</small>
+            </div>
+          </a>
+          <a class="rel-card" href="exam-photo.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Photo &amp; Signature Resizer</strong>
+              <small>Resize photo to exact KB for online forms</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="noprint">
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Biodata, Resume &amp; Student Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var KEY = 'aaryvon_biodata_v1';
+    var ORIG = document.title;
+    var photoURL = '';
+    function $(s){ return document.querySelector(s); }
+    $('#year').textContent = new Date().getFullYear();
+
+    function today(){
+      try { return new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); }
+      catch (e) { return ''; }
+    }
+
+    var HEADERS = { shri: '॥ श्री गणेशाय नमः ॥', om: '॥ ॐ ॥', none: '' };
+    var DESIGNS = {
+      marriage: [['frame', 'Traditional (Double Frame)'], ['band', 'Elegant (Color Header)'], ['plain', 'Simple Classic']],
+      job: [['plain', 'Classic'], ['band', 'Modern Header']]
+    };
+
+    var FD = {
+      name: ['Full name', 'पूरा नाम', 'input'],
+      dob: ['Date of birth', 'जन्म तिथि', 'input'],
+      tob: ['Time of birth', 'जन्म समय', 'input'],
+      pob: ['Place of birth', 'जन्म स्थान', 'input'],
+      height: ['Height', 'ऊँचाई', 'input'],
+      complexion: ['Complexion', 'रंग', 'input'],
+      religion: ['Religion / Caste', 'धर्म / जाति', 'input'],
+      gotra: ['Gotra', 'गोत्र', 'input'],
+      manglik: ['Manglik', 'मांगलिक', 'input'],
+      diet: ['Diet', 'आहार', 'input'],
+      education: ['Education', 'शिक्षा', 'input'],
+      occupation: ['Occupation', 'व्यवसाय', 'input'],
+      employer: ['Company / Business', 'कंपनी / व्यवसाय', 'input'],
+      income: ['Annual income', 'वार्षिक आय', 'input'],
+      father: ["Father's name", 'पिता का नाम', 'input'],
+      fatherocc: ["Father's occupation", 'पिता का व्यवसाय', 'input'],
+      mother: ["Mother's name", 'माता का नाम', 'input'],
+      motherocc: ["Mother's occupation", 'माता का व्यवसाय', 'input'],
+      brothers: ['Brothers', 'भाई', 'input'],
+      sisters: ['Sisters', 'बहन', 'input'],
+      phone: ['Phone', 'फ़ोन', 'input'],
+      email: ['Email', 'ईमेल', 'input'],
+      address: ['Address', 'पता', 'input'],
+      about: ['About me', 'मेरे बारे में', 'textarea'],
+      gender: ['Gender', 'लिंग', 'input'],
+      marital: ['Marital status', 'वैवाहिक स्थिति', 'input'],
+      nationality: ['Nationality', 'राष्ट्रीयता', 'input'],
+      languages: ['Languages known', 'भाषाएँ', 'input'],
+      objective: ['Career objective', 'करियर उद्देश्य', 'textarea'],
+      edu: ['Education (one per line)', 'शिक्षा (हर लाइन में एक)', 'textarea'],
+      exp: ['Experience (one per line)', 'अनुभव (हर लाइन में एक)', 'textarea'],
+      skills: ['Skills', 'कौशल', 'textarea'],
+      place: ['Place (for declaration)', 'स्थान', 'input']
+    };
+
+    var CFG = {
+      marriage: {
+        order: ['name', 'dob', 'tob', 'pob', 'height', 'complexion', 'religion', 'gotra', 'manglik', 'diet', 'education', 'occupation', 'employer', 'income', 'father', 'fatherocc', 'mother', 'motherocc', 'brothers', 'sisters', 'phone', 'email', 'address', 'about'],
+        heads: { name: 'Basic Info', dob: 'Personal Details', education: 'Education & Career', father: 'Family Details', phone: 'Contact', about: 'About' },
+        groups: [
+          { t: ['Personal Details', 'व्यक्तिगत विवरण'], m: 'rows', k: ['dob', 'tob', 'pob', 'height', 'complexion', 'religion', 'gotra', 'manglik', 'diet'] },
+          { t: ['Education & Career', 'शिक्षा और व्यवसाय'], m: 'rows', k: ['education', 'occupation', 'employer', 'income'] },
+          { t: ['Family Details', 'पारिवारिक विवरण'], m: 'rows', k: ['father', 'fatherocc', 'mother', 'motherocc', 'brothers', 'sisters'] },
+          { t: ['Contact', 'संपर्क'], m: 'rows', k: ['phone', 'email', 'address'] },
+          { t: ['About Me', 'मेरे बारे में'], m: 'text', k: ['about'] }
+        ],
+        sub: ['Marriage Biodata', 'विवाह बायोडाटा']
+      },
+      job: {
+        order: ['name', 'phone', 'email', 'address', 'father', 'dob', 'gender', 'marital', 'nationality', 'languages', 'objective', 'edu', 'exp', 'skills', 'place'],
+        heads: { name: 'Basic Info', father: 'Personal Details', objective: 'Career & Education', place: 'Declaration' },
+        groups: [
+          { t: ['Personal Details', 'व्यक्तिगत विवरण'], m: 'rows', k: ['father', 'dob', 'gender', 'marital', 'nationality', 'languages'] },
+          { t: ['Career Objective', 'करियर उद्देश्य'], m: 'text', k: ['objective'] },
+          { t: ['Education', 'शिक्षा'], m: 'list', k: ['edu'] },
+          { t: ['Experience', 'अनुभव'], m: 'list', k: ['exp'] },
+          { t: ['Skills', 'कौशल'], m: 'text', k: ['skills'] }
+        ],
+        sub: ['Job Biodata', 'जॉब बायोडाटा']
+      }
+    };
+
+    var DECL = [
+      'I hereby declare that the information given above is true and correct to the best of my knowledge.',
+      'मैं घोषणा करता/करती हूँ कि ऊपर दी गई जानकारी मेरी जानकारी के अनुसार सही है।'
+    ];
+
+    var BLANKM = { name: '', dob: '', tob: '', pob: '', height: '', complexion: '', religion: '', gotra: '', manglik: '', diet: '', education: '', occupation: '', employer: '', income: '', father: '', fatherocc: '', mother: '', motherocc: '', brothers: '', sisters: '', phone: '', email: '', address: '', about: '' };
+    var BLANKJ = { name: '', phone: '', email: '', address: '', father: '', dob: '', gender: '', marital: '', nationality: 'Indian', languages: '', objective: '', edu: '', exp: '', skills: '', place: '' };
+
+    var SAMPLEM = {
+      name: 'Aarav Sharma', dob: '12 March 1998', tob: '10:30 AM', pob: 'Pune',
+      height: "5'10\"", complexion: 'Fair', religion: 'Hindu / Brahmin', gotra: 'Kashyap',
+      manglik: 'No', diet: 'Vegetarian', education: 'B.Com', occupation: 'Digital Marketing Executive',
+      employer: 'BrightPath Media', income: '6 Lakh', father: 'Mr. Rajesh Sharma',
+      fatherocc: 'Business', mother: 'Mrs. Sunita Sharma', motherocc: 'Homemaker',
+      brothers: '1 (unmarried)', sisters: '1 (married)', phone: '+91 98765 43210',
+      email: '', address: 'Pune, Maharashtra', about: 'Simple, family-oriented and well settled.'
+    };
+
+    var SAMPLEJ = {
+      name: 'Aarav Sharma', phone: '+91 98765 43210', email: 'aarav.sharma@example.com',
+      address: 'Pune, Maharashtra', father: 'Mr. Rajesh Sharma', dob: '12 March 1998',
+      gender: 'Male', marital: 'Single', nationality: 'Indian', languages: 'Hindi, English, Marathi',
+      objective: 'To work in a growing company where I can use my skills and learn new things.',
+      edu: 'B.Com, Pune University, 2022\n12th, Maharashtra Board, 2019',
+      exp: 'Digital Marketing Executive, BrightPath Media, 2023 - Present',
+      skills: 'SEO, Social Media, Content Writing, MS Excel', place: 'Pune'
+    };
+
+    function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+    function el(tag, cls, text){
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined && text !== '') e.textContent = text;
+      return e;
+    }
+
+    function defaults(){
+      return {
+        kind: 'marriage',
+        lang: 'en',
+        color: '#9b1c3a',
+        header: 'shri',
+        design: { marriage: 'frame', job: 'plain' },
+        data: { marriage: clone(SAMPLEM), job: clone(SAMPLEJ) }
+      };
+    }
+
+    function load(){
+      try {
+        var t = localStorage.getItem(KEY);
+        if (t) {
+          var o = JSON.parse(t);
+          if (o && o.data && o.data.marriage && o.data.job && o.design) return o;
+        }
+      } catch (e) {}
+      return defaults();
+    }
+
+    function save(){
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    }
+
+    var S = load();
+
+    function L(pair){ return S.lang === 'hi' ? pair[1] : pair[0]; }
+
+    /* ---------- Form ---------- */
+    function buildFields(){
+      var box = $('#fields');
+      box.textContent = '';
+      var cfg = CFG[S.kind];
+      var d = S.data[S.kind];
+      cfg.order.forEach(function(k){
+        if (cfg.heads[k]) box.appendChild(el('h3', 'sec', cfg.heads[k]));
+        var f = FD[k];
+        var lab = el('label', 'field', f[0] + ' / ' + f[1]);
+        var i = document.createElement(f[2] === 'textarea' ? 'textarea' : 'input');
+        if (f[2] !== 'textarea') i.type = 'text';
+        i.value = d[k];
+        i.addEventListener('input', function(){ d[k] = i.value; update(); });
+        lab.appendChild(i);
+        box.appendChild(lab);
+      });
+    }
+
+    function fillDesigns(){
+      var s = $('#design');
+      s.textContent = '';
+      DESIGNS[S.kind].forEach(function(x){
+        var o = document.createElement('option');
+        o.value = x[0];
+        o.textContent = x[1];
+        s.appendChild(o);
+      });
+      s.value = S.design[S.kind];
+    }
+
+    function syncControls(){
+      $('#kind').value = S.kind;
+      $('#lang').value = S.lang;
+      $('#clr').value = S.color;
+      $('#hdr').value = S.header;
+      $('#hdr-wrap').style.display = S.kind === 'marriage' ? 'grid' : 'none';
+      fillDesigns();
+    }
+
+    /* ---------- Preview ---------- */
+    function bullets(text){
+      var ul = el('ul', 'b-ul');
+      text.split('\n').forEach(function(l){
+        l = l.replace(/^[\s\-•*]+/, '').trim();
+        if (l) ul.appendChild(el('li', '', l));
+      });
+      return ul;
+    }
+
+    function render(){
+      var r = $('#resume');
+      var kind = S.kind;
+      var d = S.data[kind];
+      var cfg = CFG[kind];
+      var hi = S.lang === 'hi';
+      r.className = 'resume d-' + S.design[kind] + ' k-' + kind;
+      r.style.setProperty('--ac', S.color);
+      r.textContent = '';
+
+      var frame = el('div', 'b-frame');
+      r.appendChild(frame);
+
+      var head = el('div', 'b-head');
+      var hl = el('div', 'b-headl');
+      if (kind === 'marriage' && S.header !== 'none') {
+        hl.appendChild(el('div', 'b-shlok', HEADERS[S.header]));
+      }
+      hl.appendChild(el('h1', 'r-name', d.name.trim() ? d.name.trim() : (hi ? 'आपका नाम' : 'Your Name')));
+      hl.appendChild(el('div', 'b-sub', L(cfg.sub)));
+      if (kind === 'job') {
+        var c = [d.phone, d.email, d.address].filter(function(x){ return x.trim(); });
+        if (c.length) hl.appendChild(el('div', 'b-contact', c.join('   •   ')));
+      }
+      head.appendChild(hl);
+
+      if (photoURL) {
+        var ph = el('div', 'b-photo');
+        var im = document.createElement('img');
+        im.src = photoURL;
+        im.alt = '';
+        ph.appendChild(im);
+        head.appendChild(ph);
+      }
+      frame.appendChild(head);
+
+      var body = el('div', 'b-body');
+      frame.appendChild(body);
+      cfg.groups.forEach(function(g){
+        var has = g.k.filter(function(k){ return d[k].trim() !== ''; });
+        if (!has.length) return;
+        var sec = el('section', 'b-sec');
+        sec.appendChild(el('h2', 'b-h', L(g.t)));
+        if (g.m === 'rows') {
+          has.forEach(function(k){
+            var row = el('div', 'b-row');
+            row.appendChild(el('span', 'b-l', L(FD[k])));
+            row.appendChild(el('span', 'b-v', d[k].trim()));
+            sec.appendChild(row);
+          });
+        } else if (g.m === 'list') {
+          sec.appendChild(bullets(d[g.k[0]]));
+        } else {
+          sec.appendChild(el('p', 'b-p', d[g.k[0]].trim()));
+        }
+        body.appendChild(sec);
+      });
+
+      if (kind === 'job') {
+        var dc = el('section', 'b-sec');
+        dc.appendChild(el('h2', 'b-h', hi ? 'घोषणा' : 'Declaration'));
+        dc.appendChild(el('p', 'b-p', L(DECL)));
+        var sg = el('div', 'b-sign');
+        var left = el('div', '');
+        var pl = (hi ? 'स्थान: ' : 'Place: ') + d.place.trim();
+        left.appendChild(el('div', '', d.place.trim() ? pl : ''));
+        left.appendChild(el('div', '', (hi ? 'दिनांक: ' : 'Date: ') + today()));
+        var right = el('div', '');
+        right.appendChild(el('strong', '', d.name.trim() ? d.name.trim() : ''));
+        sg.appendChild(left);
+        sg.appendChild(right);
+        dc.appendChild(sg);
+        body.appendChild(dc);
+      }
+    }
+
+    function fit(){
+      var out = $('#pv-outer');
+      var r = $('#resume');
+      var w = out.clientWidth;
+      if (w < 50) return;
+      var sc = Math.min(1, w / 794);
+      r.style.transform = 'scale(' + sc + ')';
+      out.style.height = Math.ceil(r.offsetHeight * sc) + 'px';
+    }
+
+    function update(){
+      save();
+      render();
+      fit();
+    }
+
+    /* ---------- Controls ---------- */
+    function setMode(m){
+      document.body.className = 'mode-' + m;
+      $('#tab-form').classList.toggle('active', m === 'form');
+      $('#tab-prev').classList.toggle('active', m === 'prev');
+      if (m === 'prev') fit();
+    }
+
+    function download(){
+      var n = S.data[S.kind].name.trim();
+      document.title = (n ? n : 'Biodata') + ' - Biodata';
+      window.print();
+    }
+
+    function setup(){
+      var pr = $('#presets');
+      ['#9b1c3a', '#c2410c', '#1f4e8c', '#0f766e', '#6d28d9', '#1b1f2a'].forEach(function(c){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sw';
+        b.style.background = c;
+        b.setAttribute('aria-label', 'Colour ' + c);
+        b.addEventListener('click', function(){ S.color = c; $('#clr').value = c; update(); });
+        pr.appendChild(b);
+      });
+
+      $('#kind').addEventListener('change', function(){ S.kind = $('#kind').value; syncControls(); buildFields(); update(); });
+      $('#design').addEventListener('change', function(){ S.design[S.kind] = $('#design').value; update(); });
+      $('#lang').addEventListener('change', function(){ S.lang = $('#lang').value; update(); });
+      $('#clr').addEventListener('input', function(){ S.color = $('#clr').value; update(); });
+      $('#hdr').addEventListener('change', function(){ S.header = $('#hdr').value; update(); });
+
+      $('#photo').addEventListener('change', function(){
+        var f = $('#photo').files[0];
+        if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function(){ photoURL = String(rd.result); update(); };
+        rd.readAsDataURL(f);
+      });
+
+      $('#rmphoto').addEventListener('click', function(){
+        photoURL = '';
+        $('#photo').value = '';
+        update();
+      });
+
+      $('#reset').addEventListener('click', function(){
+        if (confirm('Is biodata ki saari jaankari saaf karein?')) {
+          S.data[S.kind] = clone(S.kind === 'marriage' ? BLANKM : BLANKJ);
+          buildFields();
+          update();
+        }
+      });
+
+      $('#tab-form').addEventListener('click', function(){ setMode('form'); });
+      $('#tab-prev').addEventListener('click', function(){ setMode('prev'); });
+      $('#dl').addEventListener('click', download);
+      $('#dl2').addEventListener('click', download);
+      window.addEventListener('resize', fit);
+      window.addEventListener('afterprint', function(){ document.title = ORIG; });
+    }
+
+    syncControls();
+    buildFields();
+    setup();
+    update();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fit);
+    }
+  })();
+  </script>
+</body>
+</html>
