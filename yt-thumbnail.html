@@ -3,19 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Free YouTube Thumbnail Downloader — Download HD, 4K, 1080p, and Shorts thumbnails from any YouTube video link instantly.">
+  <meta name="description" content="Free YouTube Thumbnail Downloader HD — Extract and download 1280x720 (HD), SD, HQ, and MQ thumbnails from any YouTube Video, Shorts, or Live link in one click.">
+  <meta name="keywords" content="youtube thumbnail downloader hd, yt thumbnail grabber, download youtube shorts thumbnail, 1280x720 youtube thumbnail download, youtube thumbnail saver free">
   <meta name="theme-color" content="#060913">
-  <title>YouTube Thumbnail Downloader HD — AARYVON</title>
+  <link rel="canonical" href="https://aaryvon.github.io/yt-thumbnail.html">
+  <title>Free YouTube Thumbnail Downloader HD (1280×720 &amp; Shorts) — AARYVON</title>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Free YouTube Thumbnail Downloader HD (1080p / 720p &amp; Shorts) — AARYVON">
+  <meta property="og:description" content="Paste any YouTube Video, Shorts, or Live link to preview and download crisp HD JPG thumbnails instantly in your browser.">
+  <meta property="og:url" content="https://aaryvon.github.io/yt-thumbnail.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON YouTube Thumbnail Downloader HD",
+        "url": "https://aaryvon.github.io/yt-thumbnail.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based YouTube thumbnail grabber and downloader supporting standard videos, YouTube Shorts, and live streams across HD (1280x720), SD (640x480), HQ (480x360), and MQ (320x180) resolutions."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I download a high-resolution (1280×720 HD) YouTube thumbnail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Copy the YouTube video or Shorts URL, paste it into the input box on AARYVON YouTube Thumbnail Downloader, click 'Get Thumbnails', and click 'Download JPG' under the Max Resolution (1280 × 720) card."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool work with YouTube Shorts and Live stream links?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can paste standard youtube.com/watch links, shortened youtu.be links, youtube.com/shorts/ links, youtube.com/live/ links, or even just the 11-character video ID."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do some older videos not show a 1280×720 HD thumbnail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "YouTube only generates a maxresdefault (1280 × 720) image if the creator uploaded a high-definition custom thumbnail or HD video. For older SD videos, use the High Quality (480 × 360) or Standard Definition (640 × 480) download option."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
       --bg: #060913;
-      --surface: rgba(15, 23, 42, 0.72);
+      --panel: rgba(15, 23, 42, 0.78);
       --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
       --border-glow: rgba(129, 140, 248, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -24,6 +85,7 @@
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -32,31 +94,33 @@
       background-image:
         radial-gradient(circle at 14% 0%, rgba(99, 102, 241, 0.22), transparent 42%),
         radial-gradient(circle at 86% 8%, rgba(45, 212, 191, 0.14), transparent 38%),
-        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
       color: var(--text);
-      font: 15px/1.6 'Plus Jakarta Sans', system-ui, sans-serif;
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap { width: min(1160px, 92%); margin: auto; }
 
+    /* Sticky Frosted Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.8);
+      background: rgba(6, 9, 19, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .nav-inner {
       height: 70px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
     .logo {
@@ -83,32 +147,51 @@
       letter-spacing: 0;
     }
 
-    .logo span {
-      background: linear-gradient(90deg, #a5b4fc, var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 17px;
+      gap: 7px;
+      padding: 11px 16px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.68);
+      background: #1e293b;
       color: var(--text);
-      font: 600 0.88rem/1 'Plus Jakarta Sans', sans-serif;
+      font: 600 0.86rem/1 'Plus Jakarta Sans', sans-serif;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: 0.2s;
     }
 
     .btn:hover {
       transform: translateY(-1px);
-      border-color: var(--border-glow);
-      background: rgba(51, 65, 85, 0.85);
+      border-color: #818cf8;
     }
 
     .btn.primary {
@@ -116,18 +199,20 @@
       color: #040814;
       border: none;
       font-weight: 700;
-      box-shadow: 0 10px 25px -8px rgba(99, 102, 241, 0.55);
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
     }
 
-    .btn.primary:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 14px 30px -6px rgba(45, 212, 191, 0.45);
+    .btn.small {
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
     }
 
+    /* Hero Search Bar */
     .hero {
       text-align: center;
-      padding: 42px 0 28px;
-      max-width: 760px;
+      padding: 36px 0 24px;
+      max-width: 780px;
       margin: auto;
     }
 
@@ -135,48 +220,45 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.32);
+      border: 1px solid rgba(251, 113, 133, 0.34);
       color: #fda4af;
       font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
     }
 
     h1 {
-      margin: 14px 0 8px;
-      font-size: clamp(1.85rem, 4.2vw, 2.8rem);
+      margin: 12px 0 8px;
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      margin: 0 auto 26px;
+      margin: 0 auto 22px;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
     .url-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 8px;
       border-radius: 16px;
-      background: rgba(15, 23, 42, 0.86);
+      background: var(--panel);
       border: 1px solid rgba(148, 163, 184, 0.24);
       box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .url-bar:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75), 0 0 0 3px rgba(99, 102, 241, 0.2);
+      border-color: var(--accent-2);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75), 0 0 0 3px rgba(45, 212, 191, 0.16);
     }
 
     .url-bar input {
@@ -185,8 +267,9 @@
       border: none;
       color: var(--text);
       padding: 11px 12px;
-      font: 0.96rem 'Plus Jakarta Sans', sans-serif;
+      font: 0.95rem 'Plus Jakarta Sans', sans-serif;
       outline: none;
+      min-width: 0;
     }
 
     .error-msg {
@@ -202,26 +285,24 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
-      padding: 18px 0 68px;
+      padding: 12px 0 36px;
     }
 
     .thumb-card {
-      background: linear-gradient(165deg, rgba(19, 28, 50, 0.8), rgba(10, 15, 30, 0.92));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .thumb-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-glow);
+      transform: translateY(-2px);
+      border-color: var(--border-teal);
     }
 
     .card-top {
@@ -233,7 +314,7 @@
 
     .quality-title {
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
     .res-badge {
@@ -267,49 +348,375 @@
 
     .card-actions {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
     }
 
     .hide { display: none; }
 
+    /* ==========================================
+       PREMIUM SEO GUIDE, SIZES TABLE & FAQ
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 820px) {
-      .results-grid { grid-template-columns: 1fr; }
+      .results-grid, .steps-grid, .related-grid { grid-template-columns: 1fr; }
       .url-bar { flex-wrap: wrap; }
       .url-bar .btn { width: 100%; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap nav">
+    <div class="wrap nav-inner">
       <a href="index.html" class="logo">
         <div class="logo-mark">A</div>
         <div>AARY<span>VON</span></div>
       </a>
-      <a href="index.html" class="btn">← All Tools</a>
+
+      <nav class="nav-links" aria-label="Related creator and YouTube tools">
+        <a href="script.html" class="pill-link">🎬 AI Script Writer</a>
+        <a href="social-seo.html" class="pill-link">📣 YouTube Title &amp; SEO</a>
+        <a href="ocr-text.html" class="pill-link">🔍 Image to Text OCR</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="pill">▶️ Creator Studio · Instant HD Extraction</div>
-      <h1>YouTube Thumbnail Downloader</h1>
-      <p>Paste any YouTube Video, Shorts, or Live link below to preview and download crisp HD thumbnails in one click.</p>
+      <div class="pill">▶️ YouTube &amp; Shorts Creator Tool · HD JPG</div>
+      <h1>🖼️ YouTube Thumbnail Downloader</h1>
+      <p>Kisi bhi YouTube Video, Shorts ya Live stream ka link paste karein aur HD (1280×720), SD, HQ thumbnail ek click mein download karein.</p>
 
       <div class="url-bar">
         <input type="text" id="ytUrl" placeholder="Paste YouTube URL (e.g. https://youtu.be/dQw4w9WgXcQ)..." aria-label="YouTube Video URL">
         <button class="btn" id="pasteBtn" type="button">Paste</button>
         <button class="btn primary" id="fetchBtn" type="button">Get Thumbnails</button>
       </div>
-      <div class="error-msg" id="errMsg">⚠️ Please enter a valid YouTube video or Shorts link.</div>
+      <div class="error-msg" id="errMsg">⚠️ Please enter a valid YouTube video, Shorts, or Live link.</div>
     </section>
 
     <section class="results-grid hide" id="resultsGrid"></section>
+
+    <!-- SEO GUIDE, RESOLUTION TABLE & FAQ -->
+    <div class="seo-wrap">
+      <!-- How to Download -->
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Download Any YouTube Video or Shorts Thumbnail in HD</h2>
+          <p>Save original high-resolution thumbnails directly to your phone gallery or PC—no watermarks or login.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Copy YouTube Video / Shorts Link</h3>
+            <p>Tap <strong>Share → Copy Link</strong> on any YouTube video, Shorts reel, or live stream from the YouTube app or browser.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Paste URL &amp; Preview Qualities</h3>
+            <p>Click <strong>Paste</strong> (or press Ctrl+V) and hit <strong>Get Thumbnails</strong> to instantly load all 4 official image resolutions.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Download JPG or Copy Image Link</h3>
+            <p>Click <strong>Download JPG</strong> under <strong>Max Resolution (1280 × 720)</strong> to save the clean image file to your device.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resolution Guide Table -->
+      <section class="card">
+        <div class="section-head">
+          <h2>YouTube Thumbnail Resolutions &amp; Aspect Ratio Guide</h2>
+          <p>All standard thumbnail formats extracted directly from YouTube's image CDN.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Quality Preset</th>
+                <th>Resolution (Pixels)</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Max Resolution (HD)</strong></td>
+                <td class="mono">1280 × 720 px (16:9)</td>
+                <td>Design reference, blog featured images &amp; HD editing</td>
+              </tr>
+              <tr>
+                <td><strong>Standard Definition (SD)</strong></td>
+                <td class="mono">640 × 480 px (4:3)</td>
+                <td>Fallback for videos without 1080p/720p custom thumbnails</td>
+              </tr>
+              <tr>
+                <td><strong>High Quality (HQ)</strong></td>
+                <td class="mono">480 × 360 px (4:3)</td>
+                <td>Social media previews and lightweight embeds</td>
+              </tr>
+              <tr>
+                <td><strong>Medium Quality (MQ)</strong></td>
+                <td class="mono">320 × 180 px (16:9)</td>
+                <td>Fast mobile previews and compact cards</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Quick answers about YouTube Shorts thumbnails, HD availability, and supported URLs.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Kya is tool se YouTube Shorts ka thumbnail bhi download ho jaata hai?</summary>
+            <p>Haan! Aap <code>youtube.com/shorts/...</code> link copy karke yahan paste karein—tool Shorts ki video ID nikaalkar turant uski HD aur HQ thumbnail images dikha dega.</p>
+          </details>
+          <details>
+            <summary>Kuch purane videos mein 1280×720 HD thumbnail blank ya chhota kyun dikhta hai?</summary>
+            <p>YouTube sirf unhi videos ke liye <code>maxresdefault.jpg</code> (1280×720) banata hai jin par creator ne HD thumbnail upload kiya ho. Purane SD videos ke liye aap <strong>High Quality (480 × 360)</strong> ya <strong>Standard Definition (640 × 480)</strong> download kar sakte hain.</p>
+          </details>
+          <details>
+            <summary>Kaun-kaun se YouTube link formats isme kaam karte hain?</summary>
+            <p>Standard watch links (<code>youtube.com/watch?v=...</code>), mobile share links (<code>youtu.be/...</code>), Shorts links, Live links, aur seedhi 11-character Video ID—sabhi formats support kiye jaate hain.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related YouTube & Creator Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More YouTube &amp; Creator Utilities</h2>
+          <p>Write scripts, generate viral titles, and extract text on AARYVON.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="script.html">
+            <div class="rel-icon">🎬</div>
+            <div>
+              <strong>Free AI Script Writer</strong>
+              <small>Write YouTube &amp; Shorts scripts in Hindi/English</small>
+            </div>
+          </a>
+          <a class="rel-card" href="social-seo.html">
+            <div class="rel-icon">📣</div>
+            <div>
+              <strong>YouTube Title &amp; Description AI</strong>
+              <small>Generate 10 catchy titles, tags &amp; SEO description</small>
+            </div>
+          </a>
+          <a class="rel-card" href="ocr-text.html">
+            <div class="rel-icon">🔍</div>
+            <div>
+              <strong>Image to Text (OCR) Studio</strong>
+              <small>Extract text from thumbnails &amp; screenshots</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free YouTube, Creator &amp; Student Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
     const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
 
     function extractVideoId(url) {
       const clean = url.trim();
@@ -379,11 +786,19 @@
           </div>
           <div class="card-actions">
             <button class="btn primary dl-btn" type="button">⬇ Download JPG</button>
-            <a class="btn" href="${url}" target="_blank" rel="noopener">Open ↗</a>
+            <button class="btn small cp-btn" type="button">Copy URL</button>
+            <a class="btn small" href="${url}" target="_blank" rel="noopener">Open ↗</a>
           </div>
         `;
         card.querySelector('.dl-btn').onclick = function () {
           forceDownload(url, `aaryvon-yt-${videoId}-${f.key}.jpg`, this);
+        };
+        card.querySelector('.cp-btn').onclick = function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(url);
+            this.textContent = 'Copied ✓';
+            setTimeout(() => this.textContent = 'Copy URL', 1400);
+          }
         };
         grid.appendChild(card);
       });
@@ -393,6 +808,7 @@
 
     $('fetchBtn').addEventListener('click', renderThumbnails);
     $('ytUrl').addEventListener('keydown', e => { if (e.key === 'Enter') renderThumbnails(); });
+    $('ytUrl').addEventListener('paste', () => setTimeout(renderThumbnails, 50));
 
     $('pasteBtn').addEventListener('click', async () => {
       try {
