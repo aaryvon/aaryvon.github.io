@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free Online Wedding Invitation Card Maker — Design Royal Maroon, Ivory Gold & Emerald Indian wedding cards in Hindi or English and download HD PNG or PDF.">
+  <meta name="keywords" content="wedding invitation card maker free, indian wedding card generator pdf, shaadi card maker online, digital wedding invitation png, hindi marriage card maker">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/wedding-card.html">
+  <title>Free Wedding Invitation Card Maker (Royal Indian &amp; Modern PNG/PDF) — AARYVON</title>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Free Wedding Invitation Card Maker (HD PNG &amp; PDF) — AARYVON">
+  <meta property="og:description" content="Create royal Indian and modern digital wedding invitation cards in Hindi or English and download crisp 2x HD PNG or PDF in seconds.">
+  <meta property="og:url" content="https://aaryvon.github.io/wedding-card.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Free Wedding Invitation Card Maker",
+        "url": "https://aaryvon.github.io/wedding-card.html",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Browser-based wedding invitation card maker featuring Royal Maroon & Gold, Ivory & Gold Classic, and Emerald Green & Gold themes with Hindi and English support and instant 2x HD PNG and PDF export."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I create and download a digital wedding card for WhatsApp or printing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose one of the 3 luxury themes (Royal Maroon & Gold, Ivory & Gold, or Emerald Green & Gold), customize the blessing line, groom and bride names, date, muhurat time, venue, and host family names, then click 'Download Image (PNG)' for WhatsApp sharing or 'Download PDF' for printing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write the bride, groom, and family details in Hindi (Devanagari)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Noto Sans Devanagari font support is built in so you can type names, blessings, and venue details in either Hindi or English without watermarks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my wedding invitation text saved on any external server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your invitation details stay locally inside your browser's localStorage and the PNG/PDF file is rendered directly on your device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.2), transparent 42%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1160px, 92%); margin: auto; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #818cf8; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn.small {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn.danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Main Workspace */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      padding: 28px 0 36px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-2); }
+
+    .quick-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: -6px 0 14px;
+    }
+
+    .q-chip {
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 22, 0.72);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .q-chip:hover {
+      color: var(--text);
+      border-color: var(--accent-2);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* Live Card Preview Container */
+    .preview-box {
+      position: sticky;
+      top: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .card-canvas {
+      width: 100%;
+      max-width: 460px;
+      min-height: 620px;
+      padding: 38px 30px;
+      border-radius: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      transition: all 0.3s ease;
+    }
+
+    .card-inner {
+      border: 2px solid currentColor;
+      padding: 30px 20px;
+      height: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 10px;
+    }
+
+    /* Theme 1: Royal Maroon & Gold */
+    .theme-royal {
+      background: radial-gradient(circle at top, #5b1122, #2b0610 85%);
+      color: #f3d078;
+    }
+    /* Theme 2: Ivory & Gold Classic */
+    .theme-ivory {
+      background: radial-gradient(circle at top, #fffdf7, #f5ebd6 90%);
+      color: #7c5815;
+    }
+    /* Theme 3: Midnight Emerald & Gold */
+    .theme-emerald {
+      background: radial-gradient(circle at top, #0c3b2e, #041c15 85%);
+      color: #e8c776;
+    }
+
+    .blessing {
+      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.94;
+    }
+
+    .invite-line {
+      font-size: 0.92rem;
+      margin: 12px 0;
+      opacity: 0.92;
+      line-height: 1.55;
+    }
+
+    .couple {
+      font-family: 'Great Vibes', 'Noto Sans Devanagari', cursive;
+      font-size: 3rem;
+      line-height: 1.18;
+      margin: 10px 0;
+    }
+
+    .amp {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      display: block;
+      margin: 2px 0;
+      opacity: 0.85;
+    }
+
+    .divider {
+      width: 65%;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.35;
+      margin: 14px auto;
+    }
+
+    .event-details {
+      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+    }
+
+    .venue-text {
+      font-size: 0.88rem;
+      margin-top: 10px;
+      opacity: 0.92;
+      line-height: 1.5;
+    }
+
+    .rsvp-text {
+      font-size: 0.8rem;
+      margin-top: 16px;
+      opacity: 0.86;
+      font-style: italic;
+    }
+
+    /* ==========================================
+       PREMIUM SEO GUIDE, THEMES TABLE & FAQ
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .layout, .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; }
+      .preview-box { position: static; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Related marriage and card tools">
+        <a href="biodata.html" class="pill-link">🪪 Marriage Biodata</a>
+        <a href="certificate.html" class="pill-link">🏅 Certificate Maker</a>
+        <a href="visiting-card.html" class="pill-link">💳 Visiting Card</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="layout">
+      <!-- Left: Editor -->
+      <section class="card">
+        <div class="tool-badge">✨ Royal Indian &amp; Classic Invitations · HD PNG &amp; PDF</div>
+        <h1>💍 Wedding Invitation Card Maker</h1>
+        <p class="sub">Apne vivah samaroh ke liye royal digital invitation card banayein (Hindi ya English mein) aur 1-click mein HD PNG ya PDF download karein.</p>
+
+        <div class="field">
+          Choose Card Theme
+          <select id="theme">
+            <option value="theme-royal">Royal Maroon &amp; Gold (Traditional)</option>
+            <option value="theme-ivory">Ivory &amp; Gold (Classic Elegant)</option>
+            <option value="theme-emerald">Emerald Green &amp; Gold (Luxury)</option>
+          </select>
+        </div>
+
+        <div class="field" style="margin-bottom:8px">
+          Header Blessing / Mantra
+          <input id="blessing" type="text" value="॥ श्री गणेशाय नमः ॥">
+        </div>
+
+        <div class="quick-chips" aria-label="Blessing presets">
+          <button type="button" class="q-chip" data-b="॥ श्री गणेशाय नमः ॥">॥ श्री गणेशाय नमः ॥</button>
+          <button type="button" class="q-chip" data-b="॥ ॐ ॥">॥ ॐ ॥</button>
+          <button type="button" class="q-chip" data-b="॥ श्री राधे ॥">॥ श्री राधे ॥</button>
+          <button type="button" class="q-chip" data-b="With The Blessings Of Almighty">Blessings Of Almighty</button>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            Groom Name (दूल्हा)
+            <input id="groom" type="text" value="Aarav Sharma">
+          </div>
+          <div class="field">
+            Bride Name (दुल्हन)
+            <input id="bride" type="text" value="Ananya Verma">
+          </div>
+        </div>
+
+        <div class="field">
+          Invitation Message
+          <textarea id="msg" rows="2">Together with their families, joyfully invite you to bless the couple on their wedding celebration</textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            Wedding Date
+            <input id="wdate" type="text" value="Sunday, 14th February 2027">
+          </div>
+          <div class="field">
+            Time / Muhurat
+            <input id="wtime" type="text" value="7:00 PM Onwards">
+          </div>
+        </div>
+
+        <div class="field">
+          Venue &amp; Address
+          <input id="venue" type="text" value="The Royal Heritage Palace, Civil Lines, Patna">
+        </div>
+
+        <div class="field">
+          Hosts / RSVP Family Name
+          <input id="rsvp" type="text" value="With Best Compliments: Sharma & Verma Family">
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="dlPng" type="button">⬇ Download Image (PNG)</button>
+          <button class="btn" id="dlPdf" type="button">📄 Download PDF</button>
+          <button class="btn small danger" id="resetBtn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <!-- Right: Live Preview -->
+      <section class="preview-box">
+        <div id="card" class="card-canvas theme-royal">
+          <div class="card-inner">
+            <div>
+              <div class="blessing" id="pBlessing">॥ श्री गणेशाय नमः ॥</div>
+              <p class="invite-line" id="pMsg">Together with their families, joyfully invite you to bless the couple on their wedding celebration</p>
+            </div>
+
+            <div class="couple">
+              <span id="pGroom">Aarav Sharma</span>
+              <span class="amp">&amp;</span>
+              <span id="pBride">Ananya Verma</span>
+            </div>
+
+            <div>
+              <div class="divider"></div>
+              <div class="event-details">
+                <div id="pDate">Sunday, 14th February 2027</div>
+                <div id="pTime">7:00 PM Onwards</div>
+              </div>
+              <div class="venue-text" id="pVenue">The Royal Heritage Palace, Civil Lines, Patna</div>
+              <div class="rsvp-text" id="pRsvp">With Best Compliments: Sharma &amp; Verma Family</div>
+            </div>
+          </div>
+        </div>
+        <span style="font-size:0.8rem;color:var(--muted)">🔒 Live 2× HD Export · Best for WhatsApp &amp; Print</span>
+      </section>
+    </div>
+
+    <!-- SEO GUIDE, THEMES TABLE & FAQ -->
+    <div class="seo-wrap">
+      <!-- How to Create -->
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Design &amp; Download a Wedding Invitation Card in 3 Steps</h2>
+          <p>Create elegant digital shaadi cards for WhatsApp, Instagram, and home printing—free with zero watermarks.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Select Royal Theme &amp; Blessing</h3>
+            <p>Choose from <strong>Royal Maroon &amp; Gold</strong>, <strong>Ivory &amp; Gold</strong>, or <strong>Emerald Green &amp; Gold</strong> and set your top auspicious blessing line.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Enter Couple, Date &amp; Venue</h3>
+            <p>Fill in Groom and Bride names, invitation message, wedding date, muhurat time, venue address, and host family names in Hindi or English.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Download 2× HD PNG or PDF</h3>
+            <p>Click <strong>Download Image (PNG)</strong> for crisp WhatsApp sharing or <strong>Download PDF</strong> for instant printing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Theme Comparison Table -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Wedding Card Color Themes &amp; Best Occasion Guide</h2>
+          <p>Pick the palette that matches your ceremony style.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Theme Name</th>
+                <th>Color Palette</th>
+                <th>Best Suited For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Royal Maroon &amp; Gold</strong></td>
+                <td>Deep Crimson Velvet + Antique Gold</td>
+                <td>Traditional Hindu weddings, Baraat &amp; evening reception invites</td>
+              </tr>
+              <tr>
+                <td><strong>Ivory &amp; Gold Classic</strong></td>
+                <td>Warm Cream Parchment + Bronze Gold</td>
+                <td>Daytime ceremonies, Engagement (Sagai), Tilak &amp; printable cards</td>
+              </tr>
+              <tr>
+                <td><strong>Emerald Green &amp; Gold</strong></td>
+                <td>Midnight Forest Green + Champagne Gold</td>
+                <td>Mehendi, Sangeet, Walima, and modern luxury celebrations</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Quick answers on WhatsApp HD PNG sharing, Hindi text, and PDF export.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>WhatsApp par bhejne ke liye PNG download karna behtar hai ya PDF?</summary>
+            <p>WhatsApp aur social media par turant preview dikhane ke liye <strong>Download Image (PNG)</strong> sabse behtar hai kyunki yeh 2× high-resolution image banata hai jo phone screen par seedhe khulti hai. Printing ke liye aap <strong>Download PDF</strong> chun sakte hain.</p>
+          </details>
+          <details>
+            <summary>Kya main dulha-dulhan aur parivar ka naam Hindi mein likh sakta hoon?</summary>
+            <p>Bilkul! Isme Devanagari font support shamil hai—aap apne mobile ya computer ke Hindi keyboard se naam, mantra, aur venue address saaf aksharon mein likh sakte hain.</p>
+          </details>
+          <details>
+            <summary>Kya mera likha hua wedding card data browser mein save rehta hai?</summary>
+            <p>Haan, aapki entries aapke apne browser ke <code>localStorage</code> mein save rehti hain taaki aap baad mein date ya venue edit kar sakein. Koi bhi detail kisi server par upload nahi hoti.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More Marriage &amp; Celebration Utilities</h2>
+          <p>Create marriage biodata PDFs, certificates, and custom cards on AARYVON.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="biodata.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Marriage &amp; Job Biodata Maker</strong>
+              <small>Create traditional framed biodata in Hindi/English</small>
+            </div>
+          </a>
+          <a class="rel-card" href="certificate.html">
+            <div class="rel-icon">🏅</div>
+            <div>
+              <strong>Free Certificate Maker</strong>
+              <small>Design award &amp; appreciation certificates</small>
+            </div>
+          </a>
+          <a class="rel-card" href="visiting-card.html">
+            <div class="rel-icon">💳</div>
+            <div>
+              <strong>Visiting Card Maker</strong>
+              <small>Design PNG &amp; 10-card A4 print sheet</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Invitation, Biodata &amp; Creative Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
+    const KEY = 'aaryvon_wedding_v1';
+
+    const DEFAULTS = {
+      theme: 'theme-royal',
+      blessing: '॥ श्री गणेशाय नमः ॥',
+      groom: 'Aarav Sharma',
+      bride: 'Ananya Verma',
+      msg: 'Together with their families, joyfully invite you to bless the couple on their wedding celebration',
+      wdate: 'Sunday, 14th February 2027',
+      wtime: '7:00 PM Onwards',
+      venue: 'The Royal Heritage Palace, Civil Lines, Patna',
+      rsvp: 'With Best Compliments: Sharma & Verma Family'
+    };
+
+    const MAP = [
+      ['blessing', 'pBlessing'],
+      ['groom', 'pGroom'],
+      ['bride', 'pBride'],
+      ['msg', 'pMsg'],
+      ['wdate', 'pDate'],
+      ['wtime', 'pTime'],
+      ['venue', 'pVenue'],
+      ['rsvp', 'pRsvp']
+    ];
+
+    function saveState() {
+      try {
+        const data = { theme: $('theme').value };
+        MAP.forEach(([inp]) => { data[inp] = $(inp).value; });
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function applyState(data) {
+      $('theme').value = data.theme || DEFAULTS.theme;
+      $('card').className = 'card-canvas ' + $('theme').value;
+      MAP.forEach(([inp, out]) => {
+        const val = data[inp] !== undefined ? data[inp] : DEFAULTS[inp];
+        $(inp).value = val;
+        $(out).textContent = val;
+      });
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      applyState(saved || DEFAULTS);
+    } catch (e) {
+      applyState(DEFAULTS);
+    }
+
+    MAP.forEach(([inp, out]) => {
+      $(inp).addEventListener('input', () => {
+        $(out).textContent = $(inp).value;
+        saveState();
+      });
+    });
+
+    $('theme').addEventListener('change', () => {
+      $('card').className = 'card-canvas ' + $('theme').value;
+      saveState();
+    });
+
+    document.querySelectorAll('.q-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-b');
+        $('blessing').value = val;
+        $('pBlessing').textContent = val;
+        saveState();
+      });
+    });
+
+    $('resetBtn').addEventListener('click', () => {
+      if (confirm('Reset wedding card to default sample?')) {
+        applyState(DEFAULTS);
+        saveState();
+      }
+    });
+
+    $('dlPng').onclick = async () => {
+      $('dlPng').disabled = true;
+      $('dlPng').textContent = 'Generating PNG...';
+      try {
+        const canvas = await html2canvas($('card'), { scale: 2, useCORS: true });
+        const link = document.createElement('a');
+        link.download = 'aaryvon-wedding-card.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } finally {
+        $('dlPng').disabled = false;
+        $('dlPng').textContent = '⬇ Download Image (PNG)';
+      }
+    };
+
+    $('dlPdf').onclick = async () => {
+      $('dlPdf').disabled = true;
+      $('dlPdf').textContent = 'Generating PDF...';
+      try {
+        const canvas = await html2canvas($('card'), { scale: 2, useCORS: true });
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [canvas.width / 2, canvas.height / 2] });
+        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width / 2, canvas.height / 2);
+        pdf.save('aaryvon-wedding-card.pdf');
+      } finally {
+        $('dlPdf').disabled = false;
+        $('dlPdf').textContent = '📄 Download PDF';
+      }
+    };
+  </script>
+</body>
+</html>
