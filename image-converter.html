@@ -3,19 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Free Batch Image Format Converter — Convert WEBP to JPG, PNG to JPG, JPG to WEBP, and AVIF images locally in your browser with zero quality loss.">
+  <meta name="description" content="Free Batch Image Format Converter Online — Convert WEBP to JPG, PNG to JPG, JPG to WEBP, and AVIF/SVG images locally in your browser with custom quality and background fill.">
+  <meta name="keywords" content="image format converter, webp to jpg converter batch, png to jpg online free, jpg to webp compressor, convert image to jpeg for exam form">
   <meta name="theme-color" content="#060913">
-  <title>Batch Image Format Converter Studio — AARYVON</title>
+  <link rel="canonical" href="https://aaryvon.github.io/image-converter.html">
+  <title>Free Batch Image Format Converter (WEBP, PNG &amp; JPG Studio) — AARYVON</title>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Free Batch Image Format Converter (WEBP ↔ JPG ↔ PNG) — AARYVON">
+  <meta property="og:description" content="Batch convert WEBP, PNG, JPG, GIF, and SVG images right inside your browser with zero server uploads and adjustable quality.">
+  <meta property="og:url" content="https://aaryvon.github.io/image-converter.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Batch Image Format Converter",
+        "url": "https://aaryvon.github.io/image-converter.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based batch image converter supporting WEBP, PNG, JPG/JPEG, GIF, BMP, and SVG conversion with custom background fill for transparent images and adjustable compression quality."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I convert multiple WEBP or PNG images to JPG at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drag and drop or select multiple WEBP, PNG, or SVG files into AARYVON Image Format Converter, keep 'JPG / JPEG' selected as the output format, adjust the quality slider if needed, and click 'Download All' or save individual files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to a transparent PNG background when converting to JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because JPG does not support transparency, this tool automatically fills transparent areas with your selected background color (Pure White by default, or Black / Light Gray) so your image never turns black unexpectedly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server during conversion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All format decoding and encoding run 100% locally in your browser using HTML5 Canvas. Your files never leave your phone or computer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
       --bg: #060913;
-      --surface: rgba(15, 23, 42, 0.72);
+      --panel: rgba(15, 23, 42, 0.78);
       --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
       --border-glow: rgba(129, 140, 248, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -24,6 +85,7 @@
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -32,31 +94,33 @@
       background-image:
         radial-gradient(circle at 14% 0%, rgba(99, 102, 241, 0.22), transparent 42%),
         radial-gradient(circle at 86% 8%, rgba(45, 212, 191, 0.14), transparent 38%),
-        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
       color: var(--text);
-      font: 15px/1.6 'Plus Jakarta Sans', system-ui, sans-serif;
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap { width: min(1160px, 92%); margin: auto; }
 
+    /* Sticky Frosted Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.8);
+      background: rgba(6, 9, 19, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .nav-inner {
       height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .logo {
@@ -83,32 +147,51 @@
       letter-spacing: 0;
     }
 
-    .logo span {
-      background: linear-gradient(90deg, #a5b4fc, var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 17px;
+      gap: 7px;
+      padding: 11px 16px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.68);
+      background: #1e293b;
       color: var(--text);
-      font: 600 0.88rem/1 'Plus Jakarta Sans', sans-serif;
+      font: 600 0.86rem/1 'Plus Jakarta Sans', sans-serif;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: 0.2s;
     }
 
     .btn:hover:not(:disabled) {
       transform: translateY(-1px);
-      border-color: var(--border-glow);
-      background: rgba(51, 65, 85, 0.85);
+      border-color: #818cf8;
     }
 
     .btn.primary {
@@ -116,20 +199,28 @@
       color: #040814;
       border: none;
       font-weight: 700;
-      box-shadow: 0 10px 25px -8px rgba(99, 102, 241, 0.55);
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
     }
 
-    .btn.primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-      box-shadow: 0 14px 30px -6px rgba(45, 212, 191, 0.45);
+    .btn.small {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn.danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+      background: rgba(244, 63, 94, 0.08);
     }
 
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+    /* Hero Header */
     .hero {
       text-align: center;
-      padding: 36px 0 24px;
-      max-width: 720px;
+      padding: 32px 0 22px;
+      max-width: 740px;
       margin: auto;
     }
 
@@ -137,42 +228,37 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(129, 140, 248, 0.3);
-      color: #a5b4fc;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
       font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
     }
 
     h1 {
-      margin: 14px 0 8px;
-      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      margin: 12px 0 6px;
+      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       margin: 0 auto;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     /* Control Deck */
     .deck {
-      background: linear-gradient(165deg, rgba(19, 28, 50, 0.8), rgba(10, 15, 30, 0.92));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
       margin-bottom: 24px;
     }
 
@@ -180,8 +266,8 @@
       position: relative;
       border: 2px dashed rgba(129, 140, 248, 0.36);
       border-radius: 16px;
-      background: rgba(6, 10, 22, 0.7);
-      padding: 32px 20px;
+      background: rgba(6, 10, 22, 0.72);
+      padding: 30px 20px;
       text-align: center;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -189,8 +275,7 @@
 
     .dropzone:hover, .dropzone.drag {
       border-color: var(--accent-2);
-      background: rgba(99, 102, 241, 0.08);
-      box-shadow: inset 0 0 30px rgba(99, 102, 241, 0.14);
+      background: rgba(45, 212, 191, 0.06);
     }
 
     .dropzone input {
@@ -204,8 +289,8 @@
       width: 52px;
       height: 52px;
       border-radius: 15px;
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(129, 140, 248, 0.32);
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
       display: grid;
       place-items: center;
       font-size: 1.5rem;
@@ -214,7 +299,7 @@
 
     .settings-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr auto;
+      grid-template-columns: 1.15fr 1fr 1fr auto;
       gap: 14px;
       margin-top: 20px;
       align-items: end;
@@ -239,7 +324,7 @@
       outline: none;
     }
 
-    .field select:focus { border-color: var(--accent); }
+    .field select:focus { border-color: var(--accent-2); }
 
     .slider-head {
       display: flex;
@@ -271,22 +356,22 @@
     .queue-grid {
       display: grid;
       gap: 12px;
-      padding-bottom: 68px;
+      padding-bottom: 36px;
     }
 
     .file-row {
-      background: linear-gradient(165deg, rgba(19, 28, 50, 0.76), rgba(10, 15, 30, 0.88));
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px 18px;
       display: grid;
-      grid-template-columns: 56px 1fr auto auto;
-      gap: 16px;
+      grid-template-columns: 56px 1fr auto auto auto;
+      gap: 14px;
       align-items: center;
       transition: border-color 0.2s;
     }
 
-    .file-row:hover { border-color: var(--border-glow); }
+    .file-row:hover { border-color: var(--border-teal); }
 
     .thumb {
       width: 56px;
@@ -327,45 +412,230 @@
 
     .hide { display: none; }
 
+    /* ==========================================
+       PREMIUM SEO GUIDE, FORMAT TABLE & FAQ
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 860px) {
-      .settings-bar { grid-template-columns: 1fr; }
+      .settings-bar, .steps-grid, .related-grid { grid-template-columns: 1fr; }
       .file-row { grid-template-columns: 48px 1fr; }
       .size-pill, .file-row .btn { grid-column: 1 / -1; width: 100%; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap nav">
+    <div class="wrap nav-inner">
       <a href="index.html" class="logo">
         <div class="logo-mark">A</div>
         <div>AARY<span>VON</span></div>
       </a>
-      <a href="index.html" class="btn">← All Tools</a>
+
+      <nav class="nav-links" aria-label="Related image and exam tools">
+        <a href="exam-photo.html" class="pill-link">🪪 Exam Photo Resizer</a>
+        <a href="ocr-text.html" class="pill-link">🔍 Image to Text OCR</a>
+        <a href="yt-thumbnail.html" class="pill-link">🖼️ YouTube Thumbnail</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="pill">🔄 Batch Image Engine · Offline & Private</div>
-      <h1>Image Format Converter</h1>
-      <p>Convert single or multiple images between JPG, PNG, WEBP & AVIF instantly in your browser—zero uploads, zero limits.</p>
+      <div class="pill">🔄 Batch Image Engine · 100% Browser-Local</div>
+      <h1>🔄 Image Format Converter</h1>
+      <p>WEBP, PNG, JPG, GIF aur SVG images ko ek saath JPG, PNG ya WEBP mein convert karein—bina kisi server upload ya quality loss ke.</p>
     </section>
 
     <section class="deck">
       <div class="dropzone" id="dropzone">
         <input type="file" id="fileInput" accept="image/*" multiple>
         <div class="dz-badge">🖼️</div>
-        <strong style="display:block;font-size:1.02rem;margin-bottom:4px">Drop images here or click to select multiple files</strong>
-        <span style="color:var(--muted);font-size:0.85rem">Supports WEBP, PNG, JPG, JPEG, GIF, BMP & SVG</span>
+        <strong style="display:block;font-size:1.02rem;margin-bottom:4px">Drop images here, click to browse, or press Ctrl+V</strong>
+        <span style="color:var(--muted);font-size:0.85rem">Supports WEBP, PNG, JPG, JPEG, GIF, BMP &amp; SVG (Single or Batch)</span>
       </div>
 
       <div class="settings-bar">
         <label class="field">
           Convert To Format
           <select id="targetFormat">
-            <option value="image/jpeg">JPG / JPEG (Best for Forms & Web)</option>
-            <option value="image/png">PNG (Lossless & Transparent)</option>
+            <option value="image/jpeg">JPG / JPEG (Best for Exam Forms &amp; Web)</option>
+            <option value="image/png">PNG (Lossless &amp; Transparent)</option>
             <option value="image/webp">WEBP (Ultra-Light Modern Web)</option>
           </select>
         </label>
@@ -390,18 +660,152 @@
 
     <section id="queueSection" class="hide">
       <div class="queue-header">
-        <strong id="queueTitle" style="font-size:1.05rem">Selected Images (0)</strong>
+        <strong id="queueTitle" style="font-size:1.05rem">Converted Images (0)</strong>
         <div style="display:flex;gap:10px">
-          <button class="btn" id="clearQueueBtn">Clear All</button>
-          <button class="btn primary" id="dlAllBtn" disabled>⬇ Download All</button>
+          <button class="btn small danger" id="clearQueueBtn">Clear All</button>
+          <button class="btn small primary" id="dlAllBtn" disabled>⬇ Download All</button>
         </div>
       </div>
       <div class="queue-grid" id="queueGrid"></div>
     </section>
+
+    <!-- SEO GUIDE, FORMAT COMPARISON & FAQ -->
+    <div class="seo-wrap">
+      <!-- How to Convert -->
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Batch Convert WEBP, PNG &amp; JPG Images Online</h2>
+          <p>Convert dozens of images in seconds—ideal for government exam portals, websites, and WhatsApp sharing.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Select or Drop Multiple Images</h3>
+            <p>Upload WEBP, PNG, JPG, GIF, or SVG files from your phone or PC, or paste any copied image with <strong>Ctrl+V</strong>.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Choose JPG, PNG, or WEBP</h3>
+            <p>Pick <strong>JPG / JPEG</strong> for sarkari exam forms (which reject WEBP/PNG) or <strong>WEBP</strong> to shrink website images.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Save Single or Download All</h3>
+            <p>Adjust quality if needed and save individual converted images or download the entire batch in one click.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Format Comparison Table -->
+      <section class="card">
+        <div class="section-head">
+          <h2>JPG vs. PNG vs. WEBP — Which Format Should You Choose?</h2>
+          <p>Pick the right image format for exam uploads, logos, or fast websites.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Transparency Support</th>
+                <th>File Size</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>JPG / JPEG</strong></td>
+                <td>No (Uses solid background fill)</td>
+                <td>Small &amp; adjustable</td>
+                <td>SSC, UPSC, BPSC exam forms, passport photos &amp; camera shots</td>
+              </tr>
+              <tr>
+                <td><strong>PNG</strong></td>
+                <td>Yes (Alpha transparent)</td>
+                <td>Larger (Lossless)</td>
+                <td>Company logos, signatures with transparent backgrounds &amp; graphics</td>
+              </tr>
+              <tr>
+                <td><strong>WEBP</strong></td>
+                <td>Yes (Alpha transparent)</td>
+                <td>Smallest (~25–35% lighter)</td>
+                <td>Fast-loading blogs, websites, and modern apps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Quick answers on WEBP to JPG conversion, transparent PNGs, and privacy.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Sarkari exam form mein WEBP ya PNG photo upload nahi ho rahi, JPG mein kaise badlein?</summary>
+            <p>Zyadaatar government portals (SSC, UPSC, BPSC, RRB) sirf <strong>JPG/JPEG</strong> accept karte hain. Apni photo yahan upload karein, target format <strong>JPG / JPEG</strong> rakhein aur Save kar lein—iske baad KB size set karne ke liye aap <a href="exam-photo.html" style="color:var(--accent-2);text-decoration:underline">Exam Photo Resizer</a> use kar sakte hain.</p>
+          </details>
+          <details>
+            <summary>Transparent PNG ko JPG mein badalne par background kaala (black) toh nahi hoga?</summary>
+            <p>Nahi! Is tool mein <strong>Transparent Fill</strong> option diya gaya hai jo default roop se transparent hisse ko <strong>Pure White (#FFFFFF)</strong> se bhar deta hai, taaki signature ya logo bilkul saaf dikhe.</p>
+          </details>
+          <details>
+            <summary>Kya meri photos kisi server par upload hoti hain?</summary>
+            <p>Bilkul nahi. Poora image conversion aapke apne browser mein HTML5 Canvas ki madad se hota hai—aapki ek bhi file kisi external server par nahi jaati.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Image Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More Image &amp; Exam Utilities</h2>
+          <p>Resize to exact KB, extract text, or grab YouTube thumbnails on AARYVON.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="exam-photo.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Exam Photo &amp; Sign Resizer</strong>
+              <small>Compress JPG to 20KB–50KB with Name &amp; DOP</small>
+            </div>
+          </a>
+          <a class="rel-card" href="ocr-text.html">
+            <div class="rel-icon">🔍</div>
+            <div>
+              <strong>Image to Text (OCR) Studio</strong>
+              <small>Extract Hindi &amp; English text from images</small>
+            </div>
+          </a>
+          <a class="rel-card" href="yt-thumbnail.html">
+            <div class="rel-icon">🖼️</div>
+            <div>
+              <strong>YouTube Thumbnail Downloader</strong>
+              <small>Download 1280×720 HD thumbnails in 1 click</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Image, Exam &amp; Creator Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
     const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
     let items = [];
 
     function formatBytes(bytes) {
@@ -426,7 +830,8 @@
           previewUrl: URL.createObjectURL(file),
           outUrl: null,
           outBytes: 0,
-          outExt: 'jpg'
+          outExt: 'jpg',
+          dims: ''
         });
       });
 
@@ -445,6 +850,27 @@
       addFiles(e.dataTransfer.files);
     });
 
+    window.addEventListener('paste', e => {
+      const clipItems = e.clipboardData?.items || [];
+      const files = [];
+      for (const it of clipItems) {
+        if (it.type.startsWith('image/')) {
+          const f = it.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length) addFiles(files);
+    });
+
+    function removeItem(id) {
+      const idx = items.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      URL.revokeObjectURL(items[idx].previewUrl);
+      if (items[idx].outUrl) URL.revokeObjectURL(items[idx].outUrl);
+      items.splice(idx, 1);
+      renderQueue();
+    }
+
     function renderQueue() {
       const sec = $('queueSection');
       const grid = $('queueGrid');
@@ -459,7 +885,7 @@
       let allReady = true;
       items.forEach(item => {
         if (!item.outUrl) allReady = false;
-        const baseName = item.file.name.replace(/\.[^/.]+$/, '');
+        const baseName = (item.file.name || 'image').replace(/\.[^/.]+$/, '');
         const outName = `${baseName}.${item.outExt}`;
 
         const row = document.createElement('div');
@@ -468,11 +894,13 @@
           <img class="thumb" src="${item.previewUrl}" alt="">
           <div class="file-info">
             <div class="file-name">${outName}</div>
-            <div class="file-meta">Original: ${formatBytes(item.file.size)}</div>
+            <div class="file-meta">Original: ${formatBytes(item.file.size)}${item.dims ? ' · ' + item.dims : ''}</div>
           </div>
           <div class="size-pill">${item.outUrl ? 'New: ' + formatBytes(item.outBytes) : 'Converting...'}</div>
-          <a class="btn primary" ${item.outUrl ? `href="${item.outUrl}" download="${outName}"` : 'style="pointer-events:none;opacity:0.5"'}>⬇ Save</a>
+          <a class="btn primary small" ${item.outUrl ? `href="${item.outUrl}" download="${outName}"` : 'style="pointer-events:none;opacity:0.5"'}>⬇ Save</a>
+          <button class="btn small danger rm-btn" type="button" title="Remove">×</button>
         `;
+        row.querySelector('.rm-btn').onclick = () => removeItem(item.id);
         grid.appendChild(row);
       });
 
@@ -484,8 +912,9 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
+          canvas.width = img.naturalWidth || 800;
+          canvas.height = img.naturalHeight || 800;
+          item.dims = `${canvas.width}×${canvas.height} px`;
           const ctx = canvas.getContext('2d');
 
           if (mime === 'image/jpeg') {
@@ -528,7 +957,7 @@
         if (!item.outUrl) return;
         setTimeout(() => {
           const a = document.createElement('a');
-          const baseName = item.file.name.replace(/\.[^/.]+$/, '');
+          const baseName = (item.file.name || 'image').replace(/\.[^/.]+$/, '');
           a.href = item.outUrl;
           a.download = `${baseName}.${item.outExt}`;
           a.click();
@@ -542,6 +971,7 @@
         if (i.outUrl) URL.revokeObjectURL(i.outUrl);
       });
       items = [];
+      $('fileInput').value = '';
       renderQueue();
     });
   </script>
