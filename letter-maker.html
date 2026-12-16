@@ -1,328 +1,1170 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Application Letter Maker - AARYVON</title>
-<meta name="description" content="Free application letter maker with AI: leave, complaint, job, resignation and request letters in Hindi or English. Download PDF.">
-<meta name="theme-color" content="#0b1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
-.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
-.logo span{color:var(--mint)}
-.back{color:var(--muted);font-size:.9rem}
-.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
-.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
-.intro p{margin:0 0 14px;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
-.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
-.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
-.btn.danger{color:#ff9aa8}
-.btn:disabled{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.tab{flex:1}
-.tab.active{background:#2b3e67;border-color:#6e8bc8}
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.pane-preview{min-width:0}
-.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
-.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
-.field textarea{min-height:84px;resize:vertical}
-.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
-input[type=color]{height:44px;padding:3px;cursor:pointer}
-.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-h3.sec{margin:20px 0 2px;font-size:1.05rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:14px}
-.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:.82rem}
-#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free AI Application Letter Maker Online — Write Leave, Complaint, Job, Resignation, Request & NOC letters in Hindi (हिन्दी) or English and download A4 PDF.">
+  <meta name="keywords" content="application letter maker, leave application generator hindi english, prarthana patra maker pdf, resignation letter maker, complaint letter format online">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/letter-maker.html">
+  <title>Free AI Application Letter Maker (Leave, Complaint &amp; Office · A4 PDF) — AARYVON</title>
 
-.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.grid2 .field{margin:6px 0}
-.resume{width:794px;min-height:1123px;background:#fff;color:#1b1f2a;transform-origin:top left;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif;font-size:15px;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:64px 72px}
-.l-from{white-space:pre-wrap;margin-bottom:18px}
-.l-from b{font-size:17px}
-.l-date{text-align:right;margin-bottom:16px}
-.l-to{white-space:pre-wrap;margin-bottom:18px}
-.l-sub{font-weight:700;margin:0 0 14px;text-decoration:underline}
-.l-p{margin:0 0 12px;white-space:pre-wrap}
-.l-close{margin-top:22px}
-.l-sign{margin-top:38px;font-weight:700}
-.t-modern{border-top:10px solid var(--ac)}
-.t-modern .l-sub{color:var(--ac)}
-.t-modern .l-from b{color:var(--ac)}
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Free AI Application Letter Maker (Hindi &amp; English A4 PDF) — AARYVON">
+  <meta property="og:description" content="Generate formal Leave, Complaint, Resignation, NOC, and Request applications in Hindi or English with AI and download clean A4 PDF.">
+  <meta property="og:url" content="https://aaryvon.github.io/letter-maker.html">
 
-@media(min-width:900px){
- .layout{grid-template-columns:430px minmax(0,1fr);align-items:start}
- .tabs{display:none}
- .pane-form,.pane-preview{display:block!important}
- .pane-preview{position:sticky;top:12px}
-}
-@media(max-width:899px){
- body.mode-form .pane-preview{display:none}
- body.mode-prev .pane-form{display:none}
- .pv-bar{display:none}
-}
-@page{size:A4;margin:10mm 0}
-@media print{
- html,body{background:#fff!important}
- .noprint{display:none!important}
- .wrap{width:auto;margin:0;padding:0}
- .layout{display:block}
- .pane-preview{display:block!important;position:static}
- #pv-outer{height:auto!important;overflow:visible!important;border:0;border-radius:0;background:#fff}
- #resume{transform:none!important;width:210mm;min-height:0}
- .l-p{break-inside:avoid}
-}
-</style></head>
-<body class="mode-form">
-<header class="noprint"><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
-<main class="wrap">
- <div class="intro noprint"><h1>Application Letter Maker</h1><p>Chhutti, shikayat, naukri ya resignation ka letter AI se Hindi ya English me banayein aur PDF download karein.</p></div>
- <div class="tabs noprint">
-  <button class="btn tab active" id="tab-form" type="button">Edit</button>
-  <button class="btn tab" id="tab-prev" type="button">Preview</button>
-  <button class="btn primary" id="dl2" type="button">Download PDF</button>
- </div>
- <div class="layout">
-  <section class="pane-form noprint">
-   <div class="grid2">
-    <label class="field">Letter type<select id="type"></select></label>
-    <label class="field">Language<select id="lang"><option value="en">English</option><option value="hi">Hindi (हिन्दी)</option></select></label>
-    <label class="field">Design<select id="tpl"><option value="classic">Classic</option><option value="modern">Modern</option></select></label>
-    <label class="field">Colour<input type="color" id="clr" value="#1f4e8c"></label>
-   </div>
-   <div id="fields"></div>
-   <div class="row" style="margin-top:18px"><button class="btn small danger" id="reset" type="button">Clear everything</button></div>
-   <p class="note">Aapki jaankari sirf aapke browser mein rehti hai. AI button dabane par sirf "Kya likhna hai" wala text AI ko bheja jata hai, naam ya pata nahi. AI ka likha letter ek baar padh kar apne hisaab se badal lein.</p>
-  </section>
-  <section class="pane-preview">
-   <div class="pv-bar noprint"><button class="btn primary" id="dl" type="button">Download PDF</button><span class="hint">Print window mein "Save as PDF" chunein.</span></div>
-   <div id="pv-outer"><div id="resume" class="resume"></div></div>
-  </section>
- </div>
-</main>
-<script>
-(function(){
-var AI_URL='https://withered-pine-f129.desichaosdiary.workers.dev';
-var KEY='aaryvon_letter_v1';
-var ORIG=document.title;
-function today(){try{return new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-/* id, English label, English subject, Hindi subject */
-var TYPES=[
- ['leave','Leave Application','Application for leave','अवकाश हेतु प्रार्थना पत्र'],
- ['complaint','Complaint Letter','Complaint regarding','शिकायत के संबंध में'],
- ['job','Job Application','Application for the post of','पद हेतु आवेदन पत्र'],
- ['resign','Resignation Letter','Resignation from the post of','त्यागपत्र'],
- ['request','General Request Letter','Request regarding','निवेदन पत्र'],
- ['noc','Certificate / NOC Request','Request for issuing certificate','प्रमाण पत्र जारी करने हेतु आवेदन']
-];
-var SAMPLE={type:'leave',lang:'en',template:'classic',color:'#1f4e8c',name:'Aarav Sharma',address:'12, MG Road, Pune 411001',phone:'+91 98765 43210',date:today(),to:'The Principal',org:'Green Valley Public School',orgaddr:'Pune',subject:'Application for leave',details:'I am unwell with fever and need 3 days of leave from 16 to 18 December 2026.',body:'I respectfully state that I am suffering from fever and the doctor has advised me to take rest for three days. Therefore, I am unable to attend school from 16 December 2026 to 18 December 2026.\n\nI kindly request you to grant me leave for these three days. I shall be thankful to you.',closing:'Yours faithfully'};
-var BLANK={type:'leave',lang:'en',template:'classic',color:'#1f4e8c',name:'',address:'',phone:'',date:today(),to:'',org:'',orgaddr:'',subject:'Application for leave',details:'',body:'',closing:'Yours faithfully'};
-var FIELDS=[
- ['name','Your name','input'],
- ['address','Your address','textarea'],
- ['phone','Phone (optional)','input'],
- ['date','Date','input'],
- ['to','To (designation)','input'],
- ['org','Organisation / office','input'],
- ['orgaddr','Organisation address / city','input'],
- ['subject','Subject','input'],
- ['details','Kya likhna hai? (reason, dates, details)','textarea'],
- ['body','Letter body (edit kar sakte hain)','textarea'],
- ['closing','Sign-off','input']
-];
-
-function clone(o){return JSON.parse(JSON.stringify(o))}
-function $(s){return document.querySelector(s)}
-function el(tag,cls,text){
- var e=document.createElement(tag);
- if(cls){e.className=cls}
- if(text!==undefined&&text!==''){e.textContent=text}
- return e;
-}
-function typeInfo(){
- for(var i=0;i<TYPES.length;i++){if(TYPES[i][0]===S.type){return TYPES[i]}}
- return TYPES[0];
-}
-function load(){
- try{
-  var t=localStorage.getItem(KEY);
-  if(t){var o=JSON.parse(t);if(o&&typeof o.body==='string'&&o.type){return o}}
- }catch(e){}
- return clone(SAMPLE);
-}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-var S=load();
-var inputs={};
-
-/* ---------- AI ---------- */
-async function askAI(prompt){
- var r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt.slice(0,3000),tool:'write'})});
- var d=await r.json();
- if(d.text){return d.text.replace(/[*#]/g,'').trim()}
- throw new Error(d.error?d.error:'No response');
-}
-function aiBody(btn){
- var info=typeInfo();
- if(!S.details.trim()){alert('Pehle "Kya likhna hai?" me thoda likhein (reason, dates).');return}
- var langName=S.lang==='hi'?'Hindi (Devanagari script)':'English';
- var p='Write the body of a formal '+info[1]+' in '+langName+'. Do not include the sender address, date, recipient, subject line, greeting or sign-off. Write 2 to 3 short respectful paragraphs, separated by a blank line. Plain text only, no markdown symbols. Use only the facts given and do not invent names, dates or numbers.\nFacts: '+S.details+'\nSubject: '+S.subject;
- var old=btn.textContent;
- btn.disabled=true;
- btn.textContent='Writing...';
- askAI(p).then(function(t){
-  S.body=t;
-  inputs.body.value=t;
-  update();
- }).catch(function(e){
-  alert('AI abhi available nahi hai. '+String(e.message).slice(0,150));
- }).then(function(){
-  btn.disabled=false;
-  btn.textContent=old;
- });
-}
-
-/* ---------- form ---------- */
-function buildFields(){
- var box=$('#fields');
- box.textContent='';
- FIELDS.forEach(function(f){
-  var k=f[0];
-  var l=el('label','field',f[1]);
-  var i=document.createElement(f[2]==='textarea'?'textarea':'input');
-  if(f[2]!=='textarea'){i.type='text'}
-  if(k==='body'){i.style.minHeight='200px'}
-  i.value=S[k];
-  i.addEventListener('input',function(){S[k]=i.value;update()});
-  l.appendChild(i);
-  inputs[k]=i;
-  box.appendChild(l);
-  if(k==='details'){
-   var b=el('button','btn small','Write letter with AI');
-   b.type='button';
-   b.addEventListener('click',function(){aiBody(b)});
-   box.appendChild(b);
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON AI Application Letter Maker",
+        "url": "https://aaryvon.github.io/letter-maker.html",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Browser-based formal application letter generator supporting Leave, Complaint, Job, Resignation, General Request, and NOC letters in Hindi and English with AI drafting and instant A4 PDF export."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I write a formal application letter in Hindi (Prarthana Patra) and download PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select your Letter Type (such as Leave Application or Certificate/NOC Request), switch Language to 'Hindi (हिन्दी)', enter your reason and dates in the details box, click 'Write Letter with AI', and click 'Download / Save as PDF'."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which types of formal letters can I create with this tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can create Leave Applications (school, college, office), Complaint Letters, Job Applications, Resignation Letters, General Request Letters, and Certificate / NOC Requests in both English and Hindi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my name, phone number, or address sent to the AI when generating the letter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Only the short reason/facts and subject line you enter in the details box are used to draft the letter body. Your personal contact details stay strictly inside your browser."
+            }
+          }
+        ]
+      }
+    ]
   }
- });
-}
-function fillTypes(){
- var s=$('#type');
- s.textContent='';
- TYPES.forEach(function(t){
-  var o=document.createElement('option');
-  o.value=t[0];
-  o.textContent=t[1];
-  s.appendChild(o);
- });
-}
-function defaultSubject(){
- var t=typeInfo();
- return S.lang==='hi'?t[3]:t[2];
-}
-function defaultClosing(){return S.lang==='hi'?'आपका आज्ञाकारी':'Yours faithfully'}
+  </script>
 
-/* ---------- preview ---------- */
-function render(){
- var r=$('#resume');
- var hi=S.lang==='hi';
- r.className='resume t-'+S.template;
- r.style.setProperty('--ac',S.color);
- r.textContent='';
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
 
- var from=el('div','l-from');
- from.appendChild(el('b','',S.name.trim()?S.name.trim():(hi?'आपका नाम':'Your Name')));
- var lines=[S.address,S.phone].filter(function(x){return x.trim()});
- if(lines.length){from.appendChild(document.createTextNode('\n'+lines.join('\n')))}
- r.appendChild(from);
- if(S.date.trim()){r.appendChild(el('div','l-date',S.date.trim()))}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
- var to=[(hi?'सेवा में,':'To,'),S.to.trim(),S.org.trim(),S.orgaddr.trim()].filter(function(x){return x});
- r.appendChild(el('div','l-to',to.join('\n')));
- if(S.subject.trim()){r.appendChild(el('p','l-sub',(hi?'विषय: ':'Subject: ')+S.subject.trim()))}
- r.appendChild(el('p','l-p',hi?'माननीय महोदय/महोदया,':'Respected Sir/Madam,'));
- S.body.split(/\n\s*\n/).forEach(function(p){
-  p=p.trim();
-  if(p){r.appendChild(el('p','l-p',p))}
- });
- if(S.closing.trim()){r.appendChild(el('div','l-close',S.closing.trim()+','))}
- r.appendChild(el('div','l-sign',S.name.trim()?S.name.trim():''));
-}
-function fit(){
- var out=$('#pv-outer');
- var r=$('#resume');
- var w=out.clientWidth;
- if(w<50){return}
- var sc=Math.min(1,w/794);
- r.style.transform='scale('+sc+')';
- out.style.height=Math.ceil(r.offsetHeight*sc)+'px';
-}
-function update(){
- save();
- render();
- fit();
-}
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.2), transparent 42%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* ---------- controls ---------- */
-function setMode(m){
- document.body.className='mode-'+m;
- $('#tab-form').classList.toggle('active',m==='form');
- $('#tab-prev').classList.toggle('active',m==='prev');
- if(m==='prev'){fit()}
-}
-function download(){
- document.title=(S.name.trim()?S.name.trim():'Letter')+' - '+typeInfo()[1];
- window.print();
-}
-function buildAll(){
- buildFields();
- $('#type').value=S.type;
- $('#lang').value=S.lang;
- $('#tpl').value=S.template;
- $('#clr').value=S.color;
-}
-function setup(){
- fillTypes();
- $('#type').addEventListener('change',function(){
-  S.type=$('#type').value;
-  S.subject=defaultSubject();
-  inputs.subject.value=S.subject;
-  update();
- });
- $('#lang').addEventListener('change',function(){
-  S.lang=$('#lang').value;
-  S.subject=defaultSubject();
-  S.closing=defaultClosing();
-  inputs.subject.value=S.subject;
-  inputs.closing.value=S.closing;
-  update();
- });
- $('#tpl').addEventListener('change',function(){S.template=$('#tpl').value;update()});
- $('#clr').addEventListener('input',function(){S.color=$('#clr').value;update()});
- $('#reset').addEventListener('click',function(){
-  if(confirm('Saari jaankari saaf karein?')){S=clone(BLANK);buildAll();update()}
- });
- $('#tab-form').addEventListener('click',function(){setMode('form')});
- $('#tab-prev').addEventListener('click',function(){setMode('prev')});
- $('#dl').addEventListener('click',download);
- $('#dl2').addEventListener('click',download);
- window.addEventListener('resize',fit);
- window.addEventListener('afterprint',function(){document.title=ORIG});
-}
+    .wrap { width: min(1220px, 94%); margin: auto; }
 
-setup();
-buildAll();
-update();
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
-})();
-</script>
-</body></html>
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #818cf8; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn.small {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn.danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .btn.danger:hover {
+      border-color: #fb7185;
+      background: rgba(244, 63, 94, 0.16);
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Intro */
+    .intro {
+      padding: 24px 0 14px;
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .intro h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Mobile Mode Switcher */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+      position: sticky;
+      top: 70px;
+      z-index: 30;
+      background: rgba(6, 9, 19, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 8px 0;
+    }
+
+    .tab { flex: 1; }
+    .tab.active {
+      background: #2b3e67;
+      border-color: #818cf8;
+    }
+
+    /* Main Builder Grid */
+    .layout {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 36px;
+    }
+
+    .pane-form {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .pane-preview { min-width: 0; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 10px 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      background: #060a16;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 10px 12px;
+      width: 100%;
+      min-width: 0;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus { border-color: var(--accent-2); }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input[type="color"] {
+      height: 43px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .sw {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s;
+    }
+
+    .sw:hover { transform: scale(1.12); border-color: #fff; }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .pv-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 16px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    #pv-outer {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #dfe4ee;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ==========================================
+       A4 PRINTABLE APPLICATION LETTER SHEET
+       ========================================== */
+    .resume {
+      width: 794px;
+      min-height: 1123px;
+      background: #fff;
+      color: #1b1f2a;
+      transform-origin: top left;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 64px 72px;
+    }
+
+    .l-from { white-space: pre-wrap; margin-bottom: 18px; }
+    .l-from b { font-size: 17px; }
+    .l-date { text-align: right; margin-bottom: 16px; color: #374151; }
+    .l-to { white-space: pre-wrap; margin-bottom: 18px; }
+    .l-sub { font-weight: 700; margin: 0 0 14px; text-decoration: underline; }
+    .l-p { margin: 0 0 12px; white-space: pre-wrap; }
+    .l-close { margin-top: 22px; }
+    .l-sign { margin-top: 38px; font-weight: 700; }
+
+    .t-modern { border-top: 10px solid var(--ac); }
+    .t-modern .l-sub { color: var(--ac); }
+    .t-modern .l-from b { color: var(--ac); }
+
+    /* ==========================================
+       PREMIUM SEO GUIDE, FORMAT TABLE & FAQ
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .seo-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 920px) {
+      .layout { grid-template-columns: 430px minmax(0, 1fr); align-items: start; }
+      .tabs { display: none; }
+      .pane-form, .pane-preview { display: block !important; }
+      .pane-preview { position: sticky; top: 88px; }
+    }
+
+    @media (max-width: 919px) {
+      body.mode-form .pane-preview { display: none; }
+      body.mode-prev .pane-form { display: none; }
+      .pv-bar { display: none; }
+      .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @page { size: A4; margin: 10mm 0; }
+    @media print {
+      html, body { background: #fff !important; }
+      .noprint { display: none !important; }
+      .wrap { width: auto; margin: 0; padding: 0; }
+      .layout { display: block; padding: 0; }
+      .pane-preview { display: block !important; position: static; }
+      #pv-outer { height: auto !important; overflow: visible !important; border: 0; border-radius: 0; background: #fff; box-shadow: none; }
+      #resume { transform: none !important; width: 210mm; min-height: 0; }
+      .l-p { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="mode-form">
+  <header class="noprint">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Related letter and career tools">
+        <a href="cover.html" class="pill-link">✉️ Cover Letter</a>
+        <a href="resume.html" class="pill-link">📝 Resume Builder</a>
+        <a href="biodata.html" class="pill-link">🪪 Biodata Maker</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro noprint">
+      <div class="tool-badge">📜 Formal Prarthana Patra &amp; Office Letters · AI</div>
+      <h1>✍️ Application Letter Maker</h1>
+      <p>Chhutti (Leave), shikayat (Complaint), resignation, NOC ya request application AI se Hindi ya English mein banayein aur A4 PDF download karein.</p>
+    </div>
+
+    <div class="tabs noprint">
+      <button class="btn tab active" id="tab-form" type="button">✏️ Edit Form</button>
+      <button class="btn tab" id="tab-prev" type="button">👁️ Live Preview</button>
+      <button class="btn primary" id="dl2" type="button">PDF ↓</button>
+    </div>
+
+    <div class="layout">
+      <!-- Left: Form Controls -->
+      <section class="pane-form noprint">
+        <div class="grid2">
+          <label class="field">
+            Letter Type
+            <select id="type"></select>
+          </label>
+          <label class="field">
+            Language (Bhasha)
+            <select id="lang">
+              <option value="en">English</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+            </select>
+          </label>
+          <label class="field">
+            Design
+            <select id="tpl">
+              <option value="classic">Classic</option>
+              <option value="modern">Modern (Accent Top)</option>
+            </select>
+          </label>
+          <label class="field">
+            Colour
+            <input type="color" id="clr" value="#1f4e8c">
+          </label>
+        </div>
+
+        <div class="row" id="presets" style="margin:2px 0 8px" aria-label="Accent color presets"></div>
+
+        <div id="fields"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
+          <span style="font-size:0.78rem;color:var(--muted)">💾 Auto-saved in browser</span>
+          <button class="btn small danger" id="reset" type="button">Clear Everything</button>
+        </div>
+
+        <p class="note">Aapki jaankari sirf aapke browser mein rehti hai. AI button dabane par sirf "Kya likhna hai?" wala text AI ko bheja jaata hai—aapka naam ya pata nahi.</p>
+      </section>
+
+      <!-- Right: Live A4 Preview -->
+      <section class="pane-preview">
+        <div class="pv-bar noprint">
+          <button class="btn primary" id="dl" type="button">Download / Save as PDF ↓</button>
+          <button class="btn" id="copyText" type="button">Copy Letter Text</button>
+          <span class="hint">Print dialog mein <strong>"Save as PDF"</strong> chunein.</span>
+        </div>
+        <div id="pv-outer"><div id="resume" class="resume"></div></div>
+      </section>
+    </div>
+
+    <!-- SEO GUIDE, FORMATS TABLE & FAQ -->
+    <div class="seo-wrap noprint">
+      <section class="seo-card">
+        <div class="section-head">
+          <h2>How to Write a Formal Application Letter in Hindi &amp; English</h2>
+          <p>Generate properly structured letters for schools, colleges, banks, and government offices in 3 steps.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Select Letter Type &amp; Language</h3>
+            <p>Pick Leave, Complaint, Resignation, NOC, or Request letter and toggle between English and Hindi (हिन्दी) formatting.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Enter Short Reason &amp; Click AI</h3>
+            <p>Write your dates or issue in simple words inside <strong>Kya likhna hai?</strong> and click <strong>Write Letter with AI</strong> for a respectful formal draft.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Download A4 PDF or Copy Text</h3>
+            <p>Save a clean print-ready A4 PDF or copy the formatted letter text to send via email or WhatsApp.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="seo-card">
+        <div class="section-head">
+          <h2>Supported Application Letter Formats</h2>
+          <p>Pre-configured subject lines and formal salutations in both English and Hindi.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Letter Category</th>
+                <th>English Subject Prefix</th>
+                <th>Hindi Subject (विषय)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Leave Application</strong></td>
+                <td>Application for leave</td>
+                <td>अवकाश हेतु प्रार्थना पत्र</td>
+              </tr>
+              <tr>
+                <td><strong>Complaint Letter</strong></td>
+                <td>Complaint regarding</td>
+                <td>शिकायत के संबंध में</td>
+              </tr>
+              <tr>
+                <td><strong>Certificate / NOC Request</strong></td>
+                <td>Request for issuing certificate</td>
+                <td>प्रमाण पत्र जारी करने हेतु आवेदन</td>
+              </tr>
+              <tr>
+                <td><strong>Resignation Letter</strong></td>
+                <td>Resignation from the post of</td>
+                <td>त्यागपत्र</td>
+              </tr>
+              <tr>
+                <td><strong>Job / General Request</strong></td>
+                <td>Application for the post of / Request regarding</td>
+                <td>पद हेतु आवेदन पत्र / निवेदन पत्र</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="seo-card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Quick answers for Hindi Prarthana Patra, office letters, and PDF export.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Hindi mein prarthana patra (प्रार्थना पत्र) kaise likhein aur PDF download karein?</summary>
+            <p><strong>Language (Bhasha)</strong> dropdown mein <strong>Hindi (हिन्दी)</strong> chunein. "सेवा में", "विषय", "माननीय महोदय/महोदया", aur "आपका आज्ञाकारी" apne aap set ho jayega. Apna karan likhkar <strong>Write Letter with AI</strong> dabayein aur PDF save karein.</p>
+          </details>
+          <details>
+            <summary>Kya AI mere naam, phone ya address ko dekhta hai?</summary>
+            <p>Nahi. Privacy ke liye AI ko sirf wahi chhota reason aur subject bheja jaata hai jo aap <em>Kya likhna hai?</em> box mein likhte hain. Aapka naam, pata aur phone number sirf aapke browser mein rehta hai.</p>
+          </details>
+          <details>
+            <summary>PDF save karte samay page ke upar-neeche date/link kaise hatayein?</summary>
+            <p>Print dialog mein <strong>More Settings</strong> par click karein aur <strong>Headers and footers</strong> ka checkbox uncheck kar dein.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-card">
+        <div class="section-head">
+          <h2>More Writing &amp; Document Tools</h2>
+          <p>Create resumes, cover letters, and biodata PDFs on AARYVON.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="cover.html">
+            <div class="rel-icon">✉️</div>
+            <div>
+              <strong>AI Cover Letter Maker</strong>
+              <small>Tailored job application cover letters</small>
+            </div>
+          </a>
+          <a class="rel-card" href="resume.html">
+            <div class="rel-icon">📝</div>
+            <div>
+              <strong>Free AI Resume Builder</strong>
+              <small>5-template A4 CV &amp; resume maker</small>
+            </div>
+          </a>
+          <a class="rel-card" href="biodata.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Marriage &amp; Job Biodata Maker</strong>
+              <small>Hindi &amp; English A4 biodata PDF</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="noprint">
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Letter, Resume &amp; Student Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var AI_URL = 'https://withered-pine-f129.desichaosdiary.workers.dev';
+    var KEY = 'aaryvon_letter_v1';
+    var ORIG = document.title;
+    function $(s){ return document.querySelector(s); }
+    $('#year').textContent = new Date().getFullYear();
+
+    function today(){
+      try { return new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); }
+      catch (e) { return ''; }
+    }
+
+    /* id, English label, English subject, Hindi subject */
+    var TYPES = [
+      ['leave', 'Leave Application', 'Application for leave', 'अवकाश हेतु प्रार्थना पत्र'],
+      ['complaint', 'Complaint Letter', 'Complaint regarding', 'शिकायत के संबंध में'],
+      ['job', 'Job Application', 'Application for the post of', 'पद हेतु आवेदन पत्र'],
+      ['resign', 'Resignation Letter', 'Resignation from the post of', 'त्यागपत्र'],
+      ['request', 'General Request Letter', 'Request regarding', 'निवेदन पत्र'],
+      ['noc', 'Certificate / NOC Request', 'Request for issuing certificate', 'प्रमाण पत्र जारी करने हेतु आवेदन']
+    ];
+
+    var SAMPLE = {
+      type: 'leave',
+      lang: 'en',
+      template: 'classic',
+      color: '#1f4e8c',
+      name: 'Aarav Sharma',
+      address: '12, MG Road, Pune 411001',
+      phone: '+91 98765 43210',
+      date: today(),
+      to: 'The Principal',
+      org: 'Green Valley Public School',
+      orgaddr: 'Pune',
+      subject: 'Application for leave',
+      details: 'I am unwell with fever and need 3 days of leave from 16 to 18 December 2026.',
+      body: 'I respectfully state that I am suffering from fever and the doctor has advised me to take rest for three days. Therefore, I am unable to attend school from 16 December 2026 to 18 December 2026.\n\nI kindly request you to grant me leave for these three days. I shall be thankful to you.',
+      closing: 'Yours faithfully'
+    };
+
+    var BLANK = {
+      type: 'leave',
+      lang: 'en',
+      template: 'classic',
+      color: '#1f4e8c',
+      name: '',
+      address: '',
+      phone: '',
+      date: today(),
+      to: '',
+      org: '',
+      orgaddr: '',
+      subject: 'Application for leave',
+      details: '',
+      body: '',
+      closing: 'Yours faithfully'
+    };
+
+    var FIELDS = [
+      ['name', 'Your Name', 'input'],
+      ['address', 'Your Address', 'textarea'],
+      ['phone', 'Phone (Optional)', 'input'],
+      ['date', 'Date', 'input'],
+      ['to', 'To (Designation, e.g. The Principal / Branch Manager)', 'input'],
+      ['org', 'Organisation / Office / School Name', 'input'],
+      ['orgaddr', 'Organisation Address / City', 'input'],
+      ['subject', 'Subject', 'input'],
+      ['details', 'Kya likhna hai? (Reason, Dates, Key Details)', 'textarea'],
+      ['body', 'Letter Body (Edit kar sakte hain)', 'textarea'],
+      ['closing', 'Sign-off Closing', 'input']
+    ];
+
+    function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+    function el(tag, cls, text){
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined && text !== '') e.textContent = text;
+      return e;
+    }
+
+    function typeInfo(){
+      for (var i = 0; i < TYPES.length; i++) {
+        if (TYPES[i][0] === S.type) return TYPES[i];
+      }
+      return TYPES[0];
+    }
+
+    function load(){
+      try {
+        var t = localStorage.getItem(KEY);
+        if (t) {
+          var o = JSON.parse(t);
+          if (o && typeof o.body === 'string' && o.type) return o;
+        }
+      } catch (e) {}
+      return clone(SAMPLE);
+    }
+
+    function save(){
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    }
+
+    var S = load();
+    var inputs = {};
+
+    /* ---------- AI Letter Body Writer ---------- */
+    async function askAI(prompt){
+      var r = await fetch(AI_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: prompt.slice(0, 3000), tool: 'write' })
+      });
+      var d = await r.json();
+      if (d.text) return d.text.replace(/[*#]/g, '').trim();
+      throw new Error(d.error ? d.error : 'No response');
+    }
+
+    function aiBody(btn){
+      var info = typeInfo();
+      if (!S.details.trim()) {
+        alert('Pehle "Kya likhna hai?" me thoda likhein (reason, dates).');
+        if (inputs.details) inputs.details.focus();
+        return;
+      }
+      var langName = S.lang === 'hi' ? 'Hindi (Devanagari script)' : 'English';
+      var p = 'Write the body of a formal ' + info[1] + ' in ' + langName + '. Do not include the sender address, date, recipient, subject line, greeting or sign-off. Write 2 to 3 short respectful paragraphs, separated by a blank line. Plain text only, no markdown symbols. Use only the facts given and do not invent names, dates or numbers.\nFacts: ' + S.details + '\nSubject: ' + S.subject;
+      var old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Writing...';
+      askAI(p).then(function(t){
+        S.body = t;
+        inputs.body.value = t;
+        update();
+      }).catch(function(e){
+        alert('AI abhi available nahi hai. ' + String(e.message).slice(0, 150));
+      }).then(function(){
+        btn.disabled = false;
+        btn.textContent = old;
+      });
+    }
+
+    /* ---------- Form ---------- */
+    function buildFields(){
+      var box = $('#fields');
+      box.textContent = '';
+      FIELDS.forEach(function(f){
+        var k = f[0];
+        var l = el('label', 'field', f[1]);
+        var i = document.createElement(f[2] === 'textarea' ? 'textarea' : 'input');
+        if (f[2] !== 'textarea') i.type = 'text';
+        if (k === 'body') i.style.minHeight = '200px';
+        i.value = S[k];
+        i.addEventListener('input', function(){ S[k] = i.value; update(); });
+        l.appendChild(i);
+        inputs[k] = i;
+        box.appendChild(l);
+        if (k === 'details') {
+          var b = el('button', 'btn small primary', '✨ Write Letter with AI');
+          b.type = 'button';
+          b.addEventListener('click', function(){ aiBody(b); });
+          box.appendChild(b);
+        }
+      });
+    }
+
+    function fillTypes(){
+      var s = $('#type');
+      s.textContent = '';
+      TYPES.forEach(function(t){
+        var o = document.createElement('option');
+        o.value = t[0];
+        o.textContent = t[1];
+        s.appendChild(o);
+      });
+    }
+
+    function defaultSubject(){
+      var t = typeInfo();
+      return S.lang === 'hi' ? t[3] : t[2];
+    }
+
+    function defaultClosing(){
+      return S.lang === 'hi' ? 'आपका आज्ञाकारी' : 'Yours faithfully';
+    }
+
+    /* ---------- Preview ---------- */
+    function render(){
+      var r = $('#resume');
+      var hi = S.lang === 'hi';
+      r.className = 'resume t-' + S.template;
+      r.style.setProperty('--ac', S.color);
+      r.textContent = '';
+
+      var from = el('div', 'l-from');
+      from.appendChild(el('b', '', S.name.trim() ? S.name.trim() : (hi ? 'आपका नाम' : 'Your Name')));
+      var lines = [S.address, S.phone].filter(function(x){ return x.trim(); });
+      if (lines.length) from.appendChild(document.createTextNode('\n' + lines.join('\n')));
+      r.appendChild(from);
+
+      if (S.date.trim()) r.appendChild(el('div', 'l-date', S.date.trim()));
+
+      var to = [(hi ? 'सेवा में,' : 'To,'), S.to.trim(), S.org.trim(), S.orgaddr.trim()].filter(function(x){ return x; });
+      r.appendChild(el('div', 'l-to', to.join('\n')));
+
+      if (S.subject.trim()) r.appendChild(el('p', 'l-sub', (hi ? 'विषय: ' : 'Subject: ') + S.subject.trim()));
+      r.appendChild(el('p', 'l-p', hi ? 'माननीय महोदय/महोदया,' : 'Respected Sir/Madam,'));
+
+      S.body.split(/\n\s*\n/).forEach(function(p){
+        p = p.trim();
+        if (p) r.appendChild(el('p', 'l-p', p));
+      });
+
+      if (S.closing.trim()) r.appendChild(el('div', 'l-close', S.closing.trim() + ','));
+      r.appendChild(el('div', 'l-sign', S.name.trim() ? S.name.trim() : ''));
+    }
+
+    function fit(){
+      var out = $('#pv-outer');
+      var r = $('#resume');
+      var w = out.clientWidth;
+      if (w < 50) return;
+      var sc = Math.min(1, w / 794);
+      r.style.transform = 'scale(' + sc + ')';
+      out.style.height = Math.ceil(r.offsetHeight * sc) + 'px';
+    }
+
+    function update(){
+      save();
+      render();
+      fit();
+    }
+
+    /* ---------- Controls ---------- */
+    function setMode(m){
+      document.body.className = 'mode-' + m;
+      $('#tab-form').classList.toggle('active', m === 'form');
+      $('#tab-prev').classList.toggle('active', m === 'prev');
+      if (m === 'prev') fit();
+    }
+
+    function download(){
+      document.title = (S.name.trim() ? S.name.trim() : 'Letter') + ' - ' + typeInfo()[1];
+      window.print();
+    }
+
+    function buildAll(){
+      buildFields();
+      $('#type').value = S.type;
+      $('#lang').value = S.lang;
+      $('#tpl').value = S.template;
+      $('#clr').value = S.color;
+    }
+
+    function setup(){
+      fillTypes();
+
+      var pr = $('#presets');
+      ['#1f4e8c', '#0f766e', '#9b1c3a', '#6d28d9', '#c2410c', '#1b1f2a'].forEach(function(c){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sw';
+        b.style.background = c;
+        b.setAttribute('aria-label', 'Colour ' + c);
+        b.addEventListener('click', function(){ S.color = c; $('#clr').value = c; update(); });
+        pr.appendChild(b);
+      });
+
+      $('#type').addEventListener('change', function(){
+        S.type = $('#type').value;
+        S.subject = defaultSubject();
+        inputs.subject.value = S.subject;
+        update();
+      });
+
+      $('#lang').addEventListener('change', function(){
+        S.lang = $('#lang').value;
+        S.subject = defaultSubject();
+        S.closing = defaultClosing();
+        inputs.subject.value = S.subject;
+        inputs.closing.value = S.closing;
+        update();
+      });
+
+      $('#tpl').addEventListener('change', function(){ S.template = $('#tpl').value; update(); });
+      $('#clr').addEventListener('input', function(){ S.color = $('#clr').value; update(); });
+
+      $('#copyText').addEventListener('click', function(){
+        var hi = S.lang === 'hi';
+        var toLine = [(hi ? 'सेवा में,' : 'To,'), S.to.trim(), S.org.trim(), S.orgaddr.trim()].filter(Boolean).join('\n');
+        var subLine = S.subject.trim() ? (hi ? 'विषय: ' : 'Subject: ') + S.subject.trim() + '\n\n' : '';
+        var greet = (hi ? 'माननीय महोदय/महोदया,' : 'Respected Sir/Madam,') + '\n\n';
+        var close = (S.closing.trim() ? S.closing.trim() + ',\n' : '') + (S.name.trim() || '');
+        var full = toLine + '\n\n' + subLine + greet + S.body.trim() + '\n\n' + close;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(full).then(function(){
+            $('#copyText').textContent = 'Copied ✓';
+            setTimeout(function(){ $('#copyText').textContent = 'Copy Letter Text'; }, 1500);
+          });
+        }
+      });
+
+      $('#reset').addEventListener('click', function(){
+        if (confirm('Saari jaankari saaf karein?')) {
+          S = clone(BLANK);
+          buildAll();
+          update();
+        }
+      });
+
+      $('#tab-form').addEventListener('click', function(){ setMode('form'); });
+      $('#tab-prev').addEventListener('click', function(){ setMode('prev'); });
+      $('#dl').addEventListener('click', download);
+      $('#dl2').addEventListener('click', download);
+      window.addEventListener('resize', fit);
+      window.addEventListener('afterprint', function(){ document.title = ORIG; });
+    }
+
+    setup();
+    buildAll();
+    update();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fit);
+    }
+  })();
+  </script>
+</body>
+</html>
