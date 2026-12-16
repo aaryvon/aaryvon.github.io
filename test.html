@@ -3,8 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <!-- TEST PAGE: Google ko index karne se rokta hai. index.html mein copy karte waqt ye line hata dena. -->
-  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="AARYVON — Free, fast, privacy-first online tools for Study & Exams, Finance, PDFs, AI Studio, Creators, and Daily Utilities.">
   <meta name="theme-color" content="#060913">
   <title>AARYVON — Smart Tools for Study, Finance, PDF & AI</title>
@@ -20,11 +18,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- PDF & ZIP Libraries -->
-  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- PDF & ZIP Libraries (Deferred for faster page load) -->
+  <script defer src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
   <style>
     :root {
@@ -71,7 +69,7 @@
       z-index: 50;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.8);
+      background: rgba(6, 9, 19, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
@@ -303,7 +301,7 @@
       box-shadow: 0 0 22px rgba(99, 102, 241, 0.25);
     }
 
-    /* ===== NEW: Trending Tools Row ===== */
+    /* Trending Tools Row */
     .trending {
       margin: 0 0 46px;
     }
@@ -599,6 +597,51 @@
       letter-spacing: 0.04em;
     }
 
+    /* STUDY & EXAM HUB — DISTINCT PREMIUM TEAL-EMERALD THEME */
+    .cat-banner.study {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.28) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(6, 78, 59, 0.35) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.48);
+      box-shadow: 0 18px 40px -15px rgba(20, 184, 166, 0.28), inset 0 1px 0 rgba(94, 234, 212, 0.22);
+    }
+
+    .cat-banner.study::before {
+      width: 6px;
+      background: linear-gradient(180deg, #2dd4bf, #10b981, #f59e0b);
+    }
+
+    .cat-banner.study .cat-emblem {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.26), rgba(16, 185, 129, 0.18));
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.25);
+    }
+
+    .cat-banner.study .cat-pill-count {
+      background: rgba(13, 148, 136, 0.22);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+    }
+
+    #study-hub .tool {
+      background: linear-gradient(165deg, rgba(15, 38, 46, 0.72), rgba(10, 16, 28, 0.9));
+      border-color: rgba(45, 212, 191, 0.16);
+    }
+
+    #study-hub .tool:hover {
+      border-color: rgba(45, 212, 191, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.78), 0 0 26px -8px rgba(45, 212, 191, 0.28);
+    }
+
+    #study-hub .icon-box {
+      background: rgba(45, 212, 191, 0.13);
+      border-color: rgba(45, 212, 191, 0.28);
+    }
+
+    #study-hub .tool:hover .btn {
+      background: rgba(20, 184, 166, 0.24);
+      border-color: rgba(45, 212, 191, 0.5);
+      color: #ccfbf1;
+    }
+
     /* Premium Bento Tool Grid */
     .grid {
       display: grid;
@@ -618,7 +661,6 @@
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s, background 0.25s;
     }
 
-    /* ===== NEW: top accent line that grows on hover ===== */
     .tool::before {
       content: "";
       position: absolute;
@@ -633,7 +675,6 @@
       transition: opacity 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* ===== NEW: Popular badge ===== */
     .tool.popular::after {
       content: "🔥 Popular";
       position: absolute;
@@ -649,7 +690,6 @@
       box-shadow: 0 6px 16px -4px rgba(251, 146, 60, 0.55);
     }
 
-    /* ===== NEW: stronger hover glow + lift ===== */
     .tool:hover {
       transform: translateY(-6px);
       border-color: var(--border-bright);
@@ -758,6 +798,42 @@
       margin-bottom: 48px;
     }
 
+    /* Floating Back to Top Button */
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s, transform 0.22s, border-color 0.2s;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .to-top:hover {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -803,7 +879,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .tool, .tool::before, .tool .icon-box, .trend-card, .trend-card .go { transition: none; }
+      .tool, .tool::before, .tool .icon-box, .trend-card, .trend-card .go, .to-top { transition: none; }
       .tool:hover, .trend-card:hover { transform: none; }
       .tool:hover .icon-box { transform: none; }
     }
@@ -843,7 +919,7 @@
       </div>
 
       <div class="stats">
-        <span>⚡ <strong id="toolCount">45</strong> <span data-en="Smart Tools" data-hi="स्मार्ट टूल्स">Smart Tools</span></span>
+        <span>⚡ <strong id="toolCount">46</strong> <span data-en="Smart Tools" data-hi="स्मार्ट टूल्स">Smart Tools</span></span>
         <span>🔒 <strong data-en="Browser-Local" data-hi="ब्राउज़र में प्रोसेस">Browser-Local</strong> <span data-en="PDF & Image" data-hi="PDF और इमेज">PDF & Image</span></span>
         <span>✨ <strong data-en="100% Free" data-hi="पूरी तरह मुफ़्त">100% Free</strong> <span data-en="No Login Required" data-hi="बिना लॉगिन">No Login Required</span></span>
       </div>
@@ -860,9 +936,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         NEW: TRENDING TOOLS ROW
-         ========================================== -->
+    <!-- TRENDING TOOLS ROW -->
     <section class="trending" id="trending">
       <div class="trend-head">
         <h2 data-en="🔥 Trending Tools" data-hi="🔥 ट्रेंडिंग टूल्स">🔥 Trending Tools</h2>
@@ -1408,6 +1482,8 @@
     </section>
   </main>
 
+  <button class="to-top" id="toTop" aria-label="Back to top" title="Back to Top">↑</button>
+
   <footer>
     <div class="wrap">
       <div class="foot">
@@ -1418,7 +1494,7 @@
           <a href="contact.html" style="color:var(--text);text-decoration:none;font-weight:600">Contact</a>
         </nav>
       </div>
-      <p class="note">PDF and image tools run 100% locally in your browser—your files never leave your device. Calculators provide general estimates only.</p>
+      <p class="note">PDF and image tools run locally in your browser—your files never leave your device. Calculators provide general estimates only.</p>
     </div>
   </footer>
 
@@ -1435,6 +1511,13 @@
       const pill = sec.querySelector('.cat-pill-count');
       if (pill) pill.textContent = `${count} TOOLS`;
     });
+
+    // Floating Back to Top button
+    const toTop = $('#toTop');
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    toTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
     let cat = 'all', hindi = false;
 
@@ -1464,13 +1547,10 @@
           }
         });
 
-        // Hide entire category box if zero tools match inside it
         sec.classList.toggle('hide', visibleInSection === 0);
       });
 
-      // Trending row sirf tab dikhao jab search/filter na lagi ho
       $('#trending').classList.toggle('hide', q !== '' || cat !== 'all');
-
       $('#emptyState').classList.toggle('hide', totalVisible > 0);
     }
 
@@ -1687,7 +1767,7 @@
       if (t === 'compress' || t === 'resize') {
         show(
           t === 'compress' ? 'Image Compressor' : 'Image Resizer',
-          '100% browser-local processing. Your photos never upload to any server.',
+          'Browser-local processing. Your photos never upload to any server.',
           `<label class="field">Choose Image<input id="file" type="file" accept="image/*"></label>` +
           (t === 'resize' ? inp('Width (px)', 'w', 'number', '1080') + inp('Height (px)', 'h', 'number', '1080') : inp('JPEG Quality (10–100)', 'q', 'number', '75')) +
           `<div class="actions"><button class="btn primary" id="go">Process Image</button></div>` + outBox(false),
