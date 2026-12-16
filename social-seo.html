@@ -1,162 +1,1050 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Social Media and SEO Tools - AARYVON</title>
-<meta name="description" content="Free AI social media and SEO tools: caption, hashtag, bio, YouTube title, meta tags, keywords and blog ideas.">
-<meta name="theme-color" content="#0b1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
-.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
-.logo span{color:var(--mint)}
-.back{color:var(--muted);font-size:.9rem}
-.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
-.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
-.intro p{margin:0 0 14px;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
-.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
-.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
-.btn.danger{color:#ff9aa8}
-.btn:disabled{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.tab{flex:1}
-.tab.active{background:#2b3e67;border-color:#6e8bc8}
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.pane-preview{min-width:0}
-.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
-.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
-.field textarea{min-height:84px;resize:vertical}
-.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
-input[type=color]{height:44px;padding:3px;cursor:pointer}
-.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-h3.sec{margin:20px 0 2px;font-size:1.05rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:14px}
-.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:.82rem}
-#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free 8-in-1 AI Social Media & SEO Tools — Generate Instagram Captions, Hashtags, Bios, YouTube Titles & Descriptions, SEO Meta Tags, Keyword Ideas, and Blog Outlines in Hindi, Hinglish, and English.">
+  <meta name="keywords" content="ai social media caption generator, hashtag generator instagram youtube, youtube title description generator, free seo meta description generator, keyword ideas tool hindi english">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/social-seo.html">
+  <title>Free 8-in-1 AI Social Media &amp; SEO Tools (Captions, YouTube &amp; Keywords) — AARYVON</title>
 
-footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
-.out{white-space:pre-wrap;background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:200px;line-height:1.7}
-.out.empty{color:var(--muted)}
-.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.grid2 .field{margin:6px 0}
-.grp{margin:16px 0 6px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
-.tl{display:flex;flex-wrap:wrap;gap:8px}
-.tl button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
-.tl button.on{background:#2b3e67;border-color:#6e8bc8}
-</style></head>
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Free 8-in-1 AI Social Media &amp; SEO Studio — AARYVON">
+  <meta property="og:description" content="Create scroll-stopping Instagram captions, grouped hashtags, bios, YouTube titles, SEO meta tags, keywords, and blog outlines in Hindi, Hinglish, or English.">
+  <meta property="og:url" content="https://aaryvon.github.io/social-seo.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON 8-in-1 AI Social Media & SEO Studio",
+        "url": "https://aaryvon.github.io/social-seo.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free 8-in-1 AI content and SEO suite including Caption Writer, Hashtag Generator, Bio Generator, YouTube Title & Description Generator, SEO Meta Tags, Keyword Ideas, Blog Titles, and Blog Outline builder in English, Hindi, and Hinglish."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which 8 Social Media and SEO tools are included in this studio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Social Media section includes Caption Writer, Hashtag Generator (30 grouped tags), Bio Generator (150-character options), and YouTube Title & Description Generator. The SEO section includes Meta Title & Description, Keyword Ideas (30 short, long-tail, and question keywords), Blog Title Ideas, and Detailed Blog Outline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I generate Instagram captions, hashtags, and YouTube descriptions in Hindi or Hinglish?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select Hindi, Hinglish, or English from the Language menu along with your preferred tone (Friendly, Professional, Funny, Inspiring, or Bold) to tailor output for Indian and global audiences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the recommended character limits for SEO Meta Titles, Meta Descriptions, and Instagram Bios?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Search typically displays up to 55–60 characters for Meta Titles and 150–160 characters for Meta Descriptions. Instagram profile bios allow up to 150 characters, while YouTube video titles are best kept under 65–70 characters to avoid truncation on mobile screens."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 10%, rgba(45, 212, 191, 0.14), transparent 38%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1160px, 92%); margin: auto; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #818cf8; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn.small {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn.danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Hero Header */
+    .hero-top {
+      text-align: center;
+      padding: 30px 0 18px;
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-top p {
+      margin: 0 auto;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Tool Selector Card */
+    .selector-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+    }
+
+    .grp-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grp {
+      margin: 0 0 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #5eead4;
+    }
+
+    .tl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tl button {
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 22, 0.72);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .tl button:hover {
+      color: var(--text);
+      border-color: #818cf8;
+    }
+
+    .tl button.on {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 6px 18px -6px rgba(45, 212, 191, 0.5);
+    }
+
+    /* Main Studio Grid */
+    .studio {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 24px;
+      padding-bottom: 36px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .studio-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .active-tool-head {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .active-tool-head h2 {
+      margin: 0 0 2px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .active-tool-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field select:focus,
+    .field textarea:focus { border-color: var(--accent-2); }
+
+    .note-box {
+      margin-top: auto;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    /* Output Area */
+    .out-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .out-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .out-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    textarea.out-box {
+      flex: 1;
+      width: 100%;
+      min-height: 310px;
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      color: #f1f5f9;
+      font: 0.95rem/1.75 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea.out-box:focus { border-color: var(--accent-2); }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================
+       PREMIUM SEO GUIDE, LIMITS TABLE & FAQ
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .grp-row, .studio, .steps-grid, .related-grid, .grid2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
 <body>
-<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
-<main class="wrap">
- <div class="intro"><h1>Social Media &amp; SEO Tools</h1><p>Caption, hashtag, bio, YouTube title, meta tags, keywords aur blog ideas, AI se second me. Hindi aur English dono chalte hain.</p></div>
- <section class="pane-form">
-  <div class="grp">Social media</div>
-  <div class="tl" id="tl-social"></div>
-  <div class="grp">SEO</div>
-  <div class="tl" id="tl-seo"></div>
-  <h3 class="sec" id="tname">Tool</h3>
-  <p class="hint" id="thint"></p>
-  <label class="field"><span id="tlabel">Topic</span><textarea id="topic"></textarea></label>
-  <div class="grid2">
-   <label class="field">Tone<select id="tone"><option>Friendly</option><option>Professional</option><option>Funny</option><option>Inspiring</option><option>Bold</option></select></label>
-   <label class="field">Language<select id="lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></label>
-  </div>
-  <div class="row"><button class="btn primary" id="go" type="button">Generate</button></div>
-  <h3 class="sec">Result</h3>
-  <div id="out" class="out empty">Aapka result yahan dikhega.</div>
-  <div class="row"><button class="btn small" id="copy" type="button">Copy</button><button class="btn small" id="again" type="button">Generate again</button></div>
-  <p class="note">Private ya sensitive jaankari AI tool mein na daalein. AI ka likha ek baar padh kar apne hisaab se badal lein.</p>
- </section>
-</main>
-<footer class="pf"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
-<script>
-(function(){
-var AI_URL='https://withered-pine-f129.desichaosdiary.workers.dev';
-function $(s){return document.querySelector(s)}
-var PLAIN=' Plain text only, no markdown symbols like asterisks or hash signs.';
-var TOOLS=[
- {id:'caption',g:'social',n:'Caption Writer',hint:'Post ke liye 5 alag captions.',lab:'Post kis baare me hai?',ph:'e.g. Meri nayi cafe ka opening day',
-  p:function(t,tone,lang){return 'Write 5 different social media captions for this post. Each caption 1-3 short lines with fitting emojis and a call to action. Tone: '+tone+'. Language: '+lang+'. Number them 1 to 5.'+PLAIN+'\nPost: '+t}},
- {id:'hashtag',g:'social',n:'Hashtag Generator',hint:'Trending-style hashtags, groups me.',lab:'Topic ya niche',ph:'e.g. fitness for beginners',
-  p:function(t,tone,lang){return 'Give 30 relevant hashtags for this topic, grouped as: High reach (10), Medium (10), Niche (10). Put hashtags on one line per group, separated by spaces. Language of words: '+lang+'.\nTopic: '+t}},
- {id:'bio',g:'social',n:'Bio Generator',hint:'Instagram / LinkedIn bio ke 5 options.',lab:'Aap kya karte ho?',ph:'e.g. Fitness coach from Pune, helping people lose weight',
-  p:function(t,tone,lang){return 'Write 5 short profile bio options (max 150 characters each) with a few emojis. Tone: '+tone+'. Language: '+lang+'. Number them 1 to 5.'+PLAIN+'\nAbout me: '+t}},
- {id:'ytitle',g:'social',n:'YouTube Title & Description',hint:'10 titles aur 1 description.',lab:'Video kis baare me hai?',ph:'e.g. Phone ki battery life badhane ke 5 tareeke',
-  p:function(t,tone,lang){return 'Write 10 catchy YouTube video titles (under 70 characters), then one SEO-friendly description of about 100 words with a short hashtag line at the end. Tone: '+tone+'. Language: '+lang+'.'+PLAIN+'\nVideo topic: '+t}},
- {id:'meta',g:'seo',n:'Meta Title & Description',hint:'Google result ke liye 3 options.',lab:'Page ya blog kis baare me hai?',ph:'e.g. Online EMI calculator for home loan',
-  p:function(t,tone,lang){return 'Write 3 options of SEO meta title (max 60 characters) and meta description (max 155 characters) for this page. Label them Option 1 to 3 and show the title and description on separate lines. Language: '+lang+'.'+PLAIN+'\nPage: '+t}},
- {id:'keywords',g:'seo',n:'Keyword Ideas',hint:'Related keywords aur long-tail ideas.',lab:'Main keyword ya topic',ph:'e.g. home loan EMI',
-  p:function(t,tone,lang){return 'Suggest 30 SEO keyword ideas for this topic: 10 short keywords, 10 long-tail keywords, 10 question-style keywords people search. One per line, grouped with a heading line. Language: '+lang+'.'+PLAIN+'\nTopic: '+t}},
- {id:'blogtitle',g:'seo',n:'Blog Title Ideas',hint:'15 click-worthy blog titles.',lab:'Blog ka topic',ph:'e.g. Work from home tips',
-  p:function(t,tone,lang){return 'Write 15 click-worthy, SEO-friendly blog post titles (under 65 characters) for this topic. Tone: '+tone+'. Language: '+lang+'. Number them.'+PLAIN+'\nTopic: '+t}},
- {id:'outline',g:'seo',n:'Blog Outline',hint:'H1, H2 aur points wala outline.',lab:'Blog ka topic',ph:'e.g. How to start freelancing in India',
-  p:function(t,tone,lang){return 'Create a detailed blog post outline: one H1 title, an intro line, 6 to 8 H2 sections each with 2-3 bullet points, an FAQ with 4 questions, and a conclusion. Tone: '+tone+'. Language: '+lang+'.'+PLAIN+'\nTopic: '+t}}
-];
-var cur=TOOLS[0];
-var last='';
+  <header>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
 
-function pick(t){
- cur=t;
- $('#tname').textContent=t.n;
- $('#thint').textContent=t.hint;
- $('#tlabel').textContent=t.lab;
- $('#topic').placeholder=t.ph;
- var bs=document.querySelectorAll('.tl button');
- for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-id')===t.id)}
-}
-function build(){
- TOOLS.forEach(function(t){
-  var b=document.createElement('button');
-  b.type='button';
-  b.textContent=t.n;
-  b.setAttribute('data-id',t.id);
-  b.addEventListener('click',function(){pick(t)});
-  $(t.g==='social'?'#tl-social':'#tl-seo').appendChild(b);
- });
- pick(TOOLS[0]);
-}
-async function askAI(prompt){
- var r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt.slice(0,3500),tool:'write'})});
- var d=await r.json();
- if(d.text){return d.text.replace(/[*#]/g,'').trim()}
- throw new Error(d.error?d.error:'No response');
-}
-function go(){
- var topic=$('#topic').value.trim();
- if(!topic){alert('Pehle topic likhein.');return}
- var b=$('#go');
- b.disabled=true;
- b.textContent='Writing...';
- askAI(cur.p(topic,$('#tone').value,$('#lang').value)).then(function(t){
-  last=t;
-  var o=$('#out');
-  o.className='out';
-  o.textContent=t;
- }).catch(function(e){
-  alert('AI abhi available nahi hai. '+String(e.message).slice(0,150));
- }).then(function(){
-  b.disabled=false;
-  b.textContent='Generate';
- });
-}
-function copy(){
- if(!last){return}
- if(navigator.clipboard){navigator.clipboard.writeText(last).then(function(){alert('Copy ho gaya')},function(){alert('Copy nahi ho paya')})}
-}
-build();
-$('#go').addEventListener('click',go);
-$('#again').addEventListener('click',go);
-$('#copy').addEventListener('click',copy);
-})();
-</script>
-</body></html>
+      <nav class="nav-links" aria-label="Related creator and SEO tools">
+        <a href="script.html" class="pill-link">🎬 AI Script Writer</a>
+        <a href="pdf-ai.html" class="pill-link">📑 PDF AI Tool</a>
+        <a href="ocr-text.html" class="pill-link">🔍 Image to Text OCR</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-top">
+      <div class="tool-badge">🚀 8-in-1 Growth Suite · Social Media &amp; Google SEO</div>
+      <h1>📣 Social Media &amp; SEO AI Studio</h1>
+      <p>Instagram captions, hashtags, bio, YouTube title-description, SEO meta tags, keywords aur blog outline—ek hi jagah Hindi, Hinglish ya English mein banayein.</p>
+    </section>
+
+    <!-- Tool Category Picker -->
+    <section class="selector-card" aria-label="Select AI Social or SEO tool">
+      <div class="grp-row">
+        <div>
+          <div class="grp">📱 Social Media Tools</div>
+          <div class="tl" id="tl-social"></div>
+        </div>
+        <div>
+          <div class="grp">🔍 Google SEO &amp; Blog Tools</div>
+          <div class="tl" id="tl-seo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Studio -->
+    <section class="studio">
+      <!-- Left: Input Form -->
+      <div class="card studio-card">
+        <div class="active-tool-head">
+          <h2 id="tname">Caption Writer</h2>
+          <p id="thint">Post ke liye 5 alag captions.</p>
+        </div>
+
+        <label class="field">
+          <span id="tlabel">Post kis baare me hai?</span>
+          <textarea id="topic" placeholder="e.g. Meri nayi cafe ka opening day"></textarea>
+        </label>
+
+        <div class="grid2">
+          <label class="field">
+            Tone &amp; Style
+            <select id="tone">
+              <option>Friendly</option>
+              <option>Professional</option>
+              <option>Funny</option>
+              <option>Inspiring</option>
+              <option>Bold</option>
+            </select>
+          </label>
+          <label class="field">
+            Language (Bhasha)
+            <select id="lang">
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Hinglish</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <button class="btn primary" id="go" type="button">✨ Generate</button>
+          <button class="btn" id="again" type="button">↻ Generate Again</button>
+        </div>
+
+        <div class="note-box">
+          <strong>Pro Tip:</strong> Private ya sensitive personal jaankari AI box mein na daalein. Generate hone ke baad aap right side box mein seedhe text edit karke copy ya <code>.txt</code> save kar sakte hain.
+        </div>
+      </div>
+
+      <!-- Right: Editable Output -->
+      <div class="card studio-card">
+        <div class="out-head">
+          <h2>Generated Content (Editable)</h2>
+          <div class="out-actions">
+            <button class="btn small primary" id="copy" type="button">Copy</button>
+            <button class="btn small" id="dltxt" type="button">Save .TXT</button>
+            <button class="btn small danger" id="clearOut" type="button">Clear</button>
+          </div>
+        </div>
+
+        <textarea id="out" class="out-box" placeholder="Upar se koi tool chunein, topic likhein aur 'Generate' dabayein—aapka result yahan dikhega..."></textarea>
+
+        <div class="meta-bar">
+          <span id="charStats">0 words · 0 characters</span>
+          <span>⚡ Instant Copy &amp; Edit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO GUIDE, CHARACTER LIMITS TABLE & FAQ -->
+    <div class="seo-wrap">
+      <!-- How to Use -->
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Use AARYVON Social Media &amp; SEO AI Tools</h2>
+          <p>Create high-engagement social posts and search-optimized website tags in seconds.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Pick One of 8 Specialized Tools</h3>
+            <p>Choose from Caption, Hashtag, Bio, YouTube Title/Description, Meta Tags, Keyword Ideas, Blog Titles, or Blog Outline.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Select Tone &amp; Hindi / Hinglish</h3>
+            <p>Enter your post or webpage topic, pick a matching tone, and choose English, Hindi, or Hinglish output.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Tweak, Copy &amp; Publish</h3>
+            <p>Edit any line directly in the result box, verify character counts, and copy with one click for Instagram, YouTube, or your website.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Character Limit Reference Table -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Social Media &amp; Google SEO Character Limit Cheat Sheet</h2>
+          <p>Optimal lengths to prevent text cut-offs on mobile feeds and Google Search results.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform / Element</th>
+                <th>Recommended Length</th>
+                <th>Best Practice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google SEO Meta Title</strong></td>
+                <td class="mono">50 – 60 characters</td>
+                <td>Place primary keyword near the start + brand name at end</td>
+              </tr>
+              <tr>
+                <td><strong>Google SEO Meta Description</strong></td>
+                <td class="mono">140 – 160 characters</td>
+                <td>Summarize page benefit clearly with an action cue</td>
+              </tr>
+              <tr>
+                <td><strong>YouTube Video Title</strong></td>
+                <td class="mono">55 – 70 characters</td>
+                <td>Keep high-curiosity words in the first 50 characters</td>
+              </tr>
+              <tr>
+                <td><strong>Instagram / LinkedIn Bio</strong></td>
+                <td class="mono">Max 150 characters (IG)</td>
+                <td>State who you help, niche, and clear CTA in 2–3 short lines</td>
+              </tr>
+              <tr>
+                <td><strong>Instagram Hashtags</strong></td>
+                <td class="mono">8 – 15 targeted tags</td>
+                <td>Mix broad reach tags with specific niche &amp; local tags</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Tips for getting higher reach on Instagram, YouTube, and Google Search.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>YouTube video ke liye title aur description kaise likhein taaki search mein aaye?</summary>
+            <p><strong>YouTube Title &amp; Description</strong> tool chunein aur apne video ka main topic likhein. Yeh tool 70 characters ke andar 10 catchy titles aur ~100 words ka keyword-rich description + hashtags bana kar deta hai.</p>
+          </details>
+          <details>
+            <summary>Website ya blog ke liye Meta Title aur Meta Description kyun zaroori hai?</summary>
+            <p>Jab koi user Google par search karta hai, toh sabse pehle aapke page ka <strong>Meta Title</strong> aur <strong>Meta Description</strong> dikhta hai. Sahi length (60 aur 155 characters) aur clear keywords hone se Click-Through Rate (CTR) badhta hai.</p>
+          </details>
+          <details>
+            <summary>Kya main ek hi topic par alag-alag options generate kar sakta hoon?</summary>
+            <p>Bilkul! Agar pehla result pasand na aaye ya aapko aur ideas chahiye hon, toh <strong>Generate Again</strong> button dabayein—AI naye angles aur lines taiyar kar dega.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Creator & AI Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More AI &amp; Creator Utilities</h2>
+          <p>Write full video scripts, summarize PDFs, and extract text on AARYVON.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="script.html">
+            <div class="rel-icon">🎬</div>
+            <div>
+              <strong>Free AI Script Writer</strong>
+              <small>Write YouTube, Reel &amp; Short scripts with hooks</small>
+            </div>
+          </a>
+          <a class="rel-card" href="pdf-ai.html">
+            <div class="rel-icon">📑</div>
+            <div>
+              <strong>PDF AI Summarizer &amp; Q&amp;A</strong>
+              <small>Turn research PDFs into blog &amp; video notes</small>
+            </div>
+          </a>
+          <a class="rel-card" href="ocr-text.html">
+            <div class="rel-icon">🔍</div>
+            <div>
+              <strong>Image to Text (OCR) Studio</strong>
+              <small>Extract Hindi &amp; English text from images</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free AI Social Media, SEO &amp; Creator Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var AI_URL = 'https://withered-pine-f129.desichaosdiary.workers.dev';
+    function $(s){ return document.querySelector(s); }
+    $('#year').textContent = new Date().getFullYear();
+
+    var PLAIN = ' Plain text only, no markdown symbols like asterisks or hash signs.';
+    var TOOLS = [
+      {
+        id: 'caption', g: 'social', n: 'Caption Writer',
+        hint: 'Instagram ya Facebook post ke liye 5 alag captions.',
+        lab: 'Post kis baare me hai?', ph: 'e.g. Meri nayi cafe ka opening day',
+        p: function(t, tone, lang){
+          return 'Write 5 different social media captions for this post. Each caption 1-3 short lines with fitting emojis and a call to action. Tone: ' + tone + '. Language: ' + lang + '. Number them 1 to 5.' + PLAIN + '\nPost: ' + t;
+        }
+      },
+      {
+        id: 'hashtag', g: 'social', n: 'Hashtag Generator',
+        hint: 'High-reach, Medium aur Niche groups me 30 hashtags.',
+        lab: 'Topic ya niche', ph: 'e.g. fitness for beginners / hindi shayari',
+        p: function(t, tone, lang){
+          return 'Give 30 relevant hashtags for this topic, grouped as: High reach (10), Medium (10), Niche (10). Put hashtags on one line per group, separated by spaces. Language of words: ' + lang + '.\nTopic: ' + t;
+        }
+      },
+      {
+        id: 'bio', g: 'social', n: 'Bio Generator',
+        hint: 'Instagram / LinkedIn profile bio ke 5 crisp options (150 chars).',
+        lab: 'Aap kya karte ho?', ph: 'e.g. Fitness coach from Pune, helping people lose weight',
+        p: function(t, tone, lang){
+          return 'Write 5 short profile bio options (max 150 characters each) with a few emojis. Tone: ' + tone + '. Language: ' + lang + '. Number them 1 to 5.' + PLAIN + '\nAbout me: ' + t;
+        }
+      },
+      {
+        id: 'ytitle', g: 'social', n: 'YouTube Title & Description',
+        hint: '10 catchy YouTube titles aur 1 SEO-friendly description.',
+        lab: 'Video kis baare me hai?', ph: 'e.g. Phone ki battery life badhane ke 5 tareeke',
+        p: function(t, tone, lang){
+          return 'Write 10 catchy YouTube video titles (under 70 characters), then one SEO-friendly description of about 100 words with a short hashtag line at the end. Tone: ' + tone + '. Language: ' + lang + '.' + PLAIN + '\nVideo topic: ' + t;
+        }
+      },
+      {
+        id: 'meta', g: 'seo', n: 'Meta Title & Description',
+        hint: 'Google Search result ke liye 3 SEO meta tag options.',
+        lab: 'Webpage ya blog kis baare me hai?', ph: 'e.g. Online exam photo resizer 20kb to 50kb',
+        p: function(t, tone, lang){
+          return 'Write 3 options of SEO meta title (max 60 characters) and meta description (max 155 characters) for this page. Label them Option 1 to 3 and show the title and description on separate lines. Language: ' + lang + '.' + PLAIN + '\nPage: ' + t;
+        }
+      },
+      {
+        id: 'keywords', g: 'seo', n: 'Keyword Ideas',
+        hint: '30 short, long-tail aur question-style Google keywords.',
+        lab: 'Main keyword ya topic', ph: 'e.g. home loan EMI calculator',
+        p: function(t, tone, lang){
+          return 'Suggest 30 SEO keyword ideas for this topic: 10 short keywords, 10 long-tail keywords, 10 question-style keywords people search. One per line, grouped with a heading line. Language: ' + lang + '.' + PLAIN + '\nTopic: ' + t;
+        }
+      },
+      {
+        id: 'blogtitle', g: 'seo', n: 'Blog Title Ideas',
+        hint: '15 click-worthy, SEO-friendly article headlines.',
+        lab: 'Blog ka topic', ph: 'e.g. Work from home tips for students',
+        p: function(t, tone, lang){
+          return 'Write 15 click-worthy, SEO-friendly blog post titles (under 65 characters) for this topic. Tone: ' + tone + '. Language: ' + lang + '. Number them.' + PLAIN + '\nTopic: ' + t;
+        }
+      },
+      {
+        id: 'outline', g: 'seo', n: 'Blog Outline',
+        hint: 'Complete H1, H2 sections, bullet points aur FAQ outline.',
+        lab: 'Blog ka topic', ph: 'e.g. How to start freelancing in India',
+        p: function(t, tone, lang){
+          return 'Create a detailed blog post outline: one H1 title, an intro line, 6 to 8 H2 sections each with 2-3 bullet points, an FAQ with 4 questions, and a conclusion. Tone: ' + tone + '. Language: ' + lang + '.' + PLAIN + '\nTopic: ' + t;
+        }
+      }
+    ];
+
+    var cur = TOOLS[0];
+
+    function updateStats(){
+      var val = $('#out').value;
+      var words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      $('#charStats').textContent = words + ' words · ' + val.length + ' characters';
+    }
+
+    function pick(t){
+      cur = t;
+      $('#tname').textContent = t.n;
+      $('#thint').textContent = t.hint;
+      $('#tlabel').textContent = t.lab;
+      $('#topic').placeholder = t.ph;
+      var bs = document.querySelectorAll('.tl button');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].classList.toggle('on', bs[i].getAttribute('data-id') === t.id);
+      }
+    }
+
+    function build(){
+      TOOLS.forEach(function(t){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = t.n;
+        b.setAttribute('data-id', t.id);
+        b.addEventListener('click', function(){ pick(t); });
+        $(t.g === 'social' ? '#tl-social' : '#tl-seo').appendChild(b);
+      });
+      pick(TOOLS[0]);
+    }
+
+    async function askAI(prompt){
+      var r = await fetch(AI_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: prompt.slice(0, 3500), tool: 'write' })
+      });
+      var d = await r.json();
+      if (d.text) return d.text.replace(/[*#]/g, '').trim();
+      throw new Error(d.error ? d.error : 'No response');
+    }
+
+    function go(){
+      var topic = $('#topic').value.trim();
+      if (!topic) {
+        alert('Pehle topic likhein.');
+        $('#topic').focus();
+        return;
+      }
+      var b = $('#go');
+      var ag = $('#again');
+      b.disabled = true;
+      ag.disabled = true;
+      b.textContent = 'Generating...';
+      $('#out').value = 'AI aapke liye ' + cur.n + ' taiyar kar raha hai...';
+
+      askAI(cur.p(topic, $('#tone').value, $('#lang').value)).then(function(t){
+        $('#out').value = t;
+        updateStats();
+      }).catch(function(e){
+        $('#out').value = '';
+        updateStats();
+        alert('AI abhi available nahi hai. ' + String(e.message).slice(0, 150));
+      }).then(function(){
+        b.disabled = false;
+        ag.disabled = false;
+        b.textContent = '✨ Generate';
+      });
+    }
+
+    build();
+    $('#out').addEventListener('input', updateStats);
+    $('#go').addEventListener('click', go);
+    $('#again').addEventListener('click', go);
+
+    $('#copy').addEventListener('click', function(){
+      var text = $('#out').value;
+      if (!text.trim() || !navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(function(){
+        $('#copy').textContent = 'Copied ✓';
+        setTimeout(function(){ $('#copy').textContent = 'Copy'; }, 1500);
+      });
+    });
+
+    $('#dltxt').addEventListener('click', function(){
+      var text = $('#out').value;
+      if (!text.trim()) return;
+      var url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'aaryvon-' + cur.id + '.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    });
+
+    $('#clearOut').addEventListener('click', function(){
+      $('#out').value = '';
+      updateStats();
+    });
+  })();
+  </script>
+</body>
+</html>
