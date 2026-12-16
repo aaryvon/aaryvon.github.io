@@ -233,7 +233,7 @@
     .search-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       max-width: 640px;
       margin: 0 auto 22px;
       padding: 7px;
@@ -263,7 +263,24 @@
       padding: 10px 6px;
       outline: none;
       font-size: 0.96rem;
+      min-width: 0;
     }
+
+    .clear-search {
+      background: rgba(148, 163, 184, 0.14);
+      border: none;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .clear-search.show { display: grid; }
+    .clear-search:hover { color: var(--text); background: rgba(148, 163, 184, 0.24); }
 
     .stats {
       display: flex;
@@ -934,7 +951,8 @@
 
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input id="search" placeholder="Search tools (e.g. Exam Photo, PDF Merge, GST, OCR, Thumbnail)..." aria-label="Search tools">
+        <input id="search" placeholder="Search tools (e.g. Exam Photo, CGPA, UPI, Wedding, PDF, GST)..." aria-label="Search tools">
+        <button type="button" class="clear-search" id="clearSearch" aria-label="Clear search" title="Clear">✕</button>
         <button class="btn primary" id="find" data-en="Find Tool" data-hi="खोजें">Find Tool</button>
       </div>
 
@@ -1443,7 +1461,7 @@
           <button class="btn" data-tool="stt"><span>Launch Tool</span><span>→</span></button>
         </article>
 
-        <article class="tool" data-name="Wedding card maker invitation shaadi marriage pdf png" data-cat="utility">
+        <article class="tool" data-name="wedding card maker invitation shaadi marriage pdf png" data-cat="utility">
           <div class="tool-top"><div class="icon-box">💍</div><span class="cat-tag">Design</span></div>
           <h3>Wedding Card Maker</h3>
           <p>Design royal Indian & modern wedding invitations in PNG or PDF.</p>
@@ -1549,6 +1567,7 @@
 
     function filter() {
       const q = $('#search').value.toLowerCase().trim();
+      $('#clearSearch').classList.toggle('show', q.length > 0);
       let totalVisible = 0;
 
       $$('.cat-section').forEach(sec => {
@@ -1576,6 +1595,20 @@
 
     $('#search').oninput = filter;
     $('#find').onclick = filter;
+    $('#clearSearch').onclick = () => {
+      $('#search').value = '';
+      filter();
+      $('#search').focus();
+    };
+
+    // Support ?q=... URL parameter from Google SearchAction
+    try {
+      const initQ = new URLSearchParams(window.location.search).get('q');
+      if (initQ) {
+        $('#search').value = initQ;
+        filter();
+      }
+    } catch (e) {}
 
     $$('.chip').forEach(b => b.onclick = () => {
       $$('.chip').forEach(x => x.classList.remove('active'));
@@ -1873,6 +1906,7 @@
         show('PDF Merge', 'Select 2 or more PDF files to combine them into one.',
           `<label class="field">Select PDF Files (Multiple)<input id="mergeFiles" type="file" accept=".pdf,application/pdf" multiple></label><div class="actions"><button class="btn primary" id="go">Merge PDFs</button></div>` + outBox(false),
           () => $('#go').onclick = async () => {
+            if (!window.PDFLib) return $('#out').textContent = '❌ PDF library still loading. Please retry in a moment.';
             const files = $('#mergeFiles').files;
             if (files.length < 2) return $('#out').textContent = '⚠️ Please select at least 2 PDF files.';
             $('#go').disabled = true; $('#out').textContent = 'Merging PDFs...';
@@ -1901,6 +1935,7 @@
           inp('Pages to Extract (e.g. 1, 3-5)', 'splitPages', 'text', '1, 3-5') +
           `<div class="actions"><button class="btn primary" id="go">Split & Download PDF</button></div>` + outBox(false),
           () => $('#go').onclick = async () => {
+            if (!window.PDFLib) return $('#out').textContent = '❌ PDF library still loading. Please retry in a moment.';
             const file = $('#splitFile').files[0];
             const pageInput = $('#splitPages').value.trim();
             if (!file) return $('#out').textContent = '⚠️ Please select a PDF file.';
@@ -1978,6 +2013,7 @@
         show('JPG / PNG to PDF', 'Select one or more images to compile into a PDF.',
           `<label class="field">Select Images (JPG / PNG)<input id="jpgFiles" type="file" accept="image/jpeg,image/png" multiple></label><div class="actions"><button class="btn primary" id="go">Convert to PDF</button></div>` + outBox(false),
           () => $('#go').onclick = async () => {
+            if (!window.PDFLib) return $('#out').textContent = '❌ PDF library still loading. Please retry in a moment.';
             const files = $('#jpgFiles').files;
             if (!files.length) return $('#out').textContent = '⚠️ Please select images first.';
             $('#go').disabled = true; $('#out').textContent = 'Creating PDF...';
