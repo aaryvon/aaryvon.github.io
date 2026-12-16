@@ -1,120 +1,906 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free AI Script Writer - AARYVON</title>
-<meta name="description" content="Free AI script writer for YouTube videos, reels, ads and short films. Works in Hindi and English.">
-<meta name="theme-color" content="#0b1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
-.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
-.logo span{color:var(--mint)}
-.back{color:var(--muted);font-size:.9rem}
-.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
-.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
-.intro p{margin:0 0 14px;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
-.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
-.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
-.btn.danger{color:#ff9aa8}
-.btn:disabled{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.tab{flex:1}
-.tab.active{background:#2b3e67;border-color:#6e8bc8}
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.pane-preview{min-width:0}
-.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
-.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
-.field textarea{min-height:84px;resize:vertical}
-.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
-input[type=color]{height:44px;padding:3px;cursor:pointer}
-.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-h3.sec{margin:20px 0 2px;font-size:1.05rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:14px}
-.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:.82rem}
-#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free AI Script Writer for YouTube Videos, Instagram Reels, YouTube Shorts, Ads & Short Films — Generate engaging scripts with strong hooks in Hindi, Hinglish, and English.">
+  <meta name="keywords" content="ai script writer free, youtube script generator hindi english, instagram reel script maker, youtube shorts script writer, video script generator online">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/script.html">
+  <title>Free AI Script Writer for YouTube, Reels &amp; Shorts (Hindi &amp; English) — AARYVON</title>
 
-.out{white-space:pre-wrap;background:#0a1428;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:220px;line-height:1.7}
-.out.empty{color:var(--muted)}
-.grid2{display:grid;gap:12px;grid-template-columns:1fr}
-@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
-</style></head>
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Free AI Script Writer — YouTube, Reels &amp; Short Films — AARYVON">
+  <meta property="og:description" content="Write scroll-stopping video scripts with hooks, structured scenes, and CTAs in Hindi, Hinglish, or English—download as .TXT in seconds.">
+  <meta property="og:url" content="https://aaryvon.github.io/script.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Free AI Script Writer",
+        "url": "https://aaryvon.github.io/script.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free AI video script generator for YouTube videos, Instagram Reels, YouTube Shorts, ads, podcast intros, and short films in Hindi, Hinglish, and English."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I generate a YouTube video or Instagram Reel script in Hindi or Hinglish?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select your Script Type (YouTube video or Instagram reel / YouTube short), choose Hindi, Hinglish, or English, select a tone and duration, type your video topic, and click 'Write Script' to generate a structured script with a hook and ending."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many words should a 30-second or 1-minute Reel/Short script have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At a natural speaking pace of 130 to 150 words per minute, a 30-second Reel or YouTube Short typically needs around 65 to 75 words, while a 1-minute video works best around 130 to 150 words."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit and download the generated script?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can edit the script directly inside the output box, check the live word count and estimated speaking time, copy it with one click, or download it as a UTF-8 .TXT file."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 10%, rgba(45, 212, 191, 0.14), transparent 38%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1160px, 92%); margin: auto; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #818cf8; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn.small {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn.danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Hero Header */
+    .hero-top {
+      text-align: center;
+      padding: 30px 0 18px;
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-top p {
+      margin: 0 auto;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Main Studio Grid */
+    .studio {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 24px;
+      padding: 10px 0 36px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .studio-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field textarea {
+      min-height: 105px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field select:focus,
+    .field textarea:focus { border-color: var(--accent-2); }
+
+    .quick-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: -4px 0 16px;
+    }
+
+    .q-chip {
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 22, 0.72);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .q-chip:hover {
+      color: var(--text);
+      border-color: var(--accent-2);
+    }
+
+    .note-box {
+      margin-top: auto;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    /* Output Area */
+    .out-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .out-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .out-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    textarea.out-box {
+      flex: 1;
+      width: 100%;
+      min-height: 310px;
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      color: #f1f5f9;
+      font: 0.96rem/1.75 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea.out-box:focus { border-color: var(--accent-2); }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================
+       PREMIUM SEO GUIDE, STRUCTURE TABLE & FAQ
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .studio, .steps-grid, .related-grid, .grid2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
 <body>
-<header><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
-<main class="wrap">
- <div class="intro"><h1>AI Script Writer</h1><p>YouTube video, reel, ad ya short film ka script second me banayein. Hindi aur English dono chalte hain.</p></div>
- <section class="pane-form">
-  <div class="grid2">
-   <label class="field">Script type<select id="kind"><option>YouTube video</option><option>Instagram reel / YouTube short</option><option>Advertisement</option><option>Podcast intro</option><option>Short film</option><option>Product explainer</option></select></label>
-   <label class="field">Language<select id="lang"><option>Hindi</option><option>English</option><option>Hinglish</option></select></label>
-   <label class="field">Tone<select id="tone"><option>Friendly</option><option>Funny</option><option>Serious</option><option>Emotional</option><option>Energetic</option></select></label>
-   <label class="field">Length<select id="len"><option>30 seconds</option><option>1 minute</option><option>3 minutes</option><option>5 minutes</option></select></label>
-  </div>
-  <label class="field">Topic / idea<textarea id="topic" placeholder="e.g. Phone ki battery life badhane ke 5 tareeke"></textarea></label>
-  <div class="row"><button class="btn primary" id="go" type="button">Write script</button></div>
-  <h3 class="sec">Script</h3>
-  <div id="out" class="out empty">Aapka script yahan dikhega.</div>
-  <div class="row"><button class="btn small" id="copy" type="button">Copy</button><button class="btn small" id="dltxt" type="button">Download .txt</button></div>
-  <p class="note">Private ya sensitive jaankari AI tool mein na daalein. AI ka likha script ek baar padh kar apne hisaab se badal lein.</p>
- </section>
-</main>
-<script>
-(function(){
-var AI_URL='https://withered-pine-f129.desichaosdiary.workers.dev';
-function $(s){return document.querySelector(s)}
-var last='';
-async function askAI(prompt){
- var r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt.slice(0,3500),tool:'script'})});
- var d=await r.json();
- if(d.text){return d.text.replace(/[*#]/g,'').trim()}
- throw new Error(d.error?d.error:'No response');
-}
-function go(){
- var topic=$('#topic').value.trim();
- if(!topic){alert('Pehle topic ya idea likhein.');return}
- var b=$('#go');
- b.disabled=true;
- b.textContent='Writing...';
- var p='Write a '+$('#kind').value+' script.\nLanguage: '+$('#lang').value+'\nTone: '+$('#tone').value+'\nLength: about '+$('#len').value+'\nTopic: '+topic+'\nInclude a strong hook at the start and a clear ending. Use short labelled sections. Plain text only.';
- askAI(p).then(function(t){
-  last=t;
-  var o=$('#out');
-  o.className='out';
-  o.textContent=t;
- }).catch(function(e){
-  alert('AI abhi available nahi hai. '+String(e.message).slice(0,150));
- }).then(function(){
-  b.disabled=false;
-  b.textContent='Write script';
- });
-}
-function copy(){
- if(!last){return}
- if(navigator.clipboard){navigator.clipboard.writeText(last).then(function(){alert('Copy ho gaya')},function(){alert('Copy nahi ho paya')})}
-}
-function dl(){
- if(!last){return}
- var a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([last],{type:'text/plain;charset=utf-8'}));
- a.download='script.txt';
- document.body.appendChild(a);
- a.click();
- a.remove();
-}
-$('#go').addEventListener('click',go);
-$('#copy').addEventListener('click',copy);
-$('#dltxt').addEventListener('click',dl);
-})();
-</script>
-</body></html>
+  <header>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Related creator and AI tools">
+        <a href="pdf-ai.html" class="pill-link">📑 PDF AI Tool</a>
+        <a href="ocr-text.html" class="pill-link">🔍 Image to Text OCR</a>
+        <a href="typing-test.html" class="pill-link">⌨️ Typing Test</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-top">
+      <div class="tool-badge">🎬 YouTube · Reels · Shorts · Ad Scripts</div>
+      <h1>🎬 Free AI Script Writer</h1>
+      <p>YouTube video, Instagram Reel, YouTube Short, ad ya short film ka engaging script strong hook ke saath Hindi, Hinglish ya English mein banayein.</p>
+    </section>
+
+    <section class="studio">
+      <!-- Left: Script Settings -->
+      <div class="card studio-card">
+        <div class="grid2">
+          <label class="field">
+            Script Format
+            <select id="kind">
+              <option>YouTube video</option>
+              <option>Instagram reel / YouTube short</option>
+              <option>Advertisement</option>
+              <option>Podcast intro</option>
+              <option>Short film</option>
+              <option>Product explainer</option>
+            </select>
+          </label>
+          <label class="field">
+            Language (Bhasha)
+            <select id="lang">
+              <option>Hindi</option>
+              <option>English</option>
+              <option>Hinglish</option>
+            </select>
+          </label>
+          <label class="field">
+            Tone &amp; Style
+            <select id="tone">
+              <option>Friendly</option>
+              <option>Funny</option>
+              <option>Serious</option>
+              <option>Emotional</option>
+              <option>Energetic</option>
+            </select>
+          </label>
+          <label class="field">
+            Target Video Length
+            <select id="len">
+              <option>30 seconds</option>
+              <option>1 minute</option>
+              <option>3 minutes</option>
+              <option>5 minutes</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field" style="margin-bottom:8px">
+          Video Topic / Story Idea
+          <textarea id="topic" placeholder="e.g. Phone ki battery life badhane ke 5 asardar tareeke"></textarea>
+        </label>
+
+        <div class="quick-chips" aria-label="Sample script ideas">
+          <button type="button" class="q-chip" data-kind="Instagram reel / YouTube short" data-len="30 seconds" data-topic="Subah 5 baje uthne ke 3 bade fayde jo aapki life badal denge">⚡ 30s Motivation Reel</button>
+          <button type="button" class="q-chip" data-kind="YouTube video" data-len="3 minutes" data-topic="Mobile camera se cinematic video shoot karne ke 5 pro tips">📱 Tech YouTube Video</button>
+          <button type="button" class="q-chip" data-kind="Short film" data-len="1 minute" data-topic="Ek garib bachche ki imaandari ki chhoti si emotional kahani">🎭 Emotional Short Story</button>
+        </div>
+
+        <div style="margin-bottom:14px">
+          <button class="btn primary" id="go" type="button">✨ Write Script</button>
+        </div>
+
+        <div class="note-box">
+          <strong>Creator Tip:</strong> Private ya sensitive personal jaankari AI prompt mein na daalein. AI dwara likhe gaye script ko apni voice aur audience style ke hisaab se thoda personalize karke record karein.
+        </div>
+      </div>
+
+      <!-- Right: Editable Script Output -->
+      <div class="card studio-card">
+        <div class="out-head">
+          <h2>Generated Script (Editable)</h2>
+          <div class="out-actions">
+            <button class="btn small primary" id="copy" type="button">Copy</button>
+            <button class="btn small" id="dltxt" type="button">Save .TXT</button>
+            <button class="btn small danger" id="clearOut" type="button">Clear</button>
+          </div>
+        </div>
+
+        <textarea id="out" class="out-box" placeholder="Topic likhkar 'Write Script' par click karein—hook, labelled sections aur ending ke saath poora script yahan dikhega..."></textarea>
+
+        <div class="meta-bar">
+          <span id="wordStats">0 words · ~0 sec speaking time</span>
+          <span>🎙️ ~140 words/min voiceover pace</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO GUIDE, PACING TABLE & FAQ -->
+    <div class="seo-wrap">
+      <!-- How to Write -->
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Generate Scroll-Stopping Video Scripts with AI</h2>
+          <p>Structured hooks, crisp pacing, and clear endings for YouTube creators, podcasters, and Reel makers.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Choose Format, Language &amp; Tone</h3>
+            <p>Select YouTube video, Instagram Reel / Short, Ad, or Short Film, and pick Hindi, Hinglish, or English with your desired tone.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Describe Your Topic or Hook Idea</h3>
+            <p>Enter a clear subject (or click a sample idea chip) and press <strong>Write Script</strong> to generate labelled sections.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Refine Pacing &amp; Download .TXT</h3>
+            <p>Edit lines right inside the script editor, check the live speaking-time estimate, and export a clean <code>.txt</code> file for recording.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Length & Word Count Guide Table -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Video Duration vs. Ideal Script Word Count Guide</h2>
+          <p>Keep your voiceover natural and engaging without rushing or dragging.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Video Duration</th>
+                <th>Ideal Word Count (~140 WPM)</th>
+                <th>Best Structure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>30 Seconds (Reel / Short)</strong></td>
+                <td>~65 – 75 words</td>
+                <td>3-sec Pattern-Interrupt Hook → 2–3 Fast Points → Quick CTA</td>
+              </tr>
+              <tr>
+                <td><strong>1 Minute (Detailed Short / Intro)</strong></td>
+                <td>~130 – 150 words</td>
+                <td>Strong Hook → Story / Example → Key Takeaway → Ending</td>
+              </tr>
+              <tr>
+                <td><strong>3 Minutes (Explainer / Tutorial)</strong></td>
+                <td>~400 – 450 words</td>
+                <td>Hook → Problem → Step-by-Step Breakdown → Summary &amp; CTA</td>
+              </tr>
+              <tr>
+                <td><strong>5 Minutes (Deep-Dive YouTube Video)</strong></td>
+                <td>~650 – 750 words</td>
+                <td>Hook → Intro → 3–4 Labelled Chapters → Conclusion</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Helpful answers for Hindi/Hinglish YouTube creators and short-form video editors.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Kya main Hindi aur Hinglish dono mein YouTube aur Reel scripts bana sakta hoon?</summary>
+            <p>Haan! <strong>Language (Bhasha)</strong> dropdown mein <strong>Hindi</strong> (Devanagari script) ya <strong>Hinglish</strong> (conversational Hindi-English mix) chunein. Hinglish option YouTube tech, finance, aur motivational Reels ke liye bahut natural bolne wala script deta hai.</p>
+          </details>
+          <details>
+            <summary>Reel ya Short video ke shuru ke 3 second ke liye strong hook kaise likhein?</summary>
+            <p>Yeh tool har script ki shuruat mein ek attention-grabbing <strong>Hook</strong> section banata hai. Aap generated text box mein jakar pehli line ko apni audience ke sabse bade sawal ya curiosity ke hisaab se edit bhi kar sakte hain.</p>
+          </details>
+          <details>
+            <summary>Script ka speaking time kaise calculate hota hai?</summary>
+            <p>Output box ke neeche live counter aapke script ke total words ko ginta hai aur <strong>~140 words per minute</strong> ki natural voiceover speed ke aadhar par estimated video duration dikhata hai.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More AI &amp; Creator Utilities</h2>
+          <p>Summarize research PDFs, extract text from images, and boost productivity on AARYVON.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="pdf-ai.html">
+            <div class="rel-icon">📑</div>
+            <div>
+              <strong>PDF AI Summarizer &amp; Q&amp;A</strong>
+              <small>Turn articles &amp; PDFs into video research points</small>
+            </div>
+          </a>
+          <a class="rel-card" href="ocr-text.html">
+            <div class="rel-icon">🔍</div>
+            <div>
+              <strong>Image to Text (OCR) Studio</strong>
+              <small>Extract Hindi &amp; English quotes from books</small>
+            </div>
+          </a>
+          <a class="rel-card" href="typing-test.html">
+            <div class="rel-icon">⌨️</div>
+            <div>
+              <strong>Typing Speed Test</strong>
+              <small>Improve your English &amp; Hindi typing WPM</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free AI Script, Document &amp; Creator Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var AI_URL = 'https://withered-pine-f129.desichaosdiary.workers.dev';
+    function $(s){ return document.querySelector(s); }
+    $('#year').textContent = new Date().getFullYear();
+
+    function updateStats(){
+      var val = $('#out').value;
+      var words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      var secs = Math.round((words / 140) * 60);
+      var timeStr = secs < 60 ? ('~' + secs + ' sec') : ('~' + (secs / 60).toFixed(1) + ' min');
+      $('#wordStats').textContent = words + ' words · ' + timeStr + ' speaking time';
+    }
+
+    async function askAI(prompt){
+      var r = await fetch(AI_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: prompt.slice(0, 3500), tool: 'script' })
+      });
+      var d = await r.json();
+      if (d.text) return d.text.replace(/[*#]/g, '').trim();
+      throw new Error(d.error ? d.error : 'No response');
+    }
+
+    function go(){
+      var topic = $('#topic').value.trim();
+      if (!topic) {
+        alert('Pehle topic ya idea likhein.');
+        $('#topic').focus();
+        return;
+      }
+      var b = $('#go');
+      b.disabled = true;
+      b.textContent = 'Writing...';
+      $('#out').value = 'AI aapke liye engaging script likh raha hai, kripya thoda intezar karein...';
+
+      var p = 'Write a ' + $('#kind').value + ' script.\nLanguage: ' + $('#lang').value + '\nTone: ' + $('#tone').value + '\nLength: about ' + $('#len').value + '\nTopic: ' + topic + '\nInclude a strong hook at the start and a clear ending. Use short labelled sections. Plain text only.';
+      askAI(p).then(function(t){
+        $('#out').value = t;
+        updateStats();
+      }).catch(function(e){
+        $('#out').value = '';
+        updateStats();
+        alert('AI abhi available nahi hai. ' + String(e.message).slice(0, 150));
+      }).then(function(){
+        b.disabled = false;
+        b.textContent = '✨ Write Script';
+      });
+    }
+
+    document.querySelectorAll('.q-chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        $('#kind').value = chip.getAttribute('data-kind');
+        $('#len').value = chip.getAttribute('data-len');
+        $('#topic').value = chip.getAttribute('data-topic');
+        $('#topic').focus();
+      });
+    });
+
+    $('#out').addEventListener('input', updateStats);
+    $('#go').addEventListener('click', go);
+
+    $('#copy').addEventListener('click', function(){
+      var text = $('#out').value;
+      if (!text.trim() || !navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(function(){
+        $('#copy').textContent = 'Copied ✓';
+        setTimeout(function(){ $('#copy').textContent = 'Copy'; }, 1500);
+      });
+    });
+
+    $('#dltxt').addEventListener('click', function(){
+      var text = $('#out').value;
+      if (!text.trim()) return;
+      var url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'aaryvon-script.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    });
+
+    $('#clearOut').addEventListener('click', function(){
+      $('#out').value = '';
+      updateStats();
+    });
+  })();
+  </script>
+</body>
+</html>
