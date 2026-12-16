@@ -3,20 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Free Online Image to Text (OCR) — Extract Hindi & English text from photos, screenshots, books, and scanned documents instantly.">
+  <meta name="description" content="Free Online Image to Text (OCR) Converter — Extract editable Hindi & English text from photos, book pages, notes, and screenshots directly in your browser.">
+  <meta name="keywords" content="image to text ocr, hindi ocr online, photo se text kaise nikale, screenshot to text converter, extract text from image free, scanned document to text">
   <meta name="theme-color" content="#060913">
-  <title>Image to Text OCR Studio — AARYVON</title>
+  <link rel="canonical" href="https://aaryvon.github.io/ocr-text.html">
+  <title>Free Image to Text (OCR) Converter — Hindi &amp; English — AARYVON</title>
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Image to Text (OCR) Studio — Hindi &amp; English — AARYVON">
+  <meta property="og:description" content="Convert photos, study notes, and screenshots into editable Hindi &amp; English text locally in your browser.">
+  <meta property="og:url" content="https://aaryvon.github.io/ocr-text.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Image to Text (OCR) Studio",
+        "url": "https://aaryvon.github.io/ocr-text.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based Optical Character Recognition (OCR) tool to extract editable Hindi (Devanagari) and English text from photos, book pages, and screenshots."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I extract Hindi and English text from a photo or book page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload or paste (Ctrl+V) your image into AARYVON Image to Text Studio, select 'English + हिन्दी (Bilingual)' or 'हिन्दी Only', and click Extract Text. The tool scans the image in your browser and outputs editable text you can copy or save as a .TXT file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my scanned documents and photos uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Optical Character Recognition runs locally inside your browser using WebAssembly. Your photos, study notes, and documents remain private on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get the best OCR accuracy from mobile camera photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Take the photo in bright, even lighting without shadows, keep the text lines straight, crop out extra background clutter, and choose the single matching language (English Only or Hindi Only) when the page is in one language."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
       --bg: #060913;
-      --surface: rgba(15, 23, 42, 0.68);
+      --panel: rgba(15, 23, 42, 0.78);
       --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
       --border-glow: rgba(129, 140, 248, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -25,6 +86,7 @@
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -33,31 +95,33 @@
       background-image:
         radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.22), transparent 42%),
         radial-gradient(circle at 88% 10%, rgba(45, 212, 191, 0.14), transparent 38%),
-        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
       color: var(--text);
-      font: 15px/1.6 'Plus Jakarta Sans', system-ui, sans-serif;
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    .wrap { width: min(1180px, 92%); margin: auto; }
+    .wrap { width: min(1140px, 92%); margin: auto; }
 
+    /* Sticky Frosted Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.78);
+      background: rgba(6, 9, 19, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .nav-inner {
       height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .logo {
@@ -84,32 +148,51 @@
       letter-spacing: 0;
     }
 
-    .logo span {
-      background: linear-gradient(90deg, #a5b4fc, var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 7px;
+      padding: 10px 15px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.65);
+      background: #1e293b;
       color: var(--text);
-      font: 600 0.88rem/1 'Plus Jakarta Sans', sans-serif;
+      font: 600 0.86rem/1 'Plus Jakarta Sans', sans-serif;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: 0.2s;
     }
 
     .btn:hover:not(:disabled) {
       transform: translateY(-1px);
       border-color: var(--border-glow);
-      background: rgba(51, 65, 85, 0.8);
     }
 
     .btn.primary {
@@ -117,83 +200,90 @@
       color: #040814;
       border: none;
       font-weight: 700;
-      box-shadow: 0 10px 25px -8px rgba(99, 102, 241, 0.55);
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
     }
 
-    .btn.primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-      box-shadow: 0 14px 30px -6px rgba(45, 212, 191, 0.45);
+    .btn.small {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .btn.danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+      background: rgba(244, 63, 94, 0.08);
     }
 
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
+    /* Hero Header */
     .hero-top {
       text-align: center;
-      padding: 36px 0 24px;
+      padding: 32px 0 20px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(129, 140, 248, 0.3);
-      color: #a5b4fc;
-      font-size: 0.75rem;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
     }
 
     h1 {
-      margin: 14px 0 8px;
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin: 12px 0 6px;
+      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.025em;
     }
 
     .hero-top p {
       margin: 0 auto;
-      max-width: 580px;
+      max-width: 600px;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
+    /* Main OCR Studio */
     .studio {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
+      grid-template-columns: 1fr 1.12fr;
       gap: 24px;
-      padding: 12px 0 64px;
+      padding: 12px 0 36px;
       align-items: stretch;
     }
 
-    .glass-card {
-      background: linear-gradient(165deg, rgba(19, 28, 50, 0.78), rgba(10, 15, 30, 0.9));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    .card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .studio-card {
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.7);
     }
 
     .dropzone {
       position: relative;
       border: 2px dashed rgba(129, 140, 248, 0.35);
       border-radius: 16px;
-      background: rgba(6, 10, 22, 0.65);
-      padding: 28px 20px;
+      background: rgba(6, 10, 22, 0.72);
+      padding: 26px 18px;
       text-align: center;
       cursor: pointer;
       transition: all 0.25s ease;
-      min-height: 230px;
+      min-height: 240px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -203,8 +293,7 @@
 
     .dropzone:hover, .dropzone.drag {
       border-color: var(--accent-2);
-      background: rgba(99, 102, 241, 0.08);
-      box-shadow: inset 0 0 30px rgba(99, 102, 241, 0.12);
+      background: rgba(45, 212, 191, 0.06);
     }
 
     .dropzone input {
@@ -218,12 +307,12 @@
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(129, 140, 248, 0.3);
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
       display: grid;
       place-items: center;
       font-size: 1.5rem;
-      margin-bottom: 12px;
+      margin: 0 auto 12px;
     }
 
     .preview-img {
@@ -235,18 +324,28 @@
       display: none;
     }
 
+    .img-toolbar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .controls {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 16px;
       align-items: end;
     }
 
     .field {
       display: grid;
       gap: 6px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: #cbd5e1;
     }
@@ -254,7 +353,7 @@
     select {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: #060a16;
       color: var(--text);
@@ -262,20 +361,24 @@
       outline: none;
     }
 
-    select:focus { border-color: var(--accent); }
+    select:focus { border-color: var(--accent-2); }
 
     /* Progress Bar */
     .progress-wrap {
       margin-top: 16px;
       display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
     }
 
     .progress-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--accent-2);
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: #5eead4;
+      margin-bottom: 7px;
       font-weight: 600;
     }
 
@@ -311,68 +414,257 @@
       font-weight: 700;
     }
 
-    .out-actions { display: flex; gap: 8px; }
+    .out-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
 
     textarea {
       flex: 1;
       width: 100%;
-      min-height: 310px;
+      min-height: 315px;
       background: #050811;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      color: #e2e8f0;
-      font: 0.94rem/1.7 'Plus Jakarta Sans', sans-serif;
+      color: #f1f5f9;
+      font: 0.96rem/1.75 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
       resize: vertical;
       outline: none;
       transition: border-color 0.2s;
     }
 
-    textarea:focus { border-color: var(--accent); }
+    textarea:focus { border-color: var(--accent-2); }
 
     .meta-bar {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-top: 10px;
       font-size: 0.8rem;
       color: var(--muted);
     }
 
+    /* ==========================================
+       PREMIUM SEO GUIDE, TIPS TABLE & FAQ SECTION
+       ========================================== */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--border-teal); }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent-2);
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .rel-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 880px) {
-      .studio { grid-template-columns: 1fr; }
+      .studio, .steps-grid, .related-grid { grid-template-columns: 1fr; }
       .controls { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap nav">
+    <div class="wrap nav-inner">
       <a href="index.html" class="logo">
         <div class="logo-mark">A</div>
         <div>AARY<span>VON</span></div>
       </a>
+
+      <nav class="nav-links" aria-label="Related study and office tools">
+        <a href="exam-photo.html" class="pill-link">🪪 Exam Photo Resizer</a>
+        <a href="visiting-card.html" class="pill-link">💳 Visiting Card Maker</a>
+        <a href="passport-photo.html" class="pill-link">🖼️ Passport Sheet</a>
+      </nav>
+
       <a href="index.html" class="btn">← All Tools</a>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero-top">
-      <div class="pill">✨ AI Optical Character Recognition · 100% Free</div>
-      <h1>Image to Text (OCR) Studio</h1>
-      <p>Extract editable Hindi & English text from book pages, notes, screenshots, or scanned forms directly in your browser.</p>
+      <div class="pill">✨ AI Optical Character Recognition · Hindi &amp; English</div>
+      <h1>🔍 Image to Text (OCR) Studio</h1>
+      <p>Kitab ke pages, study notes, screenshots, ya scanned documents se Hindi aur English text ek click mein nikalein—seedhe apne browser mein.</p>
     </section>
 
     <section class="studio">
       <!-- Left: Upload & Scan -->
-      <div class="glass-card">
+      <div class="card studio-card">
         <div class="dropzone" id="dropzone">
           <input type="file" id="fileInput" accept="image/*">
           <div id="dzPlaceholder">
             <div class="dz-icon">📄</div>
             <strong style="display:block;font-size:1rem;margin-bottom:4px">Drop image here, click to browse, or Ctrl+V</strong>
-            <span style="color:var(--muted);font-size:0.84rem">Supports JPG, PNG, WEBP & Screenshots</span>
+            <span style="color:var(--muted);font-size:0.84rem">Supports JPG, PNG, WEBP &amp; Screenshots</span>
           </div>
           <img id="previewImg" class="preview-img" alt="Selected preview">
+        </div>
+
+        <div class="img-toolbar" id="imgToolbar">
+          <span id="fileNameLabel">image.jpg</span>
+          <button type="button" class="btn small danger" id="removeImgBtn">Remove Image</button>
         </div>
 
         <div class="controls">
@@ -397,40 +689,196 @@
       </div>
 
       <!-- Right: Extracted Result -->
-      <div class="glass-card">
+      <div class="card studio-card">
         <div class="out-header">
           <h2>Extracted Text</h2>
           <div class="out-actions">
-            <button class="btn" id="copyBtn">Copy</button>
-            <button class="btn" id="dlBtn">Save .TXT</button>
-            <button class="btn" id="clearBtn">Clear</button>
+            <button class="btn small" id="cleanBtn" title="Fix broken lines into clean paragraphs">Clean Lines</button>
+            <button class="btn small primary" id="copyBtn">Copy</button>
+            <button class="btn small" id="dlBtn">Save .TXT</button>
+            <button class="btn small danger" id="clearBtn">Clear</button>
           </div>
         </div>
 
-        <textarea id="outputText" placeholder="Extracted text will appear here. You can also edit it before copying or downloading..."></textarea>
+        <textarea id="outputText" placeholder="Extracted Hindi or English text will appear here. You can edit it directly before copying or downloading..."></textarea>
 
         <div class="meta-bar">
           <span id="wordStats">0 words · 0 characters</span>
-          <span>🔒 Local Browser OCR</span>
+          <span>🔒 100% Browser-Local OCR · Zero Server Upload</span>
         </div>
       </div>
     </section>
+
+    <!-- SEO GUIDE, TIPS TABLE & FAQ -->
+    <div class="seo-wrap">
+      <!-- How to Use -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Photo ya Screenshot Se Text Kaise Nikalein (3 Easy Steps)</h2>
+          <p>Convert printed books, exam study notes, and PDF screenshots into editable text in seconds.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Upload or Paste Screenshot</h3>
+            <p>Select a photo from your gallery, drag &amp; drop a file, or press <strong>Ctrl+V</strong> to paste any screenshot directly.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Select Hindi or English Mode</h3>
+            <p>Pick <strong>English + हिन्दी</strong> for mixed pages, or choose single-language mode for faster, sharper scanning.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Clean, Copy, or Save .TXT</h3>
+            <p>Use <strong>Clean Lines</strong> to fix broken paragraph wraps, copy to clipboard with one click, or download a UTF-8 <code>.txt</code> file.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- OCR Language & Accuracy Guide Table -->
+      <section class="card">
+        <div class="section-head">
+          <h2>OCR Language Modes &amp; Best Accuracy Guide</h2>
+          <p>Choose the right recognition mode for faster results and cleaner Devanagari or Latin characters.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Language Mode</th>
+                <th>Best For</th>
+                <th>Processing Speed</th>
+                <th>Pro Tip for Sharp Results</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>English Only (eng)</strong></td>
+                <td>Typed English notes, code, receipts &amp; PDFs</td>
+                <td>Fastest (~2–4 sec)</td>
+                <td>Crop out unnecessary borders before scanning</td>
+              </tr>
+              <tr>
+                <td><strong>हिन्दी Only (hin)</strong></td>
+                <td>Hindi books, newspaper clippings &amp; notices</td>
+                <td>Fast (~4–7 sec)</td>
+                <td>Ensure top Shirorekha (header line) is clear &amp; unblurred</td>
+              </tr>
+              <tr>
+                <td><strong>English + हिन्दी (Bilingual)</strong></td>
+                <td>Bilingual exam papers, BPSC/UPSC notes &amp; forms</td>
+                <td>Moderate (~6–10 sec)</td>
+                <td>Keep page flat with bright lighting and no dark shadows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Answers to common questions about Hindi &amp; English image-to-text conversion.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Kya is OCR tool se Hindi (Devanagari) kitab aur notes ka text nikala ja sakta hai?</summary>
+            <p>Haan! Document Language dropdown mein <strong>हिन्दी Only</strong> ya <strong>English + हिन्दी (Bilingual)</strong> chunein. Yeh tool saaf chhape hue Hindi aksharon aur matraon ko pehchankar editable Unicode Hindi text mein badal deta hai.</p>
+          </details>
+          <details>
+            <summary>Kya meri photo ya document kisi server par upload hota hai?</summary>
+            <p>Nahi. Isme client-side OCR engine use hota hai jo seedhe aapke mobile ya computer ke browser mein kaam karta hai. Aapki image kisi bhi external server par upload ya save nahi hoti.</p>
+          </details>
+          <details>
+            <summary>Extracted text mein har line ke baad break aa raha hai, ise ek saath kaise jodein?</summary>
+            <p>Extracted Text box ke upar diye gaye <strong>Clean Lines</strong> button par click karein. Yeh extra line breaks ko hatakar text ko saaf paragraph mein badal dega.</p>
+          </details>
+          <details>
+            <summary>Kya main computer par screenshot ko bina save kiye seedhe paste kar sakta hoon?</summary>
+            <p>Bilkul. Screenshot lene ke baad is page par kahin bhi <strong>Ctrl + V</strong> (Mac par Cmd + V) dabayein—image turant load ho jayegi.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More Student &amp; Office Utilities</h2>
+          <p>Save time with more free browser-based tools on AARYVON.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="exam-photo.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Exam Photo &amp; Sign Resizer</strong>
+              <small>Resize to 20KB–50KB with Name &amp; DOP</small>
+            </div>
+          </a>
+          <a class="rel-card" href="visiting-card.html">
+            <div class="rel-icon">💳</div>
+            <div>
+              <strong>Visiting Card Maker</strong>
+              <small>Create PNG &amp; 10-card A4 print sheet</small>
+            </div>
+          </a>
+          <a class="rel-card" href="passport-photo.html">
+            <div class="rel-icon">🖼️</div>
+            <div>
+              <strong>Passport Photo Sheet Maker</strong>
+              <small>Printable A4 passport photo grid</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Student &amp; Productivity Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
     const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
     let currentFile = null;
+    let currentObjUrl = null;
 
     function loadImage(file) {
       if (!file || !file.type.startsWith('image/')) return;
+      if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
       currentFile = file;
-      const url = URL.createObjectURL(file);
-      $('previewImg').src = url;
+      currentObjUrl = URL.createObjectURL(file);
+      $('previewImg').src = currentObjUrl;
       $('previewImg').style.display = 'block';
       $('dzPlaceholder').style.display = 'none';
+      $('imgToolbar').style.display = 'flex';
+      $('fileNameLabel').textContent = file.name || 'pasted-screenshot.png';
+    }
+
+    function resetImage() {
+      if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
+      currentFile = null;
+      currentObjUrl = null;
+      $('fileInput').value = '';
+      $('previewImg').src = '';
+      $('previewImg').style.display = 'none';
+      $('dzPlaceholder').style.display = 'block';
+      $('imgToolbar').style.display = 'none';
+      $('progressWrap').style.display = 'none';
     }
 
     $('fileInput').addEventListener('change', e => loadImage(e.target.files[0]));
+    $('removeImgBtn').addEventListener('click', resetImage);
 
     // Drag & Drop support
     const dz = $('dropzone');
@@ -467,9 +915,9 @@
       }
       $('scanBtn').disabled = true;
       $('progressWrap').style.display = 'block';
-      $('barFill').style.width = '5%';
-      $('statusLabel').textContent = 'Loading OCR model...';
-      $('pctLabel').textContent = '5%';
+      $('barFill').style.width = '8%';
+      $('statusLabel').textContent = 'Loading OCR language data...';
+      $('pctLabel').textContent = '8%';
 
       try {
         const lang = $('langSelect').value;
@@ -494,6 +942,19 @@
       $('scanBtn').disabled = false;
     });
 
+    // Clean broken line wraps into clean paragraphs
+    $('cleanBtn').addEventListener('click', () => {
+      const raw = $('outputText').value;
+      if (!raw.trim()) return;
+      const cleaned = raw
+        .replace(/\r\n/g, '\n')
+        .replace(/([^\n])\n([^\n])/g, '$1 $2')
+        .replace(/[ \t]{2,}/g, ' ')
+        .trim();
+      $('outputText').value = cleaned;
+      updateStats();
+    });
+
     $('copyBtn').addEventListener('click', () => {
       if (!$('outputText').value) return;
       navigator.clipboard.writeText($('outputText').value);
@@ -505,10 +966,12 @@
       const text = $('outputText').value;
       if (!text) return;
       const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = 'aaryvon-extracted-text.txt';
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
     $('clearBtn').addEventListener('click', () => {
