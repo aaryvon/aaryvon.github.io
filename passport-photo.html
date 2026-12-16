@@ -1,284 +1,992 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Passport Photo Maker - AARYVON</title>
-<meta name="description" content="Free passport photo maker: crop to 35x45 mm and print many copies on an A4 sheet.">
-<meta name="theme-color" content="#0b1020">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b1020;--panel:#121c32;--panel2:#192641;--line:#2b3b5c;--text:#f5f7ff;--muted:#aab7d0;--blue:#91aaff;--mint:#6de2c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263b69 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#16404a 0,transparent 27%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;width:min(1200px,94%);margin:auto;border-bottom:1px solid #ffffff18}
-.logo{font-size:1.3rem;font-weight:900;letter-spacing:.15em}
-.logo span{color:var(--mint)}
-.back{color:var(--muted);font-size:.9rem}
-.wrap{width:min(1200px,94%);margin:0 auto;padding:18px 0 50px}
-.intro h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
-.intro p{margin:0 0 14px;color:var(--muted)}
-button,input,textarea,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:650}
-.btn.primary{background:linear-gradient(120deg,var(--blue),var(--mint));color:#081326;border:0}
-.btn.small{padding:7px 11px;font-size:.85rem;border-radius:10px}
-.btn.danger{color:#ff9aa8}
-.btn:disabled{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.tab{flex:1}
-.tab.active{background:#2b3e67;border-color:#6e8bc8}
-.layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-.pane-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-.pane-preview{min-width:0}
-.field{display:grid;gap:5px;margin:10px 0;font-size:.9rem;color:var(--muted)}
-.field input,.field textarea,.field select{background:#0a1428;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;min-width:0}
-.field textarea{min-height:84px;resize:vertical}
-.ctrl{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:end}
-input[type=color]{height:44px;padding:3px;cursor:pointer}
-.card{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:10px 0;background:#0e1830}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-h3.sec{margin:20px 0 2px;font-size:1.05rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:14px}
-.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:.82rem}
-#pv-outer{width:100%;overflow:hidden;border-radius:10px;background:#dfe4ee;border:1px solid var(--line)}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Passport Photo Maker Online (35×45 mm &amp; A4 Print Sheet) — AARYVON</title>
+  <meta name="description" content="Free Passport Photo Maker online: crop and resize photos to 35×45 mm (Indian Passport), 51×51 mm (US Visa), or 25×35 mm (PAN) and download a 300 DPI printable A4 sheet.">
+  <meta name="keywords" content="passport photo maker online, 35x45 mm passport photo, passport size photo on a4 sheet, 2x2 inch us visa photo maker, pan card photo size 25x35 mm, printable passport photo sheet">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://aaryvon.github.io/passport-photo.html">
 
-.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.grid2 .field{margin:6px 0}
-.stage{display:flex;justify-content:center;margin:14px 0}
-#cv{max-width:100%;border:2px dashed #6e8bc8;border-radius:6px;background:#fff;touch-action:none;cursor:grab}
-.hint2{color:var(--muted);font-size:.9rem;margin:4px 0}
-.chk{display:flex;align-items:center;gap:8px;margin:8px 0}
-.chk input{width:auto}
-.sw{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff66;cursor:pointer;padding:0}
-#pimg{display:none}
-footer.pf{width:min(1200px,94%);margin:0 auto;padding:18px 0 40px;color:var(--muted);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff18}
-@page{size:A4;margin:0}
-@media print{
- html,body{background:#fff!important;margin:0}
- .noprint{display:none!important}
- #pimg{display:block;width:210mm;height:297mm}
-}
-</style></head>
-<body>
-<header class="noprint"><a class="logo" href="/">AARY<span>VON</span></a><a class="back" href="/">&larr; All tools</a></header>
-<main class="wrap noprint">
- <div class="intro"><h1>Passport Photo Maker</h1><p>Photo chunein, crop karein aur A4 sheet par kai copy ke saath print ya download karein. Photo aapke browser me hi rehti hai, kahin upload nahi hoti.</p></div>
- <section class="pane-form">
-  <label class="field">1. Photo chunein<input type="file" id="file" accept="image/*"></label>
-  <div class="grid2">
-   <label class="field">2. Photo size<select id="size"><option value="35x45">35 x 45 mm (India passport, most forms)</option><option value="51x51">51 x 51 mm (2 x 2 inch, US visa)</option><option value="25x35">25 x 35 mm (PAN / small)</option><option value="20x25">20 x 25 mm (stamp size)</option></select></label>
-   <label class="field">Zoom<input type="range" id="zoom" min="50" max="300" value="100"></label>
-  </div>
-  <div class="hint2">Photo ko ungli ya mouse se kheench kar sahi jagah lao. Chehra beech me aur sar upar thoda jagah chhodkar.</div>
-  <div class="stage"><canvas id="cv" width="360" height="463"></canvas></div>
-  <div class="row"><button class="btn small" id="rot" type="button">Rotate 90°</button><button class="btn small" id="resetpos" type="button">Reset position</button></div>
-  <div class="field">Background (khali jagah ka rang)
-   <div class="row" id="bgs"></div>
-  </div>
-  <h3 class="sec">3. Sheet</h3>
-  <div class="grid2">
-   <label class="field">Copies<select id="count"><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="12">12</option><option value="max">Fill the page</option></select></label>
-  </div>
-  <label class="chk"><input type="checkbox" id="border" checked> Katne ke liye patli border</label>
-  <div class="row">
-   <button class="btn primary" id="dlsheet" type="button">Download A4 sheet (JPG)</button>
-   <button class="btn" id="print" type="button">Print / Save as PDF</button>
-   <button class="btn" id="dlone" type="button">Download single photo (PNG)</button>
-  </div>
-  <p class="note">Ye tool sirf crop, size aur sheet banata hai. Background hatata ya badalta nahi hai. Har form ke photo ke niyam alag hote hain (rang, chehre ka size, background), isliye jis form ya portal ke liye photo chahiye, uski guidelines zaroor dekhein. Print karte waqt scale 100% rakhein (Fit to page nahi), taaki size sahi aaye.</p>
- </section>
-</main>
-<footer class="pf noprint"><a href="/">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><span>&copy; AARYVON</span></footer>
-<img id="pimg" alt="">
-<script>
-(function(){
-function $(s){return document.querySelector(s)}
-var SPECS={'35x45':[35,45],'51x51':[51,51],'25x35':[25,35],'20x25':[20,25]};
-var PW=360;
-var src=null;
-var raw=null;
-var rotDeg=0;
-var zoom=1;
-var offX=0;
-var offY=0;
-var bg='#ffffff';
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AARYVON">
+  <meta property="og:title" content="Passport Photo Maker & A4 Print Sheet — AARYVON">
+  <meta property="og:description" content="Crop, zoom, rotate, and arrange 4 to 30+ passport photos on a 300 DPI A4 sheet—processed locally inside your browser.">
+  <meta property="og:url" content="https://aaryvon.github.io/passport-photo.html">
 
-function spec(){return SPECS[$('#size').value]}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-function makeSource(){
- if(!raw){src=null;return}
- var c=document.createElement('canvas');
- var swap=rotDeg%180!==0;
- c.width=swap?raw.naturalHeight:raw.naturalWidth;
- c.height=swap?raw.naturalWidth:raw.naturalHeight;
- var x=c.getContext('2d');
- x.translate(c.width/2,c.height/2);
- x.rotate(rotDeg*Math.PI/180);
- x.drawImage(raw,-raw.naturalWidth/2,-raw.naturalHeight/2);
- src=c;
-}
-function drawTo(cv,w,h,k){
- cv.width=w;
- cv.height=h;
- var x=cv.getContext('2d');
- x.fillStyle=bg;
- x.fillRect(0,0,w,h);
- if(!src){
-  x.fillStyle='#8a93a6';
-  x.font=Math.round(w/16)+'px sans-serif';
-  x.textAlign='center';
-  x.fillText('Photo chunein',w/2,h/2);
-  return;
- }
- var cover=Math.max(w/src.width,h/src.height);
- var s=cover*zoom;
- var dw=src.width*s;
- var dh=src.height*s;
- x.drawImage(src,(w-dw)/2+offX*k,(h-dh)/2+offY*k,dw,dh);
-}
-function previewH(){var s=spec();return Math.round(PW*s[1]/s[0])}
-function redraw(){
- drawTo($('#cv'),PW,previewH(),1);
-}
-
-/* ---------- drag ---------- */
-var drag=null;
-function pos(e){
- var r=$('#cv').getBoundingClientRect();
- return {x:e.clientX,y:e.clientY,k:PW/r.width};
-}
-function bindDrag(){
- var cv=$('#cv');
- cv.addEventListener('pointerdown',function(e){
-  if(!src){return}
-  cv.setPointerCapture(e.pointerId);
-  var p=pos(e);
-  drag={x:p.x,y:p.y,ox:offX,oy:offY};
-  cv.style.cursor='grabbing';
- });
- cv.addEventListener('pointermove',function(e){
-  if(!drag){return}
-  var p=pos(e);
-  offX=drag.ox+(p.x-drag.x)*p.k;
-  offY=drag.oy+(p.y-drag.y)*p.k;
-  redraw();
- });
- function end(){drag=null;cv.style.cursor='grab'}
- cv.addEventListener('pointerup',end);
- cv.addEventListener('pointercancel',end);
-}
-
-/* ---------- sheet ---------- */
-var DPI=300;
-var A4W=2480;
-var A4H=3508;
-function mmpx(mm){return Math.round(mm/25.4*DPI)}
-function buildSheet(){
- if(!src){alert('Pehle photo chunein.');return null}
- var s=spec();
- var pw=mmpx(s[0]);
- var ph=mmpx(s[1]);
- var tile=document.createElement('canvas');
- drawTo(tile,pw,ph,pw/PW);
- var m=mmpx(8);
- var gap=mmpx(2);
- var cols=Math.floor((A4W-2*m+gap)/(pw+gap));
- var rows=Math.floor((A4H-2*m+gap)/(ph+gap));
- var maxn=cols*rows;
- var want=$('#count').value==='max'?maxn:parseInt($('#count').value,10);
- var n=Math.min(want,maxn);
- var sheet=document.createElement('canvas');
- sheet.width=A4W;
- sheet.height=A4H;
- var x=sheet.getContext('2d');
- x.fillStyle='#ffffff';
- x.fillRect(0,0,A4W,A4H);
- var useCols=Math.min(cols,n);
- var gridW=useCols*pw+(useCols-1)*gap;
- var x0=Math.round((A4W-gridW)/2);
- for(var i=0;i<n;i++){
-  var cx=x0+(i%useCols)*(pw+gap);
-  var cy=m+Math.floor(i/useCols)*(ph+gap);
-  x.drawImage(tile,cx,cy);
-  if($('#border').checked){
-   x.strokeStyle='#9aa3b5';
-   x.lineWidth=2;
-   x.strokeRect(cx+1,cy+1,pw-2,ph-2);
+  <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AARYVON Passport Photo Maker",
+        "url": "https://aaryvon.github.io/passport-photo.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based passport photo maker to crop photos to 35x45 mm, 51x51 mm (2x2 inch), or 25x35 mm and generate 300 DPI A4 print sheets."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the standard passport photo size in India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The standard Indian passport and government exam photo size is 35 mm × 45 mm (3.5 cm × 4.5 cm) with a plain white or light background."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I print passport photos on an A4 sheet at exact size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the 300 DPI A4 sheet JPG or click Print / Save as PDF, and ensure your printer scale is set to 100% (Actual Size) rather than 'Fit to Page' so each photo prints at exact millimeter dimensions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my uploaded photos stored on any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All cropping, rotation, and A4 sheet generation happen locally in your browser using HTML5 Canvas. Your photos never leave your device."
+            }
+          }
+        ]
+      }
+    ]
   }
- }
- return sheet;
-}
-function save(href,name){
- var a=document.createElement('a');
- a.href=href;
- a.download=name;
- document.body.appendChild(a);
- a.click();
- a.remove();
-}
+  </script>
 
-/* ---------- setup ---------- */
-function loadFile(){
- var f=$('#file').files[0];
- if(!f){return}
- var rd=new FileReader();
- rd.onload=function(){
-  var im=new Image();
-  im.onload=function(){
-   raw=im;
-   rotDeg=0;zoom=1;offX=0;offY=0;
-   $('#zoom').value=100;
-   makeSource();
-   redraw();
-  };
-  im.onerror=function(){alert('Ye photo khul nahi paayi. JPG ya PNG try karein.')};
-  im.src=String(rd.result);
- };
- rd.readAsDataURL(f);
-}
-function setup(){
- var COLS=['#ffffff','#e8f0ff','#d6e4f7','#f5f5f5'];
- var bgs=$('#bgs');
- COLS.forEach(function(c){
-  var b=document.createElement('button');
-  b.type='button';
-  b.className='sw';
-  b.style.background=c;
-  b.setAttribute('aria-label','Background '+c);
-  b.addEventListener('click',function(){bg=c;redraw()});
-  bgs.appendChild(b);
- });
- $('#file').addEventListener('change',loadFile);
- $('#size').addEventListener('change',function(){offX=0;offY=0;redraw()});
- $('#zoom').addEventListener('input',function(){zoom=parseInt($('#zoom').value,10)/100;redraw()});
- $('#rot').addEventListener('click',function(){rotDeg=(rotDeg+90)%360;offX=0;offY=0;makeSource();redraw()});
- $('#resetpos').addEventListener('click',function(){zoom=1;offX=0;offY=0;$('#zoom').value=100;redraw()});
- $('#dlsheet').addEventListener('click',function(){
-  var c=buildSheet();
-  if(c){save(c.toDataURL('image/jpeg',0.95),'passport-photos-a4.jpg')}
- });
- $('#dlone').addEventListener('click',function(){
-  if(!src){alert('Pehle photo chunein.');return}
-  var s=spec();
-  var c=document.createElement('canvas');
-  var w=mmpx(s[0]);
-  drawTo(c,w,mmpx(s[1]),w/PW);
-  save(c.toDataURL('image/png'),'passport-photo.png');
- });
- $('#print').addEventListener('click',function(){
-  var c=buildSheet();
-  if(!c){return}
-  var im=$('#pimg');
-  im.onload=function(){window.print()};
-  im.src=c.toDataURL('image/jpeg',0.92);
- });
- bindDrag();
- redraw();
-}
-setup();
-})();
-</script>
-</body></html>
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-teal: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.2), transparent 42%),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(1140px, 92%); margin: auto; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #060913;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .pill-link:hover {
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--border);
+    }
+
+    button, input, select { font: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: #818cf8; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
+    }
+
+    .btn.small {
+      padding: 8px 13px;
+      font-size: 0.83rem;
+      border-radius: 10px;
+    }
+
+    /* Main Tool Workspace */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 26px;
+      padding: 28px 0 36px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--border-teal);
+      color: #5eead4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+
+    .sec-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      margin: 12px 0 10px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input[type="file"],
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #060a16;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input[type="file"]:focus,
+    .field select:focus { border-color: var(--accent-2); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .sw {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .sw:hover { transform: scale(1.08); }
+    .sw.active {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.45);
+    }
+
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.07);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chk input { width: 17px; height: 17px; accent-color: var(--accent-2); }
+
+    .note-box {
+      background: rgba(6, 10, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--muted);
+      font-size: 0.81rem;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
+    /* Preview & Crop Stage Card */
+    .preview-area {
+      position: sticky;
+      top: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .badge-info {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #5eead4;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    .stage {
+      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      width: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    #cv {
+      max-width: 100%;
+      border: 2px dashed #5eead4;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .stage-tools {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .dl-stack {
+      display: grid;
+      gap: 9px;
+      width: 100%;
+    }
+
+    .dl-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    #pimg { display: none; }
+
+    /* SEO Guide, Spec Table & FAQ Section */
+    .seo-wrap {
+      display: grid;
+      gap: 24px;
+      padding: 10px 0 60px;
+    }
+
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 { margin: 0 0 4px; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #040814;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+    th {
+      background: rgba(30, 41, 59, 0.65);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #cbd5e1; }
+
+    .faq-list { display: grid; gap: 10px; }
+    details {
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    details[open] { border-color: var(--border-teal); }
+    summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: var(--accent-2); }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(9, 14, 28, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .rel-card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+    .rel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(45, 212, 191, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .rel-card strong { display: block; font-size: 0.92rem; }
+    .rel-card small { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 15, 0.65);
+    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .preview-area { position: static; }
+      .grid2, .dl-row2, .steps-grid, .related-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @page { size: A4; margin: 0; }
+    @media print {
+      html, body { background: #fff !important; margin: 0; }
+      .noprint { display: none !important; }
+      #pimg { display: block; width: 210mm; height: 297mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="noprint">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">A</div>
+        <div>AARY<span>VON</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Related exam tools">
+        <a href="exam-photo.html" class="pill-link">📸 Exam Photo Resizer</a>
+        <a href="photo-date-name.html" class="pill-link">🪪 Name &amp; Date Adder</a>
+        <a href="photo-signature-joiner.html" class="pill-link">🔗 Photo + Sign Joiner</a>
+      </nav>
+
+      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap noprint">
+    <!-- TOOL WORKSPACE -->
+    <div class="layout">
+      <!-- Left: Settings -->
+      <section class="card">
+        <div class="tool-badge">🖼️ 300 DPI Print Studio</div>
+        <h1>🖼️ Passport Photo Maker</h1>
+        <p class="sub">Photo chunein, drag karke crop karein, aur 300 DPI A4 sheet par multiple copies ke saath print ya download karein.</p>
+
+        <label class="field">1. Photo Chunein (JPG / PNG / WEBP)
+          <input type="file" id="file" accept="image/*">
+        </label>
+
+        <div class="sec-label">2. Size &amp; Framing Controls</div>
+        <div class="grid2">
+          <label class="field">Passport Size Preset
+            <select id="size">
+              <option value="35x45">35 × 45 mm (India Passport &amp; Exams)</option>
+              <option value="51x51">51 × 51 mm (2 × 2 inch, US Visa)</option>
+              <option value="25x35">25 × 35 mm (PAN Card / Small)</option>
+              <option value="20x25">20 × 25 mm (Stamp Size)</option>
+            </select>
+          </label>
+          <label class="field">Zoom (<span id="zoomVal">100%</span>)
+            <input type="range" id="zoom" min="50" max="300" value="100">
+          </label>
+        </div>
+
+        <div class="field">Background Fill Color (Khali jagah ka rang)
+          <div class="swatch-row" id="bgs"></div>
+        </div>
+
+        <div class="sec-label">3. A4 Print Sheet Settings</div>
+        <label class="field">Number of Copies on A4 Sheet
+          <select id="count">
+            <option value="4">4 Copies</option>
+            <option value="6" selected>6 Copies (Standard Row)</option>
+            <option value="8">8 Copies</option>
+            <option value="12">12 Copies</option>
+            <option value="max">Fill Entire A4 Page (Maximum Copies)</option>
+          </select>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="border" checked>
+          Katne ke liye patli cutting border lagayein
+        </label>
+
+        <div class="note-box">
+          <strong>Tip:</strong> Yeh tool crop, size aur 300 DPI A4 sheet banata hai (background remove nahi karta). Print karte waqt printer settings mein scale <strong>100% (Actual Size)</strong> rakhein—<em>"Fit to page"</em> band rakhein taaki millimeter size bilkul exact aaye.
+        </div>
+      </section>
+
+      <!-- Right: Live Interactive Crop & Export -->
+      <section class="card preview-area">
+        <div class="badge-info" id="cropHint">Photo ko ungli ya mouse se drag karke chehra beech mein set karein</div>
+
+        <div class="stage">
+          <canvas id="cv" width="360" height="463"></canvas>
+        </div>
+
+        <div class="stage-tools">
+          <button class="btn small" id="rot" type="button">↻ Rotate 90°</button>
+          <button class="btn small" id="resetpos" type="button">⟲ Reset Position</button>
+        </div>
+
+        <div class="dl-stack">
+          <button class="btn primary" id="dlsheet" type="button">⬇ Download A4 Sheet (300 DPI JPG)</button>
+          <div class="dl-row2">
+            <button class="btn" id="print" type="button">🖨️ Print / Save PDF</button>
+            <button class="btn" id="dlone" type="button">🖼️ Single Photo (PNG)</button>
+          </div>
+        </div>
+
+        <span style="color:var(--muted);font-size:0.8rem">🔒 Browser-Local Processing · Aapki photo kahin upload nahi hoti.</span>
+      </section>
+    </div>
+
+    <!-- SEO GUIDE, SIZE CHART & FAQ -->
+    <div class="seo-wrap">
+      <section class="card">
+        <div class="section-head">
+          <h2>How to Make Passport Size Photos on an A4 Sheet Online</h2>
+          <p>Create studio-quality printable passport photo sheets from any phone selfie or portrait in 3 easy steps.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>Upload &amp; Choose Size</h3>
+            <p>Select your photo and pick your required dimension—35×45 mm for Indian Passports/Govt forms or 51×51 mm (2×2 inch) for US Visas.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Drag &amp; Zoom to Frame Face</h3>
+            <p>Drag the photo with your finger or mouse so your head and shoulders are centered with slight space above the hair.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Download A4 JPG or Print</h3>
+            <p>Choose 4, 6, 8, 12, or full-page copies and download a crisp 300 DPI A4 sheet ready for instant printing.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Standard Passport &amp; ID Photo Dimensions Chart</h2>
+          <p>Exact millimeter and 300 DPI pixel equivalents built into this tool.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Preset Name</th>
+                <th>Size (mm / inch)</th>
+                <th>300 DPI Pixels</th>
+                <th>Common Usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>India Passport &amp; Exams</strong></td>
+                <td class="mono">35 × 45 mm (3.5 × 4.5 cm)</td>
+                <td class="mono">413 × 531 px</td>
+                <td>Indian Passport, SSC, UPSC, BPSC, Bank &amp; College IDs</td>
+              </tr>
+              <tr>
+                <td><strong>US Visa &amp; OCI Card</strong></td>
+                <td class="mono">51 × 51 mm (2 × 2 inch)</td>
+                <td class="mono">602 × 602 px</td>
+                <td>US Visa (DS-160), OCI Application, Overseas Visas</td>
+              </tr>
+              <tr>
+                <td><strong>PAN Card / Small ID</strong></td>
+                <td class="mono">25 × 35 mm (2.5 × 3.5 cm)</td>
+                <td class="mono">295 × 413 px</td>
+                <td>NSDL / UTIITSL PAN Card, School &amp; Office Badges</td>
+              </tr>
+              <tr>
+                <td><strong>Stamp Size Photo</strong></td>
+                <td class="mono">20 × 25 mm (2.0 × 2.5 cm)</td>
+                <td class="mono">236 × 295 px</td>
+                <td>Admit Cards, Attendance Sheets, Small Application Boxes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Frequently Asked Questions (FAQ)</h2>
+          <p>Tips for getting clean, accurate prints at home or a photo studio.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How many 35 × 45 mm passport photos fit on a single A4 sheet?</summary>
+            <p>With standard margins and cutting gaps at 300 DPI, an A4 sheet (210 × 297 mm) comfortably fits up to <strong>30 copies (5 columns × 6 rows)</strong> when you choose <em>"Fill Entire A4 Page"</em>.</p>
+          </details>
+          <details>
+            <summary>Why should I print at 100% scale instead of "Fit to Page"?</summary>
+            <p>If a printer driver shrinks an A4 image to "Fit to Printable Area", each 35 × 45 mm photo becomes slightly smaller (around 33 × 42 mm). Setting scale to <strong>100% (Actual Size)</strong> preserves the exact millimeter dimensions.</p>
+          </details>
+          <details>
+            <summary>Need to add Candidate Name &amp; Date of Photo (DOP) or compress under 50 KB?</summary>
+            <p>Use our <a href="photo-date-name.html" style="color:#5eead4;text-decoration:underline">Photo Name &amp; Date Adder</a> to print DOP strips, or our <a href="exam-photo.html" style="color:#5eead4;text-decoration:underline">Exam Photo &amp; Sign Resizer</a> for exact 20KB–50KB online uploads.</p>
+          </details>
+          <details>
+            <summary>Are my personal photos uploaded to any server?</summary>
+            <p>No. All cropping, rotation, and A4 sheet rendering happen locally inside your own web browser. Nothing is ever sent over the internet.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Related Exam Tools -->
+      <section class="card">
+        <div class="section-head">
+          <h2>More Photo &amp; Exam Tools</h2>
+          <p>Everything you need for online forms and document printing.</p>
+        </div>
+        <div class="related-grid">
+          <a class="rel-card" href="exam-photo.html">
+            <div class="rel-icon">📸</div>
+            <div>
+              <strong>Exam Photo &amp; Sign Resizer</strong>
+              <small>Compress to exact 20KB–50KB for portals</small>
+            </div>
+          </a>
+          <a class="rel-card" href="photo-date-name.html">
+            <div class="rel-icon">🪪</div>
+            <div>
+              <strong>Photo Name &amp; Date Adder</strong>
+              <small>Print Candidate Name &amp; DOP strip</small>
+            </div>
+          </a>
+          <a class="rel-card" href="photo-signature-joiner.html">
+            <div class="rel-icon">🔗</div>
+            <div>
+              <strong>Photo &amp; Signature Joiner</strong>
+              <small>Combine photo and signature into 1 JPG</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="noprint">
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Photo &amp; Exam Utilities</span>
+      <nav style="display:flex;gap:16px">
+        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
+        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy Policy</a>
+        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <img id="pimg" alt="">
+
+  <script>
+  (function(){
+    function $(s){return document.querySelector(s)}
+    $('#year').textContent = new Date().getFullYear();
+
+    var SPECS={'35x45':[35,45],'51x51':[51,51],'25x35':[25,35],'20x25':[20,25]};
+    var PW=360;
+    var src=null;
+    var raw=null;
+    var rotDeg=0;
+    var zoom=1;
+    var offX=0;
+    var offY=0;
+    var bg='#ffffff';
+
+    function spec(){return SPECS[$('#size').value]}
+
+    function makeSource(){
+      if(!raw){src=null;return}
+      var c=document.createElement('canvas');
+      var swap=rotDeg%180!==0;
+      c.width=swap?raw.naturalHeight:raw.naturalWidth;
+      c.height=swap?raw.naturalWidth:raw.naturalHeight;
+      var x=c.getContext('2d');
+      x.translate(c.width/2,c.height/2);
+      x.rotate(rotDeg*Math.PI/180);
+      x.drawImage(raw,-raw.naturalWidth/2,-raw.naturalHeight/2);
+      src=c;
+    }
+
+    function drawTo(cv,w,h,k){
+      cv.width=w;
+      cv.height=h;
+      var x=cv.getContext('2d');
+      x.fillStyle=bg;
+      x.fillRect(0,0,w,h);
+      if(!src){
+        x.fillStyle='#64748b';
+        x.font='600 '+Math.round(w/16)+'px "Plus Jakarta Sans",sans-serif';
+        x.textAlign='center';
+        x.fillText('1. Photo chunein',w/2,h/2);
+        return;
+      }
+      var cover=Math.max(w/src.width,h/src.height);
+      var s=cover*zoom;
+      var dw=src.width*s;
+      var dh=src.height*s;
+      x.drawImage(src,(w-dw)/2+offX*k,(h-dh)/2+offY*k,dw,dh);
+    }
+
+    function previewH(){var s=spec();return Math.round(PW*s[1]/s[0])}
+    function redraw(){
+      drawTo($('#cv'),PW,previewH(),1);
+    }
+
+    /* ---------- drag ---------- */
+    var drag=null;
+    function pos(e){
+      var r=$('#cv').getBoundingClientRect();
+      return {x:e.clientX,y:e.clientY,k:PW/r.width};
+    }
+    function bindDrag(){
+      var cv=$('#cv');
+      cv.addEventListener('pointerdown',function(e){
+        if(!src){return}
+        cv.setPointerCapture(e.pointerId);
+        var p=pos(e);
+        drag={x:p.x,y:p.y,ox:offX,oy:offY};
+        cv.style.cursor='grabbing';
+      });
+      cv.addEventListener('pointermove',function(e){
+        if(!drag){return}
+        var p=pos(e);
+        offX=drag.ox+(p.x-drag.x)*p.k;
+        offY=drag.oy+(p.y-drag.y)*p.k;
+        redraw();
+      });
+      function end(){drag=null;cv.style.cursor='grab'}
+      cv.addEventListener('pointerup',end);
+      cv.addEventListener('pointercancel',end);
+    }
+
+    /* ---------- sheet ---------- */
+    var DPI=300;
+    var A4W=2480;
+    var A4H=3508;
+    function mmpx(mm){return Math.round(mm/25.4*DPI)}
+
+    function buildSheet(){
+      if(!src){$('#cropHint').textContent='⚠️ Pehle upar se photo chunein.';return null}
+      var s=spec();
+      var pw=mmpx(s[0]);
+      var ph=mmpx(s[1]);
+      var tile=document.createElement('canvas');
+      drawTo(tile,pw,ph,pw/PW);
+      var m=mmpx(8);
+      var gap=mmpx(2);
+      var cols=Math.floor((A4W-2*m+gap)/(pw+gap));
+      var rows=Math.floor((A4H-2*m+gap)/(ph+gap));
+      var maxn=cols*rows;
+      var want=$('#count').value==='max'?maxn:parseInt($('#count').value,10);
+      var n=Math.min(want,maxn);
+      var sheet=document.createElement('canvas');
+      sheet.width=A4W;
+      sheet.height=A4H;
+      var x=sheet.getContext('2d');
+      x.fillStyle='#ffffff';
+      x.fillRect(0,0,A4W,A4H);
+      var useCols=Math.min(cols,n);
+      var gridW=useCols*pw+(useCols-1)*gap;
+      var x0=Math.round((A4W-gridW)/2);
+      for(var i=0;i<n;i++){
+        var cx=x0+(i%useCols)*(pw+gap);
+        var cy=m+Math.floor(i/useCols)*(ph+gap);
+        x.drawImage(tile,cx,cy);
+        if($('#border').checked){
+          x.strokeStyle='#9aa3b5';
+          x.lineWidth=2;
+          x.strokeRect(cx+1,cy+1,pw-2,ph-2);
+        }
+      }
+      return sheet;
+    }
+
+    function save(href,name){
+      var a=document.createElement('a');
+      a.href=href;
+      a.download=name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    /* ---------- setup ---------- */
+    function loadFile(){
+      var f=$('#file').files[0];
+      if(!f){return}
+      var rd=new FileReader();
+      rd.onload=function(){
+        var im=new Image();
+        im.onload=function(){
+          raw=im;
+          rotDeg=0;zoom=1;offX=0;offY=0;
+          $('#zoom').value=100;
+          $('#zoomVal').textContent='100%';
+          $('#cropHint').textContent='✅ Photo loaded! Drag karke face center karein aur A4 sheet download karein.';
+          makeSource();
+          redraw();
+        };
+        im.onerror=function(){alert('Ye photo khul nahi paayi. JPG ya PNG try karein.')};
+        im.src=String(rd.result);
+      };
+      rd.readAsDataURL(f);
+    }
+
+    function setup(){
+      var COLS=['#ffffff','#e8f0ff','#d6e4f7','#f5f5f5'];
+      var bgs=$('#bgs');
+      COLS.forEach(function(c, idx){
+        var b=document.createElement('button');
+        b.type='button';
+        b.className='sw'+(idx===0?' active':'');
+        b.style.background=c;
+        b.setAttribute('aria-label','Background '+c);
+        b.addEventListener('click',function(){
+          bgs.querySelectorAll('.sw').forEach(function(el){el.classList.remove('active')});
+          b.classList.add('active');
+          bg=c;
+          redraw();
+        });
+        bgs.appendChild(b);
+      });
+      $('#file').addEventListener('change',loadFile);
+      $('#size').addEventListener('change',function(){offX=0;offY=0;redraw()});
+      $('#zoom').addEventListener('input',function(){
+        zoom=parseInt($('#zoom').value,10)/100;
+        $('#zoomVal').textContent=$('#zoom').value+'%';
+        redraw();
+      });
+      $('#rot').addEventListener('click',function(){rotDeg=(rotDeg+90)%360;offX=0;offY=0;makeSource();redraw()});
+      $('#resetpos').addEventListener('click',function(){
+        zoom=1;offX=0;offY=0;
+        $('#zoom').value=100;
+        $('#zoomVal').textContent='100%';
+        redraw();
+      });
+      $('#dlsheet').addEventListener('click',function(){
+        var c=buildSheet();
+        if(c){save(c.toDataURL('image/jpeg',0.95),'aaryvon-passport-photos-a4.jpg')}
+      });
+      $('#dlone').addEventListener('click',function(){
+        if(!src){$('#cropHint').textContent='⚠️ Pehle upar se photo chunein.';return}
+        var s=spec();
+        var c=document.createElement('canvas');
+        var w=mmpx(s[0]);
+        drawTo(c,w,mmpx(s[1]),w/PW);
+        save(c.toDataURL('image/png'),'aaryvon-passport-photo.png');
+      });
+      $('#print').addEventListener('click',function(){
+        var c=buildSheet();
+        if(!c){return}
+        var im=$('#pimg');
+        im.onload=function(){window.print()};
+        im.src=c.toDataURL('image/jpeg',0.92);
+      });
+      bindDrag();
+      redraw();
+    }
+    setup();
+  })();
+  </script>
+</body>
+</html>
