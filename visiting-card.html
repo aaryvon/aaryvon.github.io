@@ -553,7 +553,9 @@
       draw($('#cv'));
     }
 
-    /* ---------- Safe Mobile-Proof Export Helpers ---------- */
+    /* ---------- Mobile-Proof Export Helpers (Sync Data URL + Real Save Box) ---------- */
+    var dlCounter = 0;
+
     function canvasToBlob(canvas, type, quality){
       return new Promise(function(resolve){
         canvas.toBlob(resolve, type, quality);
@@ -567,23 +569,80 @@
     }
 
     function stampName(base, ext){
-      var safe = (S.name.trim() || 'aaryvon').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28) || 'aaryvon';
-      return base + '-' + safe + '.' + ext;
+      dlCounter++;
+      var safe = (S.name.trim() || 'aaryvon').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'aaryvon';
+      return base + '-' + safe + '-' + dlCounter + '.' + ext;
     }
 
-    // Reliable mobile download: fresh Blob URL + delayed DOM remove + delayed revoke
-    // Prevents mobile Chrome/Safari/WebView blocking the 2nd download after Back!
-    function triggerBlobDownload(blob, filename){
-      var url = URL.createObjectURL(blob);
+    function resetAllUI(){
+      busy = false;
+      ['#dlpng', '#dlsheet', '#print', '#shareCard'].forEach(function(sel){
+        var el = $(sel);
+        if (el) el.disabled = false;
+      });
+    }
+
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'visible') resetAllUI();
+    });
+
+    // Synchronous trigger keeps full mobile user-activation (works in Chrome, Safari, Firefox & WebView)
+    function triggerDownload(href, filename){
       var a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.rel = 'noopener';
-      a.style.display = 'none';
+      a.href = href;
+      a.setAttribute('download', filename);
+      a.style.position = 'fixed';
+      a.style.left = '-9999px';
+      a.style.top = '0';
       document.body.appendChild(a);
       a.click();
-      setTimeout(function(){ a.remove(); }, 1500);
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 15000);
+      setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 2500);
+    }
+
+    // Visible fallback card: real tappable <a> link + long-pressable <img> (100% works even if auto-download is blocked)
+    function showSaveReady(href, filename, label){
+      var box = $('#saveReady');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'saveReady';
+        box.style.cssText = 'margin-top:12px;padding:14px;border-radius:14px;background:rgba(13,148,136,0.12);border:1px solid rgba(45,212,191,0.42);text-align:center;';
+        var dlGrid = document.querySelector('.dl-grid');
+        if (dlGrid && dlGrid.parentNode) dlGrid.parentNode.insertBefore(box, dlGrid.nextSibling);
+      }
+      box.textContent = '';
+
+      var title = document.createElement('div');
+      title.style.cssText = 'font-size:0.86rem;font-weight:700;color:#5eead4;margin-bottom:8px;';
+      title.textContent = '✅ ' + label + ' ready!';
+
+      var link = document.createElement('a');
+      link.className = 'btn primary';
+      link.href = href;
+      link.setAttribute('download', filename);
+      link.style.width = '100%';
+      link.textContent = 'Tap to Save (' + filename + ') ↓';
+
+      var hint = document.createElement('div');
+      hint.style.cssText = 'font-size:0.76rem;color:#94a3b8;margin:8px 0 6px;';
+      hint.textContent = 'Auto download na ho to upar button tap karein, ya neeche image par long-press karke Save karein.';
+
+      var img = document.createElement('img');
+      img.src = href;
+      img.alt = label;
+      img.style.cssText = 'max-width:100%;max-height:190px;width:auto;height:auto;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#fff;display:inline-block;';
+
+      box.appendChild(title);
+      box.appendChild(link);
+      box.appendChild(hint);
+      box.appendChild(img);
+    }
+
+    function exportDataUrlSync(canvas, mime, quality){
+      try {
+        var u = canvas.toDataURL(mime, quality);
+        if (u && u.length > 50 && u !== 'data:,') return u;
+      } catch (e) {}
+      return null;
     }
 
     function buildSheetCanvas(){
@@ -688,87 +747,101 @@
           S = clone(BLANK);
           logoImg = null;
           $('#logo').value = '';
+          var sr = $('#saveReady');
+          if (sr) sr.remove();
           buildFields();
           redraw();
           toast('All fields cleared');
         }
       });
 
-      // Single Card PNG Download (always fresh Blob URL + freed canvas)
-      $('#dlpng').addEventListener('click', async function(){
-        if (busy) return;
-        busy = true;
-        var btn = $('#dlpng');
-        btn.disabled = true;
+      // Single Card PNG Download — 100% synchronous (fixes ALL mobile & WebView download failures)
+      $('#dlpng').addEventListener('click', function(){
         var c = null;
         try {
           c = document.createElement('canvas');
           draw(c);
-          var blob = await canvasToBlob(c, 'image/png');
+          var dataUrl = exportDataUrlSync(c, 'image/png');
           freeCanvas(c); c = null;
-          if (!blob) throw new Error('Memory limit reached. Try again.');
-          triggerBlobDownload(blob, stampName('aaryvon-card', 'png'));
-          toast('Downloading PNG card ↓');
+          if (!dataUrl) throw new Error('Could not export card image.');
+          var filename = stampName('aaryvon-card', 'png');
+          showSaveReady(dataUrl, filename, 'Single Card (PNG)');
+          triggerDownload(dataUrl, filename);
+          toast('Card download started ↓');
         } catch (err) {
           toast('Download failed: ' + err.message);
         } finally {
           freeCanvas(c);
-          resetButtons();
+          resetAllUI();
         }
       });
 
-      // A4 10-Card Sheet JPG Download (safe memory cleanup + fresh Blob URL)
+      // A4 10-Card Sheet JPG Download — synchronous Data URL + visible Save Ready fallback
       $('#dlsheet').addEventListener('click', async function(){
         if (busy) return;
         busy = true;
-        var btn = $('#dlsheet');
-        btn.disabled = true;
-        toast('Preparing A4 sheet (10 cards)...');
+        $('#dlsheet').disabled = true;
         var sheet = null;
         try {
           sheet = buildSheetCanvas();
-          var blob = await canvasToBlob(sheet, 'image/jpeg', 0.94);
-          freeCanvas(sheet); sheet = null;
-          if (!blob) throw new Error('Device memory too low for A4 export.');
-          triggerBlobDownload(blob, stampName('aaryvon-cards-a4', 'jpg'));
-          toast('A4 sheet download started ↓');
+          var filename = stampName('aaryvon-cards-a4', 'jpg');
+          var dataUrl = exportDataUrlSync(sheet, 'image/jpeg', 0.92);
+          if (dataUrl) {
+            freeCanvas(sheet); sheet = null;
+            showSaveReady(dataUrl, filename, 'A4 Sheet · 10 Cards');
+            triggerDownload(dataUrl, filename);
+            toast('A4 sheet download started ↓');
+          } else {
+            var blob = await canvasToBlob(sheet, 'image/jpeg', 0.9);
+            freeCanvas(sheet); sheet = null;
+            if (!blob) throw new Error('Device memory too low for A4 export.');
+            if (printUrl) { URL.revokeObjectURL(printUrl); printUrl = null; }
+            printUrl = URL.createObjectURL(blob);
+            showSaveReady(printUrl, filename, 'A4 Sheet · 10 Cards');
+            triggerDownload(printUrl, filename);
+            toast('A4 sheet download started ↓');
+          }
         } catch (err) {
           toast('Sheet failed: ' + err.message);
         } finally {
           freeCanvas(sheet);
-          resetButtons();
+          resetAllUI();
         }
       });
 
-      // Direct Print / Save PDF (Blob URL instead of huge base64 string)
-      $('#print').addEventListener('click', async function(){
+      // Direct Print / Save PDF
+      $('#print').addEventListener('click', function(){
         if (busy) return;
         busy = true;
-        var btn = $('#print');
-        btn.disabled = true;
+        $('#print').disabled = true;
         toast('Preparing print layout...');
         var sheet = null;
         try {
           sheet = buildSheetCanvas();
-          var blob = await canvasToBlob(sheet, 'image/jpeg', 0.92);
+          var dataUrl = exportDataUrlSync(sheet, 'image/jpeg', 0.9);
           freeCanvas(sheet); sheet = null;
-          if (!blob) throw new Error('Could not prepare print sheet.');
-          if (printUrl) { URL.revokeObjectURL(printUrl); printUrl = null; }
-          printUrl = URL.createObjectURL(blob);
+          if (!dataUrl) throw new Error('Could not prepare print sheet.');
           var im = $('#pimg');
-          im.src = printUrl;
-          if (im.decode) await im.decode();
-          else await new Promise(function(resolve){ im.onload = resolve; im.onerror = resolve; });
-          window.print();
+          var printed = false;
+          var doPrint = function(){
+            if (printed) return;
+            printed = true;
+            resetAllUI();
+            window.print();
+          };
+          im.onload = doPrint;
+          im.onerror = function(){ printed = true; resetAllUI(); toast('Print image failed.'); };
+          im.src = dataUrl;
+          if (im.complete && im.naturalWidth > 0) doPrint();
         } catch (err) {
           toast('Print failed: ' + err.message);
+          resetAllUI();
         } finally {
           freeCanvas(sheet);
-          resetButtons();
         }
       });
 
-      // Bonus: Native mobile Share Sheet (WhatsApp / Telegram / Drive)
+      // Native mobile Share Sheet (WhatsApp / Telegram / Drive)
       var shareBtn = $('#shareCard');
       if (navigator.canShare && navigator.share && typeof File !== 'undefined') {
         shareBtn.hidden = false;
@@ -783,18 +856,23 @@
             var blob = await canvasToBlob(c, 'image/png');
             freeCanvas(c); c = null;
             if (!blob) throw new Error('Could not export card.');
-            var file = new File([blob], stampName('aaryvon-card', 'png'), { type: 'image/png' });
+            var filename = stampName('aaryvon-card', 'png');
+            var file = new File([blob], filename, { type: 'image/png' });
             if (navigator.canShare({ files: [file] })) {
               await navigator.share({ files: [file], title: (S.company || S.name || 'Visiting Card') });
             } else {
-              triggerBlobDownload(blob, file.name);
-              toast('Downloading PNG card ↓');
+              var reader = new FileReader();
+              reader.onload = function(){
+                showSaveReady(String(reader.result), filename, 'Single Card (PNG)');
+                triggerDownload(String(reader.result), filename);
+              };
+              reader.readAsDataURL(blob);
             }
           } catch (err) {
             if (err && err.name !== 'AbortError') toast('Share failed. Try Download PNG.');
           } finally {
             freeCanvas(c);
-            resetButtons();
+            resetAllUI();
           }
         });
       }
