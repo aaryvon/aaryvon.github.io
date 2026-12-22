@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Free Visiting Card Maker Online — Design custom business cards in 4 premium templates (Classic, Modern, Dark, Minimal) with logo & Hindi/English text. Download 300 DPI PNG or 10-card A4 print sheet.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Free Visiting Card Maker Online — Design custom business cards in 4 premium templates (Classic, Modern, Dark, Minimal) with logo &amp; Hindi/English text. Download 300 DPI PNG or 10-card A4 print sheet.">
   <meta name="keywords" content="visiting card maker, free business card maker online, visiting card a4 sheet 10 cards, hindi visiting card maker, digital business card generator png pdf">
-  <meta name="theme-color" content="#060913">
+  <meta name="theme-color" content="#050811">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://aaryvon.github.io/visiting-card.html">
   <title>Free Visiting Card Maker (300 DPI PNG &amp; 10-Card A4 Sheet) — AARYVON</title>
 
@@ -15,10 +16,12 @@
   <meta property="og:title" content="Free Visiting Card Maker &amp; A4 Print Sheet Generator — AARYVON">
   <meta property="og:description" content="Create 3.5 × 2 inch (300 DPI) business cards in Hindi &amp; English with custom logo. Download single PNG or ready-to-print 10-card A4 sheet.">
   <meta property="og:url" content="https://aaryvon.github.io/visiting-card.html">
+  <meta property="og:image" content="https://aaryvon.github.io/og-image.png">
 
+  <!-- Trimmed Google Fonts (removed unused Noto Serif Devanagari for faster mobile load) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Google Structured Data (WebApplication + FAQ Rich Results) -->
   <script type="application/ld+json">
@@ -70,518 +73,23 @@
     ]
   }
   </script>
-
-  <style>
-    :root {
-      --bg: #060913;
-      --panel: rgba(15, 23, 42, 0.78);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-teal: rgba(45, 212, 191, 0.35);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-2: #2dd4bf;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.2), transparent 42%),
-        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-      color: var(--text);
-      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap { width: min(1140px, 92%); margin: auto; }
-
-    /* Sticky Frosted Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.85);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      height: 70px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      color: #060913;
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: 0;
-    }
-
-    .logo span { color: var(--accent-2); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-link {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: 0.2s;
-    }
-
-    .pill-link:hover {
-      color: var(--text);
-      background: rgba(30, 41, 59, 0.7);
-      border-color: var(--border);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #1e293b;
-      color: var(--text);
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-
-    .btn:hover { transform: translateY(-1px); border-color: #818cf8; }
-
-    .btn.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #040814;
-      border: none;
-      font-weight: 700;
-      box-shadow: 0 8px 22px -6px rgba(45, 212, 191, 0.45);
-    }
-
-    .btn.small {
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      border-radius: 10px;
-    }
-
-    .btn.danger {
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.3);
-      background: rgba(244, 63, 94, 0.08);
-    }
-
-    .btn.danger:hover {
-      border-color: #fb7185;
-      background: rgba(244, 63, 94, 0.16);
-    }
-
-    /* Main Tool Workspace */
-    .layout {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 26px;
-      padding: 28px 0 36px;
-      align-items: start;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
-    }
-
-    .sticky-preview {
-      position: sticky;
-      top: 90px;
-    }
-
-    .tool-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(45, 212, 191, 0.14);
-      border: 1px solid var(--border-teal);
-      color: #5eead4;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
-    .sub { margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; }
-
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    .field {
-      display: grid;
-      gap: 6px;
-      margin-bottom: 13px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: #060a16;
-      color: var(--text);
-      font: inherit;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .field input:focus, .field select:focus { border-color: var(--accent-2); }
-
-    input[type="color"] {
-      height: 44px;
-      padding: 4px;
-      cursor: pointer;
-    }
-
-    .swatch-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin: -4px 0 16px;
-    }
-
-    .sw {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-
-    .sw:hover {
-      transform: scale(1.12);
-      border-color: #ffffff;
-    }
-
-    .logo-bar {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .logo-bar input[type="file"] {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .stage {
-      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      width: 100%;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-    }
-
-    #cv {
-      width: 100%;
-      max-width: 540px;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
-      background: #fff;
-    }
-
-    .badge-info {
-      background: rgba(45, 212, 191, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      color: #5eead4;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .dl-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .dl-sub {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .note-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(9, 14, 28, 0.72);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.55;
-    }
-
-    /* ==========================================
-       PREMIUM SEO GUIDE, SPEC TABLE & FAQ SECTION
-       ========================================== */
-    .seo-wrap {
-      display: grid;
-      gap: 24px;
-      padding: 10px 0 60px;
-    }
-
-    .section-head { margin-bottom: 16px; }
-    .section-head h2 {
-      margin: 0 0 4px;
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .section-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .step-box {
-      background: rgba(9, 14, 28, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .step-num {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #040814;
-      background: linear-gradient(135deg, var(--accent-2), #10b981);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .step-box h3 { margin: 0 0 6px; font-size: 1rem; }
-    .step-box p { margin: 0; color: var(--muted); font-size: 0.85rem; }
-
-    .table-scroll {
-      overflow-x: auto;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      padding: 12px 15px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: rgba(30, 41, 59, 0.65);
-      color: #5eead4;
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-    }
-
-    .faq-list { display: grid; gap: 10px; }
-
-    details {
-      background: rgba(9, 14, 28, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      transition: border-color 0.2s;
-    }
-
-    details[open] { border-color: var(--border-teal); }
-
-    summary {
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+";
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.2rem;
-      color: var(--accent-2);
-    }
-    details[open] summary::after { content: "−"; }
-
-    details p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .rel-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 15px;
-      background: rgba(9, 14, 28, 0.75);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      transition: 0.2s;
-    }
-
-    .rel-card:hover {
-      border-color: var(--accent-2);
-      transform: translateY(-2px);
-    }
-
-    .rel-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: rgba(45, 212, 191, 0.14);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .rel-card strong { display: block; font-size: 0.92rem; }
-    .rel-card small { color: var(--muted); font-size: 0.78rem; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      background: rgba(4, 7, 15, 0.65);
-    }
-
-    .foot-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    #pimg { display: none; }
-
-    @page { size: A4; margin: 0; }
-    @media print {
-      html, body { background: #fff !important; margin: 0; }
-      .noprint { display: none !important; }
-      #pimg { display: block; width: 210mm; height: 297mm; }
-    }
-
-    @media (max-width: 880px) {
-      .layout { grid-template-columns: 1fr; }
-      .sticky-preview { position: static; order: -1; }
-      .steps-grid, .related-grid, .dl-sub { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-  </style>
+<style>:root{color-scheme:dark;--bg:#050811;--panel:rgba(14,21,38,0.84);--border:rgba(148,163,184,0.15);--border-teal:rgba(45,212,191,0.38);--text:#f8fafc;--muted:#94a3b8;--accent:#6366f1;--accent-2:#2dd4bf;--ease:cubic-bezier(0.16,1,0.3,1)}*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-color:rgba(129,140,248,0.35) #050811;scrollbar-width:thin}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#050811}::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.25);border:2px solid #050811;border-radius:999px}::-webkit-scrollbar-thumb:hover{background:rgba(129,140,248,0.5)}::selection{background:rgba(99,102,241,0.38);color:#fff}body{margin:0;min-height:100svh;background-color:var(--bg);color:var(--text);font:15px/1.6 'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(ellipse 55% 38% at 14% 0%,rgba(45,212,191,0.16),transparent 64%),radial-gradient(ellipse 52% 42% at 88% 8%,rgba(99,102,241,0.2),transparent 68%),linear-gradient(to bottom,rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(to right,rgba(255,255,255,0.018) 1px,transparent 1px);background-size:100% 100%,100% 100%,48px 48px,48px 48px;transform:translateZ(0)}.wrap{width:min(1140px,92%);margin:auto}header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(5,8,17,0.88);border-bottom:1px solid var(--border)}.nav-inner{height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{display:inline-flex;align-items:center;gap:10px;font-size:1.26rem;font-weight:800;letter-spacing:0.13em;color:var(--text);text-decoration:none;flex-shrink:0}.logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#050811;font-weight:800;font-size:0.98rem;letter-spacing:0;box-shadow:0 0 18px rgba(99,102,241,0.38)}.logo span{background:linear-gradient(90deg,#a5b4fc,var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pill-link{font-size:0.82rem;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid transparent;transition:color 0.18s,background-color 0.18s,border-color 0.18s}.pill-link:hover{color:var(--text);background:rgba(30,41,59,0.72);border-color:var(--border)}button{-webkit-tap-highlight-color:transparent}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;border:1px solid var(--border);background:rgba(24,34,56,0.86);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;user-select:none;transition:transform 0.18s var(--ease),background-color 0.18s,border-color 0.18s,opacity 0.18s}.btn:hover{transform:translateY(-1px);border-color:#818cf8;background:rgba(36,49,78,0.94)}.btn:active{transform:scale(0.97)}.btn:disabled{opacity:0.6;cursor:wait;transform:none}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#040814;border:none;font-weight:700;box-shadow:0 8px 22px -6px rgba(45,212,191,0.45)}.btn.primary:hover{filter:brightness(1.06)}.btn.small{padding:8px 13px;font-size:0.82rem;border-radius:10px}.btn.nav-back{padding:8px 14px;font-size:0.86rem}.btn.danger{color:#fda4af;border-color:rgba(244,63,94,0.3);background:rgba(244,63,94,0.08)}.btn.danger:hover{border-color:#fb7185;background:rgba(244,63,94,0.16)}.layout{display:grid;grid-template-columns:1.05fr 0.95fr;gap:26px;padding:28px 0 36px;align-items:start}.card{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:24px;min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.05),0 18px 40px -22px rgba(0,0,0,0.78)}.sticky-preview{position:sticky;top:90px}.tool-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(45,212,191,0.14);border:1px solid var(--border-teal);color:#5eead4;font-size:0.74rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px}h1{margin:0 0 6px;font-size:1.55rem;letter-spacing:-0.02em}.sub{margin:0 0 20px;color:var(--muted);font-size:0.9rem}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin-bottom:13px;font-size:0.85rem;font-weight:600;color:#cbd5e1}.field input,.field select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--border);background:#050914;color:var(--text);font:inherit;outline:none;transition:border-color 0.18s}.field input:focus,.field select:focus{border-color:var(--accent-2)}.field input[type="file"]{padding:8px 10px;cursor:pointer}.field input[type="file"]::file-selector-button{margin-right:10px;border:1px solid rgba(129,140,248,0.45);background:rgba(99,102,241,0.22);color:var(--text);padding:6px 12px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}input[type="color"]{height:44px;padding:4px;cursor:pointer}.swatch-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 16px}.sw{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,0.35);cursor:pointer;padding:0;transition:transform 0.15s var(--ease),border-color 0.15s}.sw:hover{transform:scale(1.12);border-color:#ffffff}.sw.active{border-color:#2dd4bf;box-shadow:0 0 0 2px rgba(45,212,191,0.35);transform:scale(1.08)}.logo-bar{display:flex;gap:10px;align-items:center}.logo-bar input[type="file"]{flex:1;min-width:0}.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.save-hint{font-size:0.8rem;color:var(--muted)}.stage{background:repeating-conic-gradient(#1b2538 0% 25%,#0e1628 0% 50%) 50% / 20px 20px;padding:18px;border-radius:16px;border:1px solid var(--border);width:100%;display:grid;place-items:center;margin-bottom:16px}#cv{width:100%;max-width:540px;height:auto;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,0.65);background:#fff;display:block}.badge-info{background:rgba(45,212,191,0.14);border:1px solid rgba(45,212,191,0.35);color:#5eead4;padding:9px 14px;border-radius:10px;font-size:0.83rem;font-weight:600;text-align:center;margin-bottom:14px}.dl-grid{display:grid;gap:10px}.dl-sub{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note-box{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(6,10,22,0.78);border:1px solid var(--border);color:var(--muted);font-size:0.82rem;line-height:1.55}.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:90;padding:11px 18px;border-radius:999px;background:rgba(14,21,38,0.96);border:1px solid rgba(45,212,191,0.5);color:#f8fafc;font-size:0.86rem;font-weight:600;box-shadow:0 14px 32px rgba(0,0,0,0.7);opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity 0.2s,transform 0.22s var(--ease);max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.seo-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:10px 0 60px;content-visibility:auto;contain-intrinsic-size:0 900px}.section-head{margin-bottom:16px}.section-head h2{margin:0 0 4px;font-size:1.32rem;font-weight:800;letter-spacing:-0.02em}.section-head p{margin:0;color:var(--muted);font-size:0.9rem}.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.step-box{background:rgba(8,13,26,0.76);border:1px solid var(--border);border-radius:16px;padding:18px}.step-num{display:inline-block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.74rem;font-weight:700;color:#040814;background:linear-gradient(135deg,var(--accent-2),#10b981);padding:3px 9px;border-radius:999px;margin-bottom:10px}.step-box h3{margin:0 0 6px;font-size:1rem}.step-box p{margin:0;color:var(--muted);font-size:0.85rem}.table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--border)}table{width:100%;border-collapse:collapse;text-align:left;font-size:0.88rem}th,td{padding:12px 15px;border-bottom:1px solid var(--border)}th{background:rgba(24,34,56,0.72);color:#5eead4;font-weight:700;font-size:0.79rem;text-transform:uppercase;letter-spacing:0.05em}tr:last-child td{border-bottom:none}tr:hover td{background:rgba(255,255,255,0.02)}.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.82rem;color:#cbd5e1}.faq-list{display:grid;gap:10px}details{background:rgba(8,13,26,0.76);border:1px solid var(--border);border-radius:14px;padding:14px 18px;transition:border-color 0.2s}details[open]{border-color:var(--border-teal)}summary{font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:var(--accent-2)}details[open] summary::after{content:"\2212"}details p{margin:10px 0 0;color:var(--muted);font-size:0.88rem;line-height:1.6}.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.rel-card{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:15px;background:rgba(8,13,26,0.78);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:transform 0.18s var(--ease),border-color 0.18s}.rel-card:hover{border-color:var(--accent-2);transform:translateY(-2px)}.rel-icon{width:40px;height:40px;border-radius:11px;background:rgba(45,212,191,0.14);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}.rel-card strong{display:block;font-size:0.92rem}.rel-card small{color:var(--muted);font-size:0.78rem}footer{border-top:1px solid var(--border);padding:28px 0 max(40px,env(safe-area-inset-bottom));color:var(--muted);font-size:0.86rem;background:rgba(4,6,14,0.72)}.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.foot-links{display:flex;gap:16px;flex-wrap:wrap}.foot-links a{color:var(--text);text-decoration:none}.foot-links a:hover{color:var(--accent-2)}:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:8px}#pimg{display:none}@page{size:A4;margin:0}@media print{html,body{background:#fff !important;margin:0}body::before{display:none !important}.noprint{display:none !important}#pimg{display:block;width:210mm;height:297mm;object-fit:contain}}@media (max-width:880px){.layout{grid-template-columns:1fr}.sticky-preview{position:static;order:-1}.steps-grid,.related-grid,.dl-sub{grid-template-columns:1fr}.nav-links{display:none}}@media (max-width:700px){header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,8,17,0.96)}.card{padding:18px}.field input,.field select{font-size:16px}.logo{font-size:1.1rem;letter-spacing:0.08em}}@media (hover:none){.btn:hover,.rel-card:hover,.sw:hover{transform:none}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.rel-card,.sw,.toast,.pill-link{transition:none}}</style>
 </head>
 <body>
   <header class="noprint">
     <div class="wrap nav-inner">
       <a href="index.html" class="logo">
-        <div class="logo-mark">A</div>
+        <div class="logo-mark" aria-hidden="true">A</div>
         <div>AARY<span>VON</span></div>
       </a>
 
       <nav class="nav-links" aria-label="Related business and print tools">
         <a href="exam-photo.html" class="pill-link">🪪 Exam Photo Resizer</a>
         <a href="passport-photo.html" class="pill-link">🖼️ Passport Sheet</a>
-        <a href="qr-generator.html" class="pill-link">📱 QR Generator</a>
+        <a href="upi-qr.html" class="pill-link">📱 UPI QR Generator</a>
       </nav>
 
-      <a href="index.html" class="btn" style="padding:8px 14px">← All Tools</a>
+      <a href="index.html" class="btn nav-back">← All Tools</a>
     </div>
   </header>
 
@@ -622,8 +130,8 @@
 
         <div id="fields"></div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px">
-          <span style="font-size:0.8rem;color:var(--muted)">💾 Text details auto-save in your browser</span>
+        <div class="form-foot">
+          <span class="save-hint">💾 Text details auto-save in your browser</span>
           <button class="btn small danger" id="reset" type="button">Clear Everything</button>
         </div>
       </section>
@@ -642,6 +150,7 @@
             <button class="btn" id="dlsheet" type="button">A4 Sheet · 10 Cards (JPG)</button>
             <button class="btn" id="print" type="button">Print / Save PDF 🖨️</button>
           </div>
+          <button class="btn" id="shareCard" type="button" hidden>Share Card (WhatsApp / Apps) ↗</button>
         </div>
 
         <div class="note-box">
@@ -652,7 +161,6 @@
 
     <!-- SEO GUIDE, PRINT SPECS & FAQ -->
     <div class="seo-wrap">
-      <!-- How to Use -->
       <section class="card">
         <div class="section-head">
           <h2>How to Design &amp; Print Visiting Cards Online</h2>
@@ -677,7 +185,6 @@
         </div>
       </section>
 
-      <!-- Print Specifications Table -->
       <section class="card">
         <div class="section-head">
           <h2>Visiting Card &amp; A4 Print Sheet Technical Specifications</h2>
@@ -717,7 +224,6 @@
         </div>
       </section>
 
-      <!-- Frequently Asked Questions -->
       <section class="card">
         <div class="section-head">
           <h2>Frequently Asked Questions (FAQ)</h2>
@@ -743,7 +249,6 @@
         </div>
       </section>
 
-      <!-- Related Tools -->
       <section class="card">
         <div class="section-head">
           <h2>More Print &amp; Utility Tools</h2>
@@ -751,23 +256,23 @@
         </div>
         <div class="related-grid">
           <a class="rel-card" href="exam-photo.html">
-            <div class="rel-icon">🪪</div>
+            <div class="rel-icon" aria-hidden="true">🪪</div>
             <div>
               <strong>Exam Photo &amp; Sign Resizer</strong>
               <small>Resize to 20KB–50KB with Name &amp; DOP</small>
             </div>
           </a>
           <a class="rel-card" href="passport-photo.html">
-            <div class="rel-icon">🖼️</div>
+            <div class="rel-icon" aria-hidden="true">🖼️</div>
             <div>
               <strong>Passport Photo Sheet Maker</strong>
               <small>Arrange multiple passport photos on A4</small>
             </div>
           </a>
           <a class="rel-card" href="upi-qr.html">
-            <div class="rel-icon">📱</div>
+            <div class="rel-icon" aria-hidden="true">📱</div>
             <div>
-              <strong>QR Code Generator</strong>
+              <strong>UPI QR Code Generator</strong>
               <small>Create UPI, website &amp; contact QR codes</small>
             </div>
           </a>
@@ -779,27 +284,30 @@
   <footer class="noprint">
     <div class="wrap foot-inner">
       <span>© <span id="year"></span> <strong>AARYVON</strong> · Free Business &amp; Student Utilities</span>
-      <nav style="display:flex;gap:16px">
-        <a href="index.html" style="color:var(--text);text-decoration:none">Home</a>
-        <a href="about.html" style="color:var(--text);text-decoration:none">About</a>
-        <a href="privacy.html" style="color:var(--text);text-decoration:none">Privacy</a>
-        <a href="contact.html" style="color:var(--text);text-decoration:none">Contact</a>
+      <nav class="foot-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
       </nav>
     </div>
   </footer>
 
   <img id="pimg" alt="Printable A4 sheet of 10 visiting cards">
-
+  <div class="toast noprint" id="toast" role="status" aria-live="polite"></div>
   <script>
   (function(){
-    function $(s){ return document.querySelector(s); }
+    var $ = function(s){ return document.querySelector(s); };
     $('#year').textContent = new Date().getFullYear();
 
     var KEY = 'aaryvon_vcard_v1';
     var W = 1050;
     var H = 600;
-    var SANS = '"Plus Jakarta Sans",Inter,system-ui,"Noto Sans Devanagari",Arial,sans-serif';
+    var SANS = '"Plus Jakarta Sans",system-ui,"Noto Sans Devanagari",Arial,sans-serif';
     var logoImg = null;
+    var printUrl = null;
+    var toastTimer = null;
+    var busy = false;
 
     var SAMPLE = {
       tpl: 'classic',
@@ -817,25 +325,18 @@
     var BLANK = {
       tpl: 'classic',
       color: '#1f4e8c',
-      name: '',
-      title: '',
-      company: '',
-      phone: '',
-      email: '',
-      web: '',
-      addr: '',
-      tag: ''
+      name: '', title: '', company: '', phone: '', email: '', web: '', addr: '', tag: ''
     };
 
     var FIELDS = [
-      ['name', 'Full Name (नाम)', 'e.g. Aarav Sharma / आरव शर्मा'],
-      ['title', 'Job Title / Role (पद)', 'e.g. Proprietor / Digital Consultant'],
-      ['company', 'Company / Shop Name (संस्था)', 'e.g. AARYVON Digital'],
-      ['phone', 'Phone / WhatsApp (मोबाइल)', 'e.g. +91 98765 43210'],
-      ['email', 'Email Address (ईमेल)', 'e.g. contact@example.com'],
-      ['web', 'Website / Social Handle', 'e.g. www.example.com'],
-      ['addr', 'Short Address (पता)', 'e.g. Main Market, New Delhi'],
-      ['tag', 'Tagline / Services (Optional)', 'e.g. Quality Service & Trusted Solutions']
+      ['name', 'Full Name (नाम)', 'e.g. Aarav Sharma / आरव शर्मा', 'text', 'name'],
+      ['title', 'Job Title / Role (पद)', 'e.g. Proprietor / Digital Consultant', 'text', 'organization-title'],
+      ['company', 'Company / Shop Name (संस्था)', 'e.g. AARYVON Digital', 'text', 'organization'],
+      ['phone', 'Phone / WhatsApp (मोबाइल)', 'e.g. +91 98765 43210', 'tel', 'tel'],
+      ['email', 'Email Address (ईमेल)', 'e.g. contact@example.com', 'email', 'email'],
+      ['web', 'Website / Social Handle', 'e.g. www.example.com', 'text', 'url'],
+      ['addr', 'Short Address (पता)', 'e.g. Main Market, New Delhi', 'text', 'street-address'],
+      ['tag', 'Tagline / Services (Optional)', 'e.g. Quality Service & Trusted Solutions', 'text', 'off']
     ];
 
     var COLORS = ['#1f4e8c', '#0f766e', '#9b1c3a', '#6d28d9', '#c2410c', '#1b1f2a'];
@@ -847,7 +348,15 @@
         var t = localStorage.getItem(KEY);
         if (t) {
           var o = JSON.parse(t);
-          if (o && typeof o.name === 'string' && o.tpl) return o;
+          if (o && typeof o === 'object') {
+            var merged = clone(BLANK);
+            Object.keys(merged).forEach(function(k){
+              if (typeof o[k] === 'string') merged[k] = o[k];
+            });
+            if (!['classic', 'modern', 'dark', 'minimal'].includes(merged.tpl)) merged.tpl = 'classic';
+            if (!/^#[0-9a-fA-F]{6}$/.test(merged.color)) merged.color = '#1f4e8c';
+            return merged;
+          }
         }
       } catch (e) {}
       return clone(SAMPLE);
@@ -859,10 +368,33 @@
 
     var S = load();
 
-    /* ---------- Drawing Helpers ---------- */
-    function font(ctx, weight, size, fam){
-      ctx.font = weight + ' ' + size + 'px ' + fam;
+    function toast(msg){
+      var el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
     }
+
+    function syncSwatches(){
+      document.querySelectorAll('.sw').forEach(function(btn){
+        btn.classList.toggle('active', btn.dataset.color.toLowerCase() === S.color.toLowerCase());
+      });
+    }
+
+    function resetButtons(){
+      busy = false;
+      ['#dlpng', '#dlsheet', '#print', '#shareCard'].forEach(function(sel){
+        var el = $(sel);
+        if (el) el.disabled = false;
+      });
+    }
+
+    // Critical mobile fix: reset locked button states when returning via browser Back (bfcache)
+    window.addEventListener('pageshow', resetButtons);
+
+    /* ---------- Drawing Helpers ---------- */
+    function font(ctx, weight, size, fam){ ctx.font = weight + ' ' + size + 'px ' + fam; }
 
     function fitSize(ctx, t, weight, fam, maxW, start, min){
       var s = start;
@@ -875,7 +407,7 @@
     }
 
     function txt(ctx, t, x, y, weight, size, color, align, fam, maxW){
-      var f = fam ? fam : SANS;
+      var f = fam || SANS;
       var sz = maxW ? fitSize(ctx, t, weight, f, maxW, size, Math.round(size * 0.55)) : size;
       font(ctx, weight, sz, f);
       ctx.fillStyle = color;
@@ -907,8 +439,7 @@
     }
 
     function contactList(ctx, x, y0, step, maxW, textColor, badgeBg, badgeFg){
-      var c = contacts();
-      c.forEach(function(it, i){
+      contacts().forEach(function(it, i){
         var y = y0 + i * step;
         badge(ctx, x + 17, y - 9, it[0], badgeBg, badgeFg);
         txt(ctx, it[1], x + 50, y, '500', 28, textColor, 'left', SANS, maxW - 50);
@@ -928,17 +459,15 @@
     }
 
     function lighten(hex, amt){
-      var n = parseInt(hex.replace('#', ''), 16);
-      var r = (n >> 16) & 255;
-      var g = (n >> 8) & 255;
-      var b = n & 255;
-      r = Math.round(r + (255 - r) * amt);
-      g = Math.round(g + (255 - g) * amt);
-      b = Math.round(b + (255 - b) * amt);
+      var clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#1f4e8c';
+      var n = parseInt(clean.slice(1), 16);
+      var r = Math.round(((n >> 16) & 255) + (255 - ((n >> 16) & 255)) * amt);
+      var g = Math.round(((n >> 8) & 255) + (255 - ((n >> 8) & 255)) * amt);
+      var b = Math.round((n & 255) + (255 - (n & 255)) * amt);
       return 'rgb(' + r + ',' + g + ',' + b + ')';
     }
 
-    function nm(){ return S.name.trim() ? S.name.trim() : 'Your Name'; }
+    function nm(){ return S.name.trim() || 'Your Name'; }
 
     /* ---------- 4 Card Templates ---------- */
     function dClassic(ctx){
@@ -966,7 +495,7 @@
         txt(ctx, S.company.trim(), 190, y, '800', 36, '#ffffff', 'center', SANS, 320);
         y += 50;
       }
-      if (S.tag.trim()) txt(ctx, S.tag.trim(), 190, y, 'italic 500', 22, '#ffffffcc', 'center', SANS, 320);
+      if (S.tag.trim()) txt(ctx, S.tag.trim(), 190, y, 'italic 500', 22, 'rgba(255,255,255,0.82)', 'center', SANS, 320);
       txt(ctx, nm(), 430, 170, '800', 54, '#1b1f2a', 'left', SANS, 570);
       if (S.title.trim()) txt(ctx, S.title.trim(), 430, 220, '600', 28, S.color, 'left', SANS, 570);
       ctx.fillStyle = S.color; ctx.fillRect(430, 250, 100, 5);
@@ -983,9 +512,7 @@
       contactList(ctx, 72, 334, 56, 880, '#e6ebf5', lighten(S.color, 0.5), '#14171f');
       if (logoImg) {
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.moveTo(W - 250, 50); ctx.lineTo(W - 50, 50); ctx.lineTo(W - 50, 170); ctx.lineTo(W - 250, 170); ctx.closePath();
-        ctx.fill();
+        ctx.fillRect(W - 250, 50, 200, 120);
         logoFit(ctx, 170, 90, W - 150, 65, 'center');
       }
       if (S.tag.trim()) txt(ctx, S.tag.trim(), W - 60, H - 36, 'italic 500', 22, '#8c97ad', 'right', SANS, 420);
@@ -1004,8 +531,8 @@
       if (S.title.trim()) txt(ctx, S.title.trim().toUpperCase(), W / 2, y + 48, '600', 26, S.color, 'center', SANS, 860);
       if (S.company.trim()) txt(ctx, S.company.trim(), W / 2, y + 88, '500', 24, '#5b6475', 'center', SANS, 860);
       ctx.fillStyle = S.color; ctx.fillRect(W / 2 - 45, y + 112, 90, 4);
-      var l1 = [S.phone.trim(), S.email.trim()].filter(function(x){ return x; }).join('   •   ');
-      var l2 = [S.web.trim(), S.addr.trim()].filter(function(x){ return x; }).join('   •   ');
+      var l1 = [S.phone.trim(), S.email.trim()].filter(Boolean).join('   •   ');
+      var l2 = [S.web.trim(), S.addr.trim()].filter(Boolean).join('   •   ');
       var yy = y + 170;
       if (l1) { txt(ctx, l1, W / 2, yy, '500', 27, '#3a4254', 'center', SANS, 940); yy += 44; }
       if (l2) txt(ctx, l2, W / 2, yy, '500', 27, '#3a4254', 'center', SANS, 940);
@@ -1026,8 +553,40 @@
       draw($('#cv'));
     }
 
-    /* ---------- 10-Card A4 Sheet Generator ---------- */
-    function buildSheet(){
+    /* ---------- Safe Mobile-Proof Export Helpers ---------- */
+    function canvasToBlob(canvas, type, quality){
+      return new Promise(function(resolve){
+        canvas.toBlob(resolve, type, quality);
+      });
+    }
+
+    function freeCanvas(canvas){
+      if (!canvas) return;
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+
+    function stampName(base, ext){
+      var safe = (S.name.trim() || 'aaryvon').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28) || 'aaryvon';
+      return base + '-' + safe + '.' + ext;
+    }
+
+    // Reliable mobile download: fresh Blob URL + delayed DOM remove + delayed revoke
+    // Prevents mobile Chrome/Safari/WebView blocking the 2nd download after Back!
+    function triggerBlobDownload(blob, filename){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ a.remove(); }, 1500);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 15000);
+    }
+
+    function buildSheetCanvas(){
       var card = document.createElement('canvas');
       draw(card);
       var A4W = 2480;
@@ -1050,16 +609,8 @@
           x.strokeRect(cx, cy, W, H);
         }
       }
+      freeCanvas(card);
       return sheet;
-    }
-
-    function saveAs(href, name){
-      var a = document.createElement('a');
-      a.href = href;
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
     }
 
     /* ---------- Form Builder & Events ---------- */
@@ -1072,15 +623,17 @@
         l.className = 'field';
         l.textContent = f[1];
         var i = document.createElement('input');
-        i.type = 'text';
+        i.type = f[3];
         i.value = S[k];
-        i.placeholder = f[2] || '';
+        i.placeholder = f[2];
+        i.autocomplete = f[4];
         i.addEventListener('input', function(){ S[k] = i.value; redraw(); });
         l.appendChild(i);
         box.appendChild(l);
       });
       $('#tpl').value = S.tpl;
       $('#clr').value = S.color;
+      syncSwatches();
     }
 
     function setup(){
@@ -1089,56 +642,162 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'sw';
+        b.dataset.color = c;
         b.style.background = c;
         b.setAttribute('aria-label', 'Colour ' + c);
-        b.addEventListener('click', function(){ S.color = c; $('#clr').value = c; redraw(); });
+        b.addEventListener('click', function(){
+          S.color = c;
+          $('#clr').value = c;
+          syncSwatches();
+          redraw();
+        });
         pr.appendChild(b);
       });
+      syncSwatches();
 
       $('#tpl').addEventListener('change', function(){ S.tpl = $('#tpl').value; redraw(); });
-      $('#clr').addEventListener('input', function(){ S.color = $('#clr').value; redraw(); });
+      $('#clr').addEventListener('input', function(){ S.color = $('#clr').value; syncSwatches(); redraw(); });
 
       $('#logo').addEventListener('change', function(){
         var f = $('#logo').files[0];
         if (!f) return;
-        var rd = new FileReader();
-        rd.onload = function(){
-          var im = new Image();
-          im.onload = function(){ logoImg = im; redraw(); };
-          im.src = String(rd.result);
+        var url = URL.createObjectURL(f);
+        var im = new Image();
+        im.onload = function(){
+          URL.revokeObjectURL(url);
+          logoImg = im;
+          redraw();
+          toast('Logo added ✓');
         };
-        rd.readAsDataURL(f);
+        im.onerror = function(){
+          URL.revokeObjectURL(url);
+          toast('Could not load logo image.');
+        };
+        im.src = url;
       });
 
       $('#rmlogo').addEventListener('click', function(){
         logoImg = null;
         $('#logo').value = '';
         redraw();
+        toast('Logo removed');
       });
 
       $('#reset').addEventListener('click', function(){
         if (confirm('Saari jaankari saaf karein?')) {
           S = clone(BLANK);
+          logoImg = null;
+          $('#logo').value = '';
           buildFields();
           redraw();
+          toast('All fields cleared');
         }
       });
 
-      $('#dlpng').addEventListener('click', function(){
-        var c = document.createElement('canvas');
-        draw(c);
-        saveAs(c.toDataURL('image/png'), 'aaryvon-visiting-card.png');
+      // Single Card PNG Download (always fresh Blob URL + freed canvas)
+      $('#dlpng').addEventListener('click', async function(){
+        if (busy) return;
+        busy = true;
+        var btn = $('#dlpng');
+        btn.disabled = true;
+        var c = null;
+        try {
+          c = document.createElement('canvas');
+          draw(c);
+          var blob = await canvasToBlob(c, 'image/png');
+          freeCanvas(c); c = null;
+          if (!blob) throw new Error('Memory limit reached. Try again.');
+          triggerBlobDownload(blob, stampName('aaryvon-card', 'png'));
+          toast('Downloading PNG card ↓');
+        } catch (err) {
+          toast('Download failed: ' + err.message);
+        } finally {
+          freeCanvas(c);
+          resetButtons();
+        }
       });
 
-      $('#dlsheet').addEventListener('click', function(){
-        saveAs(buildSheet().toDataURL('image/jpeg', 0.95), 'aaryvon-visiting-cards-a4.jpg');
+      // A4 10-Card Sheet JPG Download (safe memory cleanup + fresh Blob URL)
+      $('#dlsheet').addEventListener('click', async function(){
+        if (busy) return;
+        busy = true;
+        var btn = $('#dlsheet');
+        btn.disabled = true;
+        toast('Preparing A4 sheet (10 cards)...');
+        var sheet = null;
+        try {
+          sheet = buildSheetCanvas();
+          var blob = await canvasToBlob(sheet, 'image/jpeg', 0.94);
+          freeCanvas(sheet); sheet = null;
+          if (!blob) throw new Error('Device memory too low for A4 export.');
+          triggerBlobDownload(blob, stampName('aaryvon-cards-a4', 'jpg'));
+          toast('A4 sheet download started ↓');
+        } catch (err) {
+          toast('Sheet failed: ' + err.message);
+        } finally {
+          freeCanvas(sheet);
+          resetButtons();
+        }
       });
 
-      $('#print').addEventListener('click', function(){
-        var im = $('#pimg');
-        im.onload = function(){ window.print(); };
-        im.src = buildSheet().toDataURL('image/jpeg', 0.92);
+      // Direct Print / Save PDF (Blob URL instead of huge base64 string)
+      $('#print').addEventListener('click', async function(){
+        if (busy) return;
+        busy = true;
+        var btn = $('#print');
+        btn.disabled = true;
+        toast('Preparing print layout...');
+        var sheet = null;
+        try {
+          sheet = buildSheetCanvas();
+          var blob = await canvasToBlob(sheet, 'image/jpeg', 0.92);
+          freeCanvas(sheet); sheet = null;
+          if (!blob) throw new Error('Could not prepare print sheet.');
+          if (printUrl) { URL.revokeObjectURL(printUrl); printUrl = null; }
+          printUrl = URL.createObjectURL(blob);
+          var im = $('#pimg');
+          im.src = printUrl;
+          if (im.decode) await im.decode();
+          else await new Promise(function(resolve){ im.onload = resolve; im.onerror = resolve; });
+          window.print();
+        } catch (err) {
+          toast('Print failed: ' + err.message);
+        } finally {
+          freeCanvas(sheet);
+          resetButtons();
+        }
       });
+
+      // Bonus: Native mobile Share Sheet (WhatsApp / Telegram / Drive)
+      var shareBtn = $('#shareCard');
+      if (navigator.canShare && navigator.share && typeof File !== 'undefined') {
+        shareBtn.hidden = false;
+        shareBtn.addEventListener('click', async function(){
+          if (busy) return;
+          busy = true;
+          shareBtn.disabled = true;
+          var c = null;
+          try {
+            c = document.createElement('canvas');
+            draw(c);
+            var blob = await canvasToBlob(c, 'image/png');
+            freeCanvas(c); c = null;
+            if (!blob) throw new Error('Could not export card.');
+            var file = new File([blob], stampName('aaryvon-card', 'png'), { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: (S.company || S.name || 'Visiting Card') });
+            } else {
+              triggerBlobDownload(blob, file.name);
+              toast('Downloading PNG card ↓');
+            }
+          } catch (err) {
+            if (err && err.name !== 'AbortError') toast('Share failed. Try Download PNG.');
+          } finally {
+            freeCanvas(c);
+            resetButtons();
+          }
+        });
+      }
     }
 
     buildFields();
